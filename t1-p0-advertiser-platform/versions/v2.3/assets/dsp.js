@@ -1607,9 +1607,9 @@ const App = {
     const c=grayCpc[this.ufVal('ufFormat')], raw=e.value;
     e.disabled=!c||!!e.closest('.v21-readonly');
     e.placeholder=c?'请输入每次点击出价':'请先选择广告位类型';
-    const valid=!!c && /^\d+(?:\.\d{1,2})?$/.test(raw) && Math.round(Number(raw)*100)>c.floor;
+    const valid=!!c && /^\d+(?:\.\d{1,2})?$/.test(raw) && Math.round(Number(raw)*100)>=c.floor;
     const error=!valid&&(required||!!raw||e.validity.badInput);
-    const tip=!c?'请先选择广告位类型。':c.name+'底价为 '+(c.floor/100).toFixed(2)+' 美元/次点击。'+(error?'当前出价无效，':'')+'出价必须高于底价，最低可填 '+((c.floor+1)/100).toFixed(2)+' 美元（最多两位小数）。';
+    const tip=!c?'请先选择广告位类型。':(error?'请输入不低于 '+(c.floor/100).toFixed(2)+' 美元的出价，最多两位小数。':c.name+'最低出价：'+(c.floor/100).toFixed(2)+' 美元/次点击。');
     hint.textContent=tip; hint.style.color=error?'#b42318':'';e.setAttribute('aria-invalid',String(error));e.setCustomValidity(valid?'':tip);
     if(required&&!valid){this.toast(tip,'warn');(c?e:document.getElementById('ufFormat')).focus();}
     return valid;
