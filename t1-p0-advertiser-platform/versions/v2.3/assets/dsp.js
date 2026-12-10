@@ -293,6 +293,13 @@ const SCOPE_FMT = {
   spec_app: ['mbanner','bbanner','rect','micon','feed','splashimg','text'],
 };
 
+const grayCpc = {
+  micon:{name:'图标位',floor:4,slots:['福利图标广告','弹窗九宫格图标','评论区广告','社区应用中心广告']},
+  bbanner:{name:'横幅广告',floor:5,slots:['单双列瀑布流横版广告','插入广告']},
+  feed:{name:'信息流广告',floor:5,slots:['两列瀑布流竖版广告','三列瀑布流竖版广告']},
+  video:{name:'播放器广告',floor:4,slots:['播放页小图','播放页暂停广告']},
+  text:{name:'文字广告',floor:4,slots:['文字广告配置']}
+};
 const App = {
   cur:'dash', charts:{}, wizStep:1, wiz:{}, PER_PAGE:8, pages:{}, demoRole:'owner',
 
@@ -1427,9 +1434,10 @@ const App = {
           <div class="paper-block"><h3>投放周期与预算</h3><div class="pill-group" id="ufDuration"><label class="radio-pill sel" data-value="fixed" onclick="App.pickUfDuration(this)"><b>固定周期</b><small>总预算，可设每日上限</small></label><label class="radio-pill" data-value="ongoing" onclick="App.pickUfDuration(this)"><b>长期投放</b><small>只设置每日预算</small></label></div><div class="input-row" style="margin-top:14px"><div class="field"><label>开始日期<span class="req">*</span></label><input class="input" type="date" id="ufPlanStart" value="2026-08-12" onchange="App.updateUfPlanName()"></div><div class="field" id="ufPlanEndField"><label>结束日期<span class="req">*</span></label><input class="input" type="date" id="ufPlanEnd" value="2026-08-31" onchange="App.updateUfPlanName()"></div></div><div id="ufFixedBudget"><div class="input-row"><div class="field"><label>活动总预算（USD）<span class="req">*</span></label><input class="input" id="ufTotal" value="5000"></div><div class="field"><label>每日上限（选填）</label><input class="input" id="ufDailyCap" placeholder="如：300"></div></div></div><div id="ufOngoingBudget" style="display:none"><div class="field"><label>每日预算（USD）<span class="req">*</span></label><input class="input" id="ufDaily" value="150"></div></div></div>
           <div class="paper-block"><h3>计划名称</h3><div class="field"><label>命名方式</label><div class="pill-group compact-pill-group" id="ufNameMode"><label class="radio-pill sel" data-value="auto" onclick="App.pickUfNameMode(this)"><b>自动生成</b><small>随投放周期同步更新</small></label><label class="radio-pill" data-value="custom" onclick="App.pickUfNameMode(this)"><b>自定义名称</b><small>由你填写，周期变化不会影响</small></label></div></div><div class="field" style="margin-bottom:0"><label>计划名称<span class="req">*</span></label><input class="input" id="ufPlanName" data-advertiser="${advertiserName}" oninput="App.ufCustomPlanName=this.value" readonly><div class="hint" id="ufPlanNameHint">名称由广告主、周期类型、投放日期和顺序号自动生成。</div></div></div><div class="level-actions"><span>确认后继续设置广告组，数据将在最终提交时创建</span><button class="btn btn-ghost" onclick="App.cancelUnified()">取消创建</button><button class="btn btn-primary" onclick="App.saveUfCampaign()">确认广告计划并继续 →</button></div>
         </section>
-        <section class="paper-level stage-hidden" id="uf-group" data-level="02"><div class="level-heading"><span>02</span><div><h2>广告组</h2><p>设置出价、定向和可投放库存</p></div><em>当前步骤</em></div>
+        <section class="paper-level stage-hidden" id="uf-group" data-level="02"><div class="level-heading"><span>02</span><div><h2>广告组</h2><p>先选广告位和投放范围，最后填写 CPC 出价</p></div><em>当前步骤</em></div>
           <div class="paper-block"><h3>基本信息与继承设置</h3><div class="field"><label>广告组名称<span class="req">*</span></label><input class="input" id="ufGroupName" placeholder="如：信息流｜德国法国｜01"></div><div class="inherit-card"><div><span class="badge green">默认继承</span><b>沿用广告计划的周期、预算与均匀投放节奏</b><small id="ufInheritSummary">确认广告计划后自动带入，无需重复填写。</small></div><button class="btn btn-ghost btn-sm" onclick="App.toggleUfGroupAdvanced()">调整广告组设置</button></div><div id="ufGroupAdvanced" style="display:none"><div class="notice info" style="margin-top:14px">调整后广告组排期独立存储，不持续联动，但始终受 Campaign 硬边界限制。</div><div class="input-row" style="margin-top:14px"><div class="field"><label>开始日期</label><input class="input" type="date" id="ufGroupStart" value="2026-08-12"></div><div class="field"><label>结束日期</label><input class="input" type="date" id="ufGroupEnd" value="2026-08-31"></div></div><div class="input-row"><div class="field"><label id="ufGroupBudgetLabel">广告组分配预算（USD）<span class="req">*</span></label><input class="input" id="ufGroupBudget" value="5000"></div><div class="field"><label>广告组每日上限（选填）</label><input class="input" id="ufGroupCap"></div></div><div class="field" style="margin-bottom:0"><label>投放节奏</label><div class="pill-group" id="ufPace"><label class="radio-pill sel" data-value="even" onclick="App.pickRadio(this)"><b>均匀投放</b></label><label class="radio-pill" data-value="fast" onclick="App.pickRadio(this)"><b>加速投放</b></label></div></div></div></div>
-          <div class="paper-block"><h3>竞价、定向与库存</h3><div class="input-row"><div class="field"><label>竞价方式</label><select class="select" id="ufBidType"><option value="CPM">按曝光竞价（CPM）</option><option value="CPC">按点击竞价（CPC）</option></select></div><div class="field"><label>手动出价（USD）<span class="req">*</span></label><input class="input" id="ufBid" value="2.40"></div></div><div class="input-row"><div class="field"><label>地域</label><select class="select" id="ufGeo"><option>不限</option><option>指定地区</option></select></div><div class="field"><label>设备</label><select class="select" id="ufDevice"><option>不限</option><option>Android</option><option>iOS</option><option>PC</option></select></div></div><div class="input-row"><div class="field"><label>广告形式<span class="req">*</span></label><select class="select" id="ufFormat" onchange="App.updateUfFormat()"><option value="splashimg">开屏</option><option value="feed" selected>信息流</option><option value="bbanner">横幅</option><option value="rect">矩形</option><option value="micon">图标</option><option value="text">文字</option></select></div><div class="field"><label>投放范围<span class="req">*</span></label><select class="select" id="ufInventory"><option>全部兼容库存</option><option>指定 App</option><option>指定广告位</option></select></div></div><div class="hint" id="ufFormatHint">库存与“信息流”联动；第三层只展示兼容素材。</div><div class="notice info" style="margin-top:14px">平台会在后台统一控制重复曝光，客户前台不开放频控阈值。</div></div><div class="level-actions"><span>确认后继续设置广告创意，数据将在最终提交时创建</span><button class="btn btn-ghost" onclick="App.cancelUnified()">取消创建</button><button class="btn btn-primary" onclick="App.saveUfGroup()">确认广告组并继续 →</button></div>
+          <div class="paper-block"><h3>广告位与定向</h3><div class="input-row"><div class="field"><label for="ufFormat">广告位类型<span class="req">*</span></label><select class="select" id="ufFormat" onchange="App.changeGrayPlacement()"><option value="">请选择广告位类型</option>${Object.entries(grayCpc).map(([id,c])=>`<option value="${id}">${c.name}</option>`).join('')}</select></div><div class="field"><label>投放范围<span class="req">*</span></label><select class="select" id="ufInventory"><option>全部兼容库存</option><option>指定 App</option><option>指定广告位</option></select></div></div><div class="input-row"><div class="field"><label>地域</label><select class="select" id="ufGeo"><option>不限</option><option>指定地区</option></select></div><div class="field"><label>设备</label><select class="select" id="ufDevice"><option>不限</option><option>Android</option><option>iOS</option><option>PC</option></select></div></div><div class="hint" id="ufFormatHint"></div></div>
+          <div class="paper-block"><h3>最后一步：填写 CPC 出价</h3><input type="hidden" id="ufBidType" value="CPC"><div class="field"><label for="ufBid">每次点击出价（美元）<span class="req">*</span></label><input class="input" id="ufBid" type="number" step="0.01" disabled placeholder="请先选择广告位类型" aria-describedby="ufBidHint" oninput="App.grayBidValid()"><small id="ufBidHint" aria-live="polite">请选择广告位类型后填写出价。</small></div></div><div class="level-actions"><span>确认后继续设置广告创意，数据将在最终提交时创建</span><button class="btn btn-ghost" onclick="App.cancelUnified()">取消创建</button><button class="btn btn-primary" onclick="App.saveUfGroup()">确认广告组并继续 →</button></div>
         </section>
         <section class="paper-level stage-hidden" id="uf-creative" data-level="03"><div class="level-heading"><span>03</span><div><h2>广告创意</h2><p>选择素材，并设置文案和目标链接</p></div><em>当前步骤</em></div>
           <div class="paper-block"><h3>创意内容</h3><div class="field"><label>广告创意名称<span class="req">*</span></label><input class="input" id="ufCreativeName" placeholder="如：欧洲夏促信息流 A"></div><div class="field"><label>主素材<span class="req">*</span></label><div class="flex between" style="margin-bottom:8px"><span class="cell-sub">仅显示符合当前广告组规格的素材</span><button class="btn btn-ghost btn-sm" onclick="App.openUfUpload()">${svg(I.upload)}上传新素材</button></div><div class="asset-grid" id="ufAssets">${assets.map((f,i)=>`<div class="asset-cell ${i===0?'picked':''}" data-id="${f.id}" onclick="App.pickCompatibleAsset(this)"><div class="asset-thumb" style="height:64px">${svg(I.image)}</div><div class="asset-meta"><div class="asset-name">${f.name}</div><div class="asset-sub">${f.dim} · ${f.size}</div></div></div>`).join('')}</div></div><div class="field"><label>标题 / 文案</label><input class="input" id="ufHeadline" maxlength="100" placeholder="选填，最多100字"></div><div class="field"><label>描述</label><textarea class="input" id="ufDescription" maxlength="200" placeholder="选填，最多200字"></textarea></div><div class="field"><label>CTA文案</label><input class="input" id="ufCta" maxlength="20" placeholder="选填，最多20字"></div><div class="input-row"><div class="field"><label>跳转类型</label><select class="select" id="ufJump"><option>外部跳转</option></select></div><div class="field"><label>目标链接<span class="req">*</span></label><input class="input mono" id="ufLanding" maxlength="500" placeholder="https://example.com/landing"></div></div></div><div class="level-actions"><span>提交时统一校验三个层级，并创建当前投放</span><button class="btn btn-ghost" onclick="App.cancelUnified()">取消创建</button><button class="btn btn-primary" onclick="App.saveUfCreative()">创建投放并提交审核</button></div>
@@ -1502,7 +1510,7 @@ const App = {
   },
   fillUfGroup(group){
     this.setUfValue('ufGroupName',group.name);this.setUfValue('ufGroupStart',group.start);this.setUfValue('ufGroupEnd',group.end);
-    this.setUfValue('ufGroupBudget',group.budget);this.setUfValue('ufGroupCap',group.dailyCap||'');this.setUfValue('ufBidType',group.bidType||'CPM');this.setUfValue('ufBid',group.bid);
+    this.setUfValue('ufGroupBudget',group.budget);this.setUfValue('ufGroupCap',group.dailyCap||'');this.setUfValue('ufBidType','CPC');this.setUfValue('ufBid',group.bid);
     this.setUfValue('ufGeo',group.geo||'不限');this.setUfValue('ufDevice',group.device||'不限');this.setUfValue('ufFormat',group.format||'feed');this.setUfValue('ufInventory',group.inventory||'全部兼容库存');
     this.setUfChoice('#ufPace .radio-pill',group.pace||'even');
     const advanced=document.getElementById('ufGroupAdvanced');if(advanced)advanced.style.display='';
@@ -1589,7 +1597,25 @@ const App = {
     if(!name||!start||(duration==='fixed'&&(!end||end<start||!Number.isFinite(total)||total<=0))||(duration==='ongoing'&&(!Number.isFinite(daily)||daily<=0))||!Number.isFinite(Number(this.ufVal('ufDailyCap')||0))||Number(this.ufVal('ufDailyCap')||0)<0){this.toast('请完整、正确地填写广告计划必填项','warn');return null;}
     return {name,alias:name,duration,start,end:duration==='fixed'?end:'',period:duration==='fixed'?`${start} 至 ${end}`:'长期投放',budget:duration==='fixed'?total:daily,totalBudget:duration==='fixed'?total:0,dailyBudget:duration==='ongoing'?daily:0,dailyCap:Number(this.ufVal('ufDailyCap')||0)};
   },
+  changeGrayPlacement(){
+    if(this.v21Selection)this.v21Selection.slots=[];
+    this.v21SyncSelection?.();this.updateUfFormat();
+  },
+  grayBidValid(required=false){
+    const e=document.getElementById('ufBid'),hint=document.getElementById('ufBidHint');
+    if(!e||!hint)return false;
+    const c=grayCpc[this.ufVal('ufFormat')], raw=e.value;
+    e.disabled=!c||!!e.closest('.v21-readonly');
+    e.placeholder=c?'请输入每次点击出价':'请先选择广告位类型';
+    const valid=!!c && /^\d+(?:\.\d{1,2})?$/.test(raw) && Math.round(Number(raw)*100)>c.floor;
+    const error=!valid&&(required||!!raw||e.validity.badInput);
+    const tip=!c?'请先选择已定价的广告位类型。':c.name+'底价为 '+(c.floor/100).toFixed(2)+' 美元/次点击。'+(error?'当前出价无效，':'')+'出价必须高于底价，最低可填 '+((c.floor+1)/100).toFixed(2)+' 美元（最多两位小数）。';
+    hint.textContent=tip; hint.style.color=error?'#b42318':'';e.setAttribute('aria-invalid',String(error));e.setCustomValidity(valid?'':tip);
+    if(required&&!valid){this.toast(tip,'warn');(c?e:document.getElementById('ufFormat')).focus();}
+    return valid;
+  },
   readUfGroup(group,campaignData){
+    if(!this.grayBidValid(true))return null;
     const cp=campaignData||DB.campaigns.find(c=>c.id===group?.camp),name=this.ufVal('ufGroupName'),start=this.ufVal('ufGroupStart'),end=this.ufVal('ufGroupEnd'),budget=Number(this.ufVal('ufGroupBudget')||0),bid=Number(this.ufVal('ufBid')||0),limit=cp?.duration==='ongoing'?(cp.dailyBudget||cp.budget):(cp?.totalBudget||cp?.budget);
     if(!name||!Number.isFinite(budget)||budget<=0||!Number.isFinite(bid)||bid<=0||!Number.isFinite(Number(this.ufVal('ufGroupCap')||0))||Number(this.ufVal('ufGroupCap')||0)<0){this.toast('请填写广告组名称、预算和出价','warn');return null;}if(budget>limit){this.toast('广告组预算不能超过广告计划预算','warn');return null;}
     if(!start||start<cp?.start||(end&&end<start)||(cp?.duration!=='ongoing'&&(!end||end>cp?.end))){this.toast('广告组投放周期不能超出广告计划周期','warn');return null;}
@@ -1730,7 +1756,7 @@ const App = {
     document.getElementById('ufGroupBudgetLabel').innerHTML=`${ongoing?'广告组每日预算':'广告组分配预算'}（USD）<span class="req">*</span>`; if(!this.ufWorking?.campaign)document.getElementById('ufGroupBudget').value=ongoing?document.getElementById('ufDaily').value:document.getElementById('ufTotal').value;
     this.updateUfPlanName();
   },
-  updateUfFormat(){ const s=document.getElementById('ufFormat'),h=document.getElementById('ufFormatHint'); if(s&&h)h.textContent=`库存与“${s.options[s.selectedIndex].text}”联动；第三层只展示兼容素材。`; },
+  updateUfFormat(){ this.grayBidValid();const s=document.getElementById('ufFormat'),h=document.getElementById('ufFormatHint'); if(s&&h)h.textContent=`库存与“${s.selectedOptions[0]?.text||"未选类型"}”联动；第三层只展示兼容素材。`; },
   toggleUfGroupAdvanced(){
     const box=document.getElementById('ufGroupAdvanced'); if(!box)return;
     const open=box.style.display==='none'; box.style.display=open?'block':'none';
@@ -1898,7 +1924,7 @@ const App = {
     </div></div>`;
   },
   pickRadio(el){ el.parentNode.querySelectorAll('.radio-pill').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); },
-  updateInventoryHint(){ const s=document.getElementById('groupFormat'); const h=document.getElementById('inventoryHint'); if(s&&h) h.textContent=`仅展示与“${s.options[s.selectedIndex].text}”兼容的 App 和广告位；该选择会约束第三层素材规格。`; },
+  updateInventoryHint(){ const s=document.getElementById('groupFormat'); const h=document.getElementById('inventoryHint'); if(s&&h) h.textContent=`仅展示与“${s.selectedOptions[0]?.text||"未选类型"}”兼容的 App 和广告位；该选择会约束第三层素材规格。`; },
   submitGroup(){
     const cp=DB.campaigns.find(c=>c.id===this.curCamp); if(!cp)return;
     const name=document.getElementById('groupName').value.trim(), budget=Number(document.getElementById('groupBudget').value), bid=Number(document.getElementById('groupBid').value);
@@ -3451,4 +3477,4 @@ const App = {
   },
 };
 
-document.addEventListener('DOMContentLoaded', ()=>App.init());
+if(!document.querySelector('.review #result')) document.addEventListener('DOMContentLoaded', ()=>App.init());
