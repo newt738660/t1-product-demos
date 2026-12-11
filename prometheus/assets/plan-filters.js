@@ -1,0 +1,12 @@
+(()=>{const A=App,fields={unifiedStatusFilter:'计划状态',unifiedIssueFilter:'投放情况',unifiedScheduleFilter:'投放时间'},D=id=>document.getElementById(id);
+function mount(){const bar=document.querySelector('.plan-list-tools');if(!bar||D('pmFilters'))return;
+const keys=Object.keys(fields),q=D('unifiedSearch'),clear=bar.querySelector('[onclick*="resetUnifiedFilters"]');keys.forEach(k=>D(k).style.setProperty('display','none','important'));clear?.style.setProperty('display','none','important');
+const area=document.createElement('div');area.id='pmFilters';bar.after(area);const chips=document.createElement('div');chips.className='filter-chips';area.append(chips);
+const make=(label,fn)=>{let b=document.createElement('button');b.type='button';b.className='btn btn-sm';b.textContent=label;b.onclick=fn;return b};
+const dlg=document.createElement('dialog');dlg.className='pf-dialog';area.append(dlg);let chosen;
+function close(){dlg.close()}
+function field(k){chosen=k;dlg.replaceChildren();let header=document.createElement('h3');header.textContent='添加筛选条件';dlg.append(header);const fs=document.createElement('div');fs.className='pf-fields';dlg.append(fs);keys.forEach(id=>{const b=make(fields[id],()=>field(id));b.setAttribute('aria-pressed',id===k);fs.append(b)});const label=document.createElement('label');label.textContent=fields[k];const sel=D(k).cloneNode(true);sel.removeAttribute('id');sel.removeAttribute('style');sel.removeAttribute('onchange');sel.setAttribute('aria-label',fields[k]);sel.value=D(k).value;label.append(sel);dlg.append(label);const foot=document.createElement('div');foot.className='pf-foot';foot.append(make('取消',close),make('应用',()=>{D(chosen).value=sel.value;A.resetUnifiedPage();close();sync()}));dlg.append(foot)}
+function open(k){field(k);dlg.showModal()}
+bar.append(make('＋ 添加筛选',()=>open(keys.find(k=>!D(k).value)||keys[0])));q.setAttribute('aria-label','搜索计划名称或编号');
+function sync(){chips.replaceChildren();keys.forEach(k=>{const el=D(k);if(!el.value)return;const wrap=document.createElement('span');wrap.className='pf-chip';const txt=fields[k]+'：'+el.selectedOptions[0].textContent;const del=make('×',()=>{el.value='';A.resetUnifiedPage();sync()});del.setAttribute('aria-label','移除'+fields[k]);wrap.append(make(txt,()=>open(k)),del);chips.append(wrap)});if(chips.children.length||q.value)chips.append(make('清空筛选',()=>{A.resetUnifiedFilters();sync()}))}q.addEventListener('input',sync);sync()}
+const before=A.after_plans;A.after_plans=function(...a){const r=before.apply(this,a);mount();return r};mount()})();
