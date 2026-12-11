@@ -1,7 +1,7 @@
 (()=>{const A=App,$=s=>document.querySelector(s),E=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lane='all',mode='desk',search='',type='',selected=null;
-const buckets=[['all','全部计划'],['todo','需要处理'],['wait','等待审核或开投'],['active','正在投放'],['off','暂停或结束']];
-function info(c){const cr=DB.creatives.filter(a=>a.camp===c.id),issue=A.unifiedPlanIssue(c,cr);return {issue,cr,bucket:({error:'todo',rejected:'todo','no-creative':'todo',review:'wait',upcoming:'wait',ready:'active'})[issue.key]||'off'}}
+const buckets=[['all','全部计划'],['todo','需要处理'],['wait','等待审核或开投'],['active','可投放'],['off','暂停或结束']];
+function info(c){const cr=DB.creatives.filter(a=>a.camp===c.id),issue=A.unifiedPlanIssue(c,cr);return {issue,cr,bucket:({balance:'todo',budget:'todo',error:'todo',rejected:'todo','no-creative':'todo',review:'wait',upcoming:'wait',ready:'active'})[issue.key]||'off'}}
 const button=(t,action,sel=false)=>'<button type="button" class="pm-control" data-action="'+action+'" aria-pressed="'+sel+'">'+E(t)+'</button>';
 function draw(){const pane=$('#pm-desk');if(!pane)return;const all=DB.campaigns.filter(c=>c.status!=='archived'&&(!type||c.mode===type)&&[c.name,c.alias,c.id,c.order].some(v=>String(v||'').toLowerCase().includes(search.trim().toLowerCase()))),hits=all.filter(c=>lane==='all'||info(c).bucket===lane);
 pane.querySelector('.pm-lanes').innerHTML=buckets.map(([v,t])=>button(t+'　'+(v==='all'?all.length:all.filter(c=>info(c).bucket===v).length),'lane:'+v,v===lane)).join('');
