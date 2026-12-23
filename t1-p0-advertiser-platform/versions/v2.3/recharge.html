@@ -139,25 +139,53 @@ details{margin:9px 0}
 @media(max-width:430px){.crumb{display:none}header .flex{width:100%;justify-content:space-between}header select{max-width:65%}main{padding-inline:12px}.steps span{font-size:11px}.steps b{width:17px;height:17px}}
 .receipt .fields>b{color:var(--ink)}
 @media(max-width:780px){
+ .toolbar .date{min-width:0}
+ .date input{width:0;flex:1 1 0}
  td:nth-child(3){text-align:left}
  #content:has(#file) .actions,#content:has(#payer) .actions{position:sticky;bottom:0;background:white;box-shadow:0 -5px 12px -12px #223c7f;padding:10px 0;margin:12px 0 -10px}
  .drop{padding:10px}.receipt{padding:10px}.receipt .fields{gap:4px 10px;margin:6px 0}.drop small{margin:4px 0}
 }
-.history-menu{position:relative;flex:none;margin:0}
-.history-menu summary{list-style:none;display:flex;gap:7px;align-items:center;color:var(--blue);border:1px solid #cad7fd;border-radius:8px;padding:8px 12px;background:var(--tint);white-space:nowrap;font-weight:550}
-.history-menu summary::-webkit-details-marker{display:none}
-.history-menu summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.history-menu[open] summary:after{transform:translateY(2px) rotate(225deg)}
-#versions{position:absolute;right:0;top:calc(100% + 8px);width:min(278px,calc(100vw - 32px));background:#fff;border-radius:12px;border:1px solid var(--line);padding:6px;box-shadow:0 8px 32px #12214520;z-index:120}
-#versions a{display:block;padding:10px 13px;color:var(--ink);border-radius:7px;font-size:14px}
-#versions a[aria-current],#versions a:hover,#versions a:focus-visible{color:var(--blue);background:var(--tint)}
-#versions a[aria-current]:after{content:"当前";float:right;font-size:12px}
-@media(max-width:780px){.history-menu summary{font-size:12px;padding:7px 9px}header .flex{min-width:0}#account{min-width:0}}
-@media(max-width:560px){.crumb{display:none}header .flex{width:100%;justify-content:space-between}}
+@media(max-width:380px){
+ .toolbar .date{gap:3px;font-size:12px}
+ .date input{padding-inline:3px;min-height:40px}
+}
+/* Keep the shared review selector in flow, never floating over an order. */
+.sidebar-body{display:flex;flex-direction:column;min-height:0;flex:1;overflow-y:auto}
+.sidebar-body>*{flex-shrink:0}
+#scopeReviewTools{min-width:0;flex:none;margin:0;padding:4px 0 12px;border-top:1px dashed var(--line);max-height:55vh;max-height:55dvh;overflow:auto}
+#scopeReviewTools:not(:has(select)){display:none}
+#scopeReviewTools>summary{font-size:12px;line-height:18px;color:#3e587b;padding:9px 0;overflow-wrap:anywhere}
+#scopeReviewTools>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+#scopeReviewTools .demo-version-field{margin:0 0 6px;min-width:0}
+#scopeReviewTools select{display:block;min-width:0;width:100%;padding:6px 5px}
+#scopeReviewTools .demo-version-note{margin:0;color:var(--muted);overflow-wrap:anywhere}
+@media(min-width:1001px){
+  aside:has(#demoVersionSelect) .who{padding:12px 3px}
+}
+@media(min-width:1001px) and (max-height:540px){
+  aside:has(#demoVersionSelect) .brand{height:54px;margin-bottom:6px}
+  aside:has(#demoVersionSelect) .sidebar-body>small{margin-bottom:4px}
+  aside:has(#demoVersionSelect) .nav{padding-block:8px;margin-bottom:3px}
+  aside:has(#demoVersionSelect) .who{padding-block:7px}
+}
+@media(max-width:1000px){
+  /* Side navigation is hidden here. Reserve a bottom row for the same disclosure. */
+  body:has(#demoVersionSelect){position:relative;display:grid;grid-template: auto minmax(0,1fr) auto / minmax(0,1fr);height:100vh;height:100dvh}
+  body:has(#demoVersionSelect) main{grid-area:2/1;min-height:0;overflow:auto}
+  body:has(#demoVersionSelect) #toast{position:absolute;grid-area:2/1/3/2;bottom:10px;pointer-events:none}
+  aside:has(#demoVersionSelect){position:static;grid-area:3/1;display:flex;width:100%;padding:0 16px;border:0;border-top:1px solid var(--line)}
+  aside:has(#demoVersionSelect) .sidebar-body{display:none}
+  #scopeReviewTools{padding:0 0 env(safe-area-inset-bottom,0px);border:0;max-height:50vh;max-height:50dvh}
+  #scopeReviewTools>summary{min-height:44px;padding:12px 0;font-size:13px}
+  #scopeReviewTools select{min-height:38px;font-size:14px}
+  #scopeReviewTools .demo-version-field,#scopeReviewTools .demo-version-note{max-width:430px}
+  #scopeReviewTools .demo-version-note{margin-bottom:10px}
+}
 </style>
 </head>
 <body>
 <aside>
+<div class="sidebar-body">
 <div class="brand"><!-- Original vectors exported from public Figma, 2026-09-29. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="2464 3130 60 60" width="60" height="60"><path d="M2480.34 3167.68C2479.74 3168.86 2478.53 3169.6 2477.21 3169.6H2469.57L2481.67 3145.9H2466.38L2469.51 3139.99C2470.16 3138.77 2471.43 3138 2472.82 3138H2520.63L2517.87 3143.21C2516.99 3144.86 2515.27 3145.9 2513.39 3145.9H2491.47L2480.34 3167.68Z" fill="url(#paint0_linear_0_1)" transform="matrix(1 0 0 1 0 0)"></path>
 <path d="M2499.06 3150.02C2499.53 3149.11 2500.48 3148.53 2501.51 3148.53H2509.62L2499.71 3167.7C2499.11 3168.87 2497.9 3169.6 2496.58 3169.6H2488.94L2499.06 3150.02Z" fill="#3A82FA" transform="matrix(1 0 0 1 0 0)"></path>
@@ -167,22 +195,15 @@ details{margin:9px 0}
 <stop offset="1"></stop>
 </linearGradient></defs></svg> 广告主工作台</div>
 <small>工作台</small>
-<a class="nav" href="dsp.html?workspace=1&amp;demo=1&amp;tab=plans&amp;review=1"><img src="assets/figma-nav-plans.svg" width="18" alt="">广告管理</a>
-<a class="nav" href="../report-query/dsp.html?demo=1&amp;review=1"><img src="assets/figma-nav-report.svg" width="18" alt="">数据报表</a>
+<a class="nav" href="dsp.html?workspace=1&amp;demo=1&amp;tab=plans"><img src="assets/figma-nav-plans.svg" width="18" alt="">广告管理</a>
+<a class="nav" href="../report-query/dsp.html?demo=1"><img src="assets/figma-nav-report.svg" width="18" alt="">数据报表</a>
 <a class="nav active" href="recharge.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="15" rx="3"/><path d="M3 10h18M6 15h5"/></svg>财务管理</a>
 <div class="who"><div class="avatar">T1</div><div>演示环境<br><small>V2.3 · 资金管理</small></div></div>
+</div>
 </aside>
 <header class="row"><div class="crumb">广告主工作台　/　<b>财务管理</b></div><div class="flex">
 <select id="account" aria-label="当前广告主"><option value="0">星河互动 · 8000186</option><option value="1">云帆传媒 · 8000197</option></select>
-<details class="history-menu" id="historyMenu">
-<summary>V2.3 · 切换版本</summary>
-<nav id="versions" aria-label="历史 Demo">
-<a href="recharge.html" aria-current="page">V2.3 线上充值评审稿</a>
-<a href="../v2.2/dsp.html?demo=1&amp;review=1">V2.2 开发稿</a>
-<a href="../v2.1-design/dsp.html?demo=1&amp;review=1">V2.1 设计对接稿</a>
-<a href="../report-query/dsp.html?demo=1&amp;review=1">数据报告 · 查询下载方案</a>
-<a href="../review-20260929/dsp.html?demo=1&amp;review=1">现有评审基线 · 冻结</a>
-</nav></details></div></header>
+<span class="badge off">V2.3 演示</span></div></header>
 <main><article>
 <div class="row top"><h1 id="title">资金管理</h1><button class="primary" id="start">＋ 线上充值</button></div>
 <div id="summary" class="summary"></div>
@@ -237,20 +258,20 @@ const seed=()=>{
 };
 function change(x,status,log,time=Date.now()){x.status=status;x.logs.push({time,log,status})}
 let data,owner=0,hidden=false,page=1,showMine=false,current='',snapshot='',proof='',generation=0,flow='',pending=null,toastId;
-const menu=$('historyMenu');
-document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
-window.addEventListener('pageshow',()=>{menu.open=false});
-// Keep a working menu even when the shared catalog is temporarily unavailable.
-if(location.protocol!=='file:')fetch('../../versioning/versions.json',{cache:'no-store'}).then(r=>r.json()).then(({versions})=>{
- for(const item of versions){
-  const dest=new URL('../../'+item.path+'dsp.html',location.href);
-  if(!item.path.startsWith('versions/')||dest.origin!==location.origin||item.id==='v2.3')continue;
-  let link=Array.from($('versions').children).find(a=>new URL(a.href).pathname===dest.pathname);
-  if(!link){link=document.createElement('a');dest.search='?demo=1&review=1';link.href=dest.href;$('versions').append(link)}
-  link.textContent=item.label;
+// Use the existing review-only switcher and pass the same mode to the navigation.
+if(new URLSearchParams(location.search).get('review')==='1'){
+ const sidebar=document.querySelector('aside');
+ const tools=document.createElement('details');
+ tools.id='scopeReviewTools';
+ tools.className='scope-review-tools';
+ tools.append(document.createElement('summary'));
+ sidebar.append(tools);
+ for(const a of sidebar.querySelectorAll('a.nav')){
+  const dest=new URL(a.href);
+  dest.searchParams.set('review','1');
+  a.href=dest.href;
  }
-}).catch(()=>{});
+}
 const get=()=>data.orders.find(x=>x.owner===owner&&x.id===current);
 function read(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function save(){
