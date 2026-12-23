@@ -50,7 +50,7 @@ article{max-width:1480px;margin:auto}
 .balance button{color:white;margin-left:5px}
 .big{font-size:clamp(28px,2.8vw,40px);font-weight:650;letter-spacing:-.5px;line-height:1.3;margin:14px 0 10px}
 .big em{font-weight:500;font-style:normal;font-size:15px;letter-spacing:0}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px}
 .metric,.metric:hover{border:0;padding:4px;display:grid;text-align:center;border-radius:8px;gap:0;position:relative}
 .metric:not(:last-child):after{position:absolute;content:'';height:65%;top:17%;right:0;border-right:1px solid var(--line)}
 .metric:hover,.metric.on{background:var(--tint)}
@@ -136,7 +136,7 @@ details{margin:9px 0}
 @media(max-width:1150px){aside{width:166px;padding:0 10px}.brand{font-size:15px;gap:5px;margin-inline:2px}.brand svg{width:37px}header,main{margin-left:166px;padding-inline:2%}td,th{padding-inline:8px}.balance,.overview{padding:18px}}
 @media(max-width:1000px){aside{display:none}header,main{margin:0;padding-inline:16px}.top{margin-bottom:15px}main{padding-top:19px}}
 @media(max-width:780px){.summary{grid-template-columns:1fr;gap:12px;margin-bottom:14px}.balance,.overview{padding:15px 17px}.big{margin:7px 0}.metrics{margin-top:7px}.metric b{font-size:22px}.metric span{font-size:12px}.metric{padding:3px 0}.crumb{font-size:0}.crumb b{font-size:14px}header{height:56px;gap:4px}header .flex{gap:5px}header select,header button{font-size:12px;padding:7px}h1{font-size:21px}h2{font-size:16px}.recordTitle{padding:15px}.toolbar{padding:0 15px 13px;gap:7px}.toolbar .search{max-width:100%;flex-basis:100%}.toolbar select{flex:1;padding:8px 4px}.date{flex:1 0 100%;order:5}.date input{flex:1;max-width:none}.toolbar .link{padding:6px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 15px;align-items:center;gap:6px;border-top:1px solid var(--line)}td,td:first-child,td:last-child{padding:0;border:0;text-align:left}td:nth-child(2),td:nth-child(4),td:last-child{text-align:right}td:nth-child(5){grid-area:1/2;text-align:right}td:nth-child(2){grid-area:3/1;text-align:left;color:var(--muted);font-size:12px}td:nth-child(3):before,td:nth-child(4):before{display:block;color:var(--muted);font-size:12px;font-weight:400;content:attr(data-label)}.empty{grid-column:1/-1}.dhead{padding:15px 17px 12px}#content{padding:16px}.steps{gap:4px}.steps span{gap:3px}.actions{gap:7px}.actions button{flex:auto;padding:10px}.qr{width:88px;height:88px}.address b{font-size:12px}.box,.notice{padding:12px}.fields{font-size:13px}.demo{font-size:11px;gap:5px}.top button.primary{padding:9px 13px}.presets button{font-size:13px}input,textarea{font-size:16px}}
-@media(max-width:430px){.crumb{display:none}header .flex{width:100%;justify-content:space-between}header select{max-width:49%}main{padding-inline:12px}.steps span{font-size:11px}.steps b{width:17px;height:17px}}
+@media(max-width:430px){.crumb{display:none}header .flex{width:100%;justify-content:space-between}header select{max-width:65%}main{padding-inline:12px}.steps span{font-size:11px}.steps b{width:17px;height:17px}}
 .receipt .fields>b{color:var(--ink)}
 @media(max-width:780px){
  td:nth-child(3){text-align:left}
@@ -161,9 +161,9 @@ details{margin:9px 0}
 <a class="nav active" href="recharge.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="15" rx="3"/><path d="M3 10h18M6 15h5"/></svg>财务管理</a>
 <div class="who"><div class="avatar">T1</div><div>演示环境<br><small>V2.3 · 资金管理</small></div></div>
 </aside>
-<header class="row"><div class="crumb">广告主后台　/　<b>财务管理</b></div><div class="flex">
+<header class="row"><div class="crumb">广告主工作台　/　<b>财务管理</b></div><div class="flex">
 <select id="account" aria-label="当前广告主"><option value="0">星河互动 · 8000186</option><option value="1">云帆传媒 · 8000197</option></select>
-<button id="switch">模拟财务</button></div></header>
+<span class="badge off">V2.3 演示</span></div></header>
 <main><article>
 <div class="row top"><h1 id="title">资金管理</h1><button class="primary" id="start">＋ 线上充值</button></div>
 <div id="summary" class="summary"></div>
@@ -200,7 +200,7 @@ const actions=(label,action,extra='')=>`<div class="actions">${extra}${button(la
 const steps=n=>`<div class="steps">${['创建订单','转账','上传凭证','审核入账'].map((s,i)=>`<span class="${i===n?'active':i<n?'done':''}"><b>${i<n?'✓':i+1}</b>${s}</span>`).join('<i></i>')}</div>`;
 const seed=()=>{
  const now=Date.now(),ago=m=>now-m*60000;
- const list=[['ON-1223-014',20000,12,'待补凭证'],['ON-1223-013',50000,43,'待审核'],['ON-1223-012',30000,85,'需补充','凭证未显示交易时间，请补交包含时间和交易编号的完整截图。'],['ON-1222-011',100000,620,'已超时'],['ON-1222-010',20000,1560,'已入账'],['TR-1221-009',100000,2850,'已入账'],['ON-1220-008',50000,4120,'核实中','申报金额与到账记录不一致，财务正在核对。']];
+ const list=[['ON-1223-014',20000,12,'待补凭证'],['ON-1223-013',50000,43,'待审核'],['ON-1223-012',30000,85,'需补充','凭证未显示交易时间，请补交包含时间和交易编号的完整截图。'],['ON-1222-011',100000,620,'已超时'],['ON-1222-010',20000,1560,'已入账'],['TR-1221-009',100000,2850,'已入账'],['ON-1220-008',50000,4120,'核实中','申报金额与到账记录不一致，正在核对。']];
  const orders=list.map(([id,amt,m,status,reason=''],i)=>{
   const off=id.startsWith('TR'),t=ago(m),x={id,amt,t,end:t+900000,off,owner:0,reason,logs:[],versions:[]};
   change(x,off?'已入账':'待付款',off?'线下转账已确认':'已生成充值单',t);
@@ -217,7 +217,7 @@ const seed=()=>{
  return {orders,balances:[120000,36000],updated:[ago(1130),ago(220)]}
 };
 function change(x,status,log,time=Date.now()){x.status=status;x.logs.push({time,log,status})}
-let data,owner=0,finance=false,hidden=false,page=1,showMine=false,current='',snapshot='',proof='',generation=0,flow='',pending=null,toastId;
+let data,owner=0,hidden=false,page=1,showMine=false,current='',snapshot='',proof='',generation=0,flow='',pending=null,toastId;
 const get=()=>data.orders.find(x=>x.owner===owner&&x.id===current);
 function read(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 function save(){
@@ -234,22 +234,18 @@ function toast(msg){clearTimeout(toastId);$('toast').textContent=msg;toastId=set
 function resetFilters(){for(const id of ['q','source','filter','from','to'])$(id).value='';showMine=false;page=1;draw()}
 function draw(){
  const records=data.orders.filter(x=>x.owner===owner);
- $('title').textContent=finance?'充值审核 · 财务模拟':'资金管理';
- $('start').style.display=finance?'none':'';
- $('listTitle').textContent=finance?'充值审核记录':'资金记录';
- $('switch').textContent=finance?'返回广告主':'模拟财务';
- const metrics=finance?['待审核','核实中','入账中','已入账']:['待补凭证','需补充','待审核','入账中'];
+ const metrics=['待补凭证','需补充','待审核','核实中','入账中'];
  $('summary').innerHTML=`<div class="panel balance"><div class="flex">可用余额${button(hidden?'显示':'隐藏','hide','link')}</div><div class="big" id="balance">${hidden?'••••••':fmt(data.balances[owner])} <em>USD</em></div><small>${ids[owner]}　·　更新于 ${stamp(data.updated[owner]).slice(5)}</small></div>
- <div class="panel overview"><div class="row"><h3>${finance?'财务处理进度':'充值进度'}</h3>${button(showMine?'查看全部 →':finance?'只看待处理 →':'只看待我处理 →','mine','link')}</div>
+ <div class="panel overview"><div class="row"><h3>充值进度</h3>${button(showMine?'查看全部 →':'只看待处理 →','mine','link')}</div>
  <div class="metrics">${metrics.map(s=>`<button class="metric ${$('filter').value===s?'on':''}" data-action="filter" data-id="${s}"><b class="${['待补凭证','需补充'].includes(s)?'attn':'work'}">${records.filter(x=>x.status===s).length}</b><span>${s}</span></button>`).join('')}</div></div>`;
  const q=$('q').value.trim().toUpperCase(),from=$('from').value,to=$('to').value;
  const results=records.filter(x=>{
  const day=stamp(x.t).slice(0,10);
- return (!showMine||(finance?['待审核','核实中','入账中']:['待付款','待补凭证','需补充']).includes(x.status))&&(!from||day>=from)&&(!to||day<=to)&&(!q||[x.id,x.ledger||''].some(a=>a.includes(q)))&&(!$('source').value||$('source').value===(x.off?'线下转账':'线上充值'))&&(!$('filter').value||x.status===$('filter').value)
+ return (!showMine||['待付款','待补凭证','需补充','待审核','核实中','入账中'].includes(x.status))&&(!from||day>=from)&&(!to||day<=to)&&(!q||[x.id,x.ledger||''].some(a=>a.includes(q)))&&(!$('source').value||$('source').value===(x.off?'线下转账':'线上充值'))&&(!$('filter').value||x.status===$('filter').value)
  });
  const max=Math.max(1,Math.ceil(results.length/7));page=Math.min(page,max);
  $('rows').innerHTML=results.slice((page-1)*7,page*7).map(x=>{
- const label=(finance?{'待审核':'审核','核实中':'处理核实','入账中':'处理入账'}:{'待付款':'继续付款','待补凭证':'上传凭证','需补充':'补交凭证','已超时':'查看处理方式','入账中':'刷新结果','待审核':'查看进度','核实中':'查看进度'})[x.status]||'查看详情';
+ const label=nextStep[x.status]?.[0]||(x.status==='已超时'?'查看处理方式':'查看详情');
  return `<tr><td>${button(esc(x.id),'detail','link',x.id)}<small>${stamp(x.t)}</small></td><td>${x.off?'线下转账':'线上充值'}</td><td class="right" data-label="付款金额">${pay(x)}</td><td class="right money" data-label="实际入账">${actual(x)}</td><td>${pill(x.status)}</td><td>${button(label,'open','link',x.id)}</td></tr>`
  }).join('')||`<tr><td class="empty" colspan="6">${from&&to&&from>to?'开始日期不能晚于结束日期':'没有符合条件的资金记录'}　${button('清除筛选','clear','link')}</td></tr>`;
  $('pager').innerHTML=`<small>共 ${results.length} 条${showMine?' · 待处理':''}　·　UTC+8</small><div class="flex"><button data-action="prev" ${page<=1?'disabled':''}>上一页</button>${page} / ${max}<button data-action="next" ${page>=max?'disabled':''}>下一页</button></div>`;
@@ -322,11 +318,11 @@ function receipt(v,x){
 function upload(late=false){
  const x=get(),redo=x.status==='需补充';
  modal(late?'已付款，申请核实':redo?'补交付款凭证':'上传付款凭证',steps(2)+info(x)+
- (late?notice('本单已超时，请勿再次转账。请填写实际付款信息，由财务核实。',true)+`<label for="paidSum">实际付款金额（USDT）</label><input id="paidSum" inputmode="decimal" value="${fmt(x.amt).replaceAll(',','')}"><label for="paidAt">实际付款时间（UTC+8）</label><input type="datetime-local" id="paidAt" value="${stamp(x.t+60000).replace(' ','T')}">`:redo?notice(x.reason+' 请在原单补交，无需重新付款。',true):'')+
+ (late?notice('本单已超时，请勿再次转账。请填写实际付款信息，提交后继续核实。',true)+`<label for="paidSum">实际付款金额（USDT）</label><input id="paidSum" inputmode="decimal" value="${fmt(x.amt).replaceAll(',','')}"><label for="paidAt">实际付款时间（UTC+8）</label><input type="datetime-local" id="paidAt" value="${stamp(x.t+60000).replace(' ','T')}">`:redo?notice(x.reason+' 请在原单补交，无需重新付款。',true):'')+
  payerInput(x)+`<label for="file">付款凭证 <span class="attn">（必传）</span></label><small>请保留付款金额、时间和交易编号。请勿上传真实凭证。</small>
  <div class="drop"><div id="preview"></div><input hidden type="file" accept="image/png,image/jpeg" id="file">
  <div class="row" style="justify-content:center">${button('选择图片','file')}${button('使用示例凭证','sample','link')}</div>
- <small>JPG / PNG，单张不超过 5 MB</small></div>`+actions(late?'提交核实申请':'提交财务审核','submit',button('稍后继续','exit')),late?'late':'upload');
+ <small>JPG / PNG，单张不超过 5 MB</small></div>`+actions(late?'提交核实申请':'提交审核','submit',button('稍后继续','exit')),late?'late':'upload');
  $('file').onchange=()=>imageProof($('file').files[0]);
  for(const id of ['payer','paidSum','paidAt'])if($(id))$(id).oninput=()=>{if(proof==='sample')preview('')}
 }
@@ -360,29 +356,29 @@ function submit(){
  commit(late?'核实中':'待审核',late?'已提交超时付款核实申请':'已提交第 '+x.versions.length+' 份凭证')
 }
 
-const customerNext={'待付款':['继续付款','pay'],'待补凭证':['上传凭证','upload'],'需补充':['补交凭证','upload'],'入账中':['刷新结果','detail'],'已超时':['已付款，申请核实','late']};
+const nextStep={'待付款':['继续付款','pay'],'待补凭证':['上传凭证','upload'],'需补充':['补交凭证','upload'],'待审核':['核对收款','audit'],'核实中':['继续核实','audit'],'入账中':['处理入账','audit']};
 const reviewable=x=>['待审核','核实中','入账中'].includes(x.status);
 function detail(){
  const x=get(),s=x.status;
- const msg={'待付款':'若已转账，请从原单继续提交凭证，不要重复付款。','待补凭证':'付款声明已保存。请上传凭证并提交，财务才会收到审核申请。','待审核':'凭证已提交。财务核实并完成入账前，可用余额不变。','需补充':x.reason+' 请在本单补交，不要再次付款。','入账中':'审核已通过，正在等待入账结果。可用余额暂未增加，请勿重复付款。','已入账':'资金已计入本广告主可用余额。','已超时':'本单已过期，请勿继续转账。若已付款，请在原单申请核实；未付款可重新下单。','核实中':x.reason+' 请勿重复付款。','已关闭':x.reason+' 如已付款，请将原单号提供给对接商务复核。'}[s];
- const act=finance?(reviewable(x)?['处理此单','audit']:null):customerNext[s];
+ const msg={'待付款':'若已转账，请从原单继续提交凭证，不要重复付款。','待补凭证':'付款声明已保存。请上传付款凭证并提交审核，无需再次付款。','待审核':'凭证已提交，请核对收款记录。实际入账前，可用余额不变。','需补充':x.reason+' 请在本单补交，不要再次付款。','入账中':'审核已通过，正在等待入账结果。可用余额暂未增加，请勿重复付款。','已入账':'资金已计入本广告主可用余额。','已超时':'本单已过期，请勿继续转账。若已付款，请在原单申请核实；未付款可重新下单。','核实中':x.reason+' 请勿重复付款。','已关闭':x.reason+' 如已付款，请将原单号提供给对接商务复核。'}[s];
+ const act=s==='已超时'?['已付款，申请核实','late']:nextStep[s];
  const logs=x.logs.slice().reverse().map(l=>`<p>${esc(l.log)}<small>${stamp(l.time)} · ${esc(l.status)}</small></p>`).join('');
  let end=button('返回资金记录','exit');
- if(!finance&&s==='已超时')end=button('未付款，重新下单','retry');
- modal('资金记录详情',(!x.off&&!finance?steps(s==='待付款'||s==='已超时'?1:s==='待补凭证'||s==='需补充'?2:3):'')+info(x)+notice(msg,['需补充','已超时','核实中'].includes(s))+
- fields([['资金来源',x.off?'线下转账':'线上充值 · TRC20'],['发起时间',stamp(x.t)+' UTC+8'],...(finance&&x.basis?[['入账依据',x.basis]]:[]),['实际入账',actual(x)],...(x.ledger?[['入账流水号',x.ledger],['入账时间',stamp(x.posted)+' UTC+8']]:[]),...(x.payer?[['付款方地址',x.payer]]:[]),...(x.ref?[['收款记录号',x.ref]]:[]),...(x.caseId?[['核实编号',x.caseId]]:[])])+
+ if(s==='已超时')end=button('未付款，重新下单','retry');
+ modal('资金记录详情',(!x.off?steps(s==='待付款'||s==='已超时'?1:s==='待补凭证'||s==='需补充'?2:3):'')+info(x)+notice(msg,['需补充','已超时','核实中'].includes(s))+
+ fields([['资金来源',x.off?'线下转账':'线上充值 · TRC20'],['发起时间',stamp(x.t)+' UTC+8'],...(x.basis?[['入账依据',x.basis]]:[]),['实际入账',actual(x)],...(x.ledger?[['入账流水号',x.ledger],['入账时间',stamp(x.posted)+' UTC+8']]:[]),...(x.payer?[['付款方地址',x.payer]]:[]),...(x.ref?[['收款记录号',x.ref]]:[]),...(x.caseId?[['核实编号',x.caseId]]:[])])+
  (act?actions(...act,end):`<div class="actions">${end}</div>`)+proofs(x)+`<h3>处理进度</h3><div class="timeline">${logs}</div>`,'detail')
 }
 function proofs(x,show=false){
  return x.versions.slice().reverse().map((v,i)=>`<details ${show&&i===0?'open':''}><summary>付款凭证 · 第 ${x.versions.length-i} 版　${stamp(v.time)}</summary>${fields([['申报付款',fmt(v.paid)+' USDT'],['付款方',v.payer],...(v.paidTime?[['付款时间',v.paidTime]]:[])])}${receipt(v,x)}</details>`).join('')
 }
-const reasons=['凭证未显示交易时间，请补交完整截图。','付款方地址不符，请更正后重新提交。','收款记录暂未查到，财务正在核实。','实际收款与申报金额不一致，财务正在核对差额。','该笔收款可能已关联其他订单，请核实。','经复核未发生转账，终止本次申请。'];
+const reasons=['凭证未显示交易时间，请补交完整截图。','付款方地址不符，请更正后重新提交。','收款记录暂未查到，正在核实。','实际收款与申报金额不一致，正在核对差额。','该笔收款可能已关联其他订单，请核实。','经复核未发生转账，终止本次申请。'];
 function audit(){
- const x=get();if(!finance||!reviewable(x))return;
- if(x.status==='入账中')return modal('模拟财务 · 等待记账',info(x)+fields([['收款记录号',x.ref],['实收',fmt(x.received)+' USDT'],['待入账',fmt(x.credit)+' USD']])+notice('审核已通过，但尚未生成成功流水。模拟收到入账回执后，余额只更新一次。')+actions('模拟入账成功','post',button('回执异常，转核实','missing')),'post');
+ const x=get();if(!reviewable(x))return;
+ if(x.status==='入账中')return modal('处理入账',info(x)+fields([['收款记录号',x.ref],['实收',fmt(x.received)+' USDT'],['待入账',fmt(x.credit)+' USD']])+notice('审核已通过，但尚未生成成功流水。模拟收到入账回执后，余额只更新一次。')+actions('模拟入账成功','post',button('回执异常，转核实','missing')),'post');
  const v=x.versions.at(-1);
- modal('模拟财务 · 收款核对',info(x)+proofs(x,true)+
- `<h3>核实收款记录</h3><small>仅模拟内部操作。请核对收款归属、实收金额及凭证，切勿填写真实数据。</small>
+ modal('核对收款',info(x)+proofs(x,true)+
+ `<h3>核实收款记录</h3><small>请核对收款归属、实收金额及凭证，切勿填写真实数据。</small>
  <label for="ref">收款记录号（跨订单查重）</label><input id="ref" value="${esc(x.ref||'DEMO-RCPT-'+x.id.slice(3))}">
  <label for="received">实际收款（USDT）</label><input inputmode="decimal" id="received" value="${((x.received||v.paid)/100).toFixed(2)}">
  <label for="credit">实际入账（USD）</label><input inputmode="decimal" id="credit" placeholder="按核实结果填写，不预设汇率" value="${x.credit?(x.credit/100).toFixed(2):''}">
@@ -393,7 +389,7 @@ function audit(){
 }
 function used(ref){return data.orders.some(x=>x.id!==current&&x.ref===ref)}
 function check(){
- if(!finance||flow!=='audit'||!fresh())return;
+ if(flow!=='audit'||!fresh())return;
  const x=get(),ref=$('ref').value.trim().toUpperCase(),credit=amount('credit'),received=amount('received'),basis=$('basis').value.trim();
  if(!/^[A-Z0-9_-]{5,48}$/.test(ref))return error('请核对收款记录号。');
  if(used(ref))return error('该收款记录已关联其他订单，不可重复入账。请转核实。');
@@ -404,18 +400,18 @@ function check(){
  pending={ref,credit,received,basis}
 }
 function handle(a){
- if(!finance||!fresh())return;
+ if(!fresh())return;
  const x=get();if(!reviewable(x))return;
  if(a==='approve'&&flow==='check'&&pending){
   if(used(pending.ref))return error('该笔收款已被使用，请返回核实。');
-  Object.assign(x,pending);commit('入账中','财务审核通过，等待入账结果');return
+  Object.assign(x,pending);commit('入账中','审核通过，等待入账结果');return
  }
  if(a==='post'&&flow==='post'&&x.status==='入账中'&&!x.ledger){
   if(used(x.ref))return error('该收款记录已被使用。');
   x.ledger='BL-'+x.id.slice(3);x.posted=Date.now();data.balances[owner]+=x.credit;data.updated[owner]=x.posted;
   commit('已入账','入账成功，余额已更新');return
  }
- if(a==='missing'&&flow==='post'){x.caseId='CK-'+x.id.slice(3);x.reason='入账结果待确认，财务正在核对流水。';commit('核实中',x.reason);return}
+ if(a==='missing'&&flow==='post'){x.caseId='CK-'+x.id.slice(3);x.reason='入账结果待确认，正在核对流水。';commit('核实中',x.reason);return}
  if(flow!=='audit')return;
  const i=Number($('reason').value);
  if(!$('reason').value)return error('请先选择处理原因。');
@@ -427,9 +423,9 @@ function handle(a){
 function openOrder(id,direct){
  current=id;data=read()||data;expire();draw();const x=get();if(!x)return;
  if(direct){
-  if(finance&&reviewable(x))return audit();
-  if(!finance&&x.status==='待付款')return payment();
-  if(!finance&&['待补凭证','需补充'].includes(x.status))return upload()
+  if(reviewable(x))return audit();
+  if(x.status==='待付款')return payment();
+  if(['待补凭证','需补充'].includes(x.status))return upload()
  }
  detail()
 }
@@ -437,9 +433,8 @@ function refresh(){data=read()||data;expire();draw()}
 $('start').onclick=start;$('clear').onclick=resetFilters;
 $('filter').innerHTML='<option value="">全部状态</option>'+states.map(s=>`<option>${s}</option>`).join('');
 $('account').onchange=()=>{owner=+$('account').value;current='';refresh();resetFilters()};
-$('switch').onclick=()=>{finance=!finance;current='';refresh();resetFilters()};
 $('refresh').onclick=()=>{refresh();toast('记录已刷新')};
-$('reset').onclick=()=>{if(confirm('恢复示例数据？本浏览器中的演示订单和凭证将被清除。')){data=seed();save();current='';finance=false;owner=0;$('account').value='0';hidden=false;resetFilters()}};
+$('reset').onclick=()=>{if(confirm('恢复示例数据？本浏览器中的演示订单和凭证将被清除。')){data=seed();save();current='';owner=0;$('account').value='0';hidden=false;resetFilters()}};
 for(const k of ['source','filter','q','from','to'])$(k).oninput=()=>{if(k==='filter')showMine=false;page=1;draw()};
 $('close').onclick=leave;dlg.oncancel=e=>{e.preventDefault();leave()};
 document.addEventListener('click',async e=>{
