@@ -1,26 +1,482 @@
-<!DOCTYPE html><html lang="zh-CN"><script src="../../versioning/storage.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>财务管理 · T1 V2.3</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资金管理 · T1 Ads V2.3</title>
+<script src="../../versioning/storage.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#172740;background:#f6f8fa;font:14px/1.55 "PingFang SC","Microsoft YaHei","Alibaba PuHuiTi 3.0",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #dce3ef;background:white;color:#33435a;padding:8px 15px;border-radius:8px}button:hover{border-color:#768bdf}button:disabled{cursor:not-allowed;opacity:.55}.primary{background:linear-gradient(160deg,#396fe5,#6457dc);color:white;border-color:transparent}.link{padding:4px 6px;border:none;background:transparent;color:#4169d5}aside{width:248px;background:white;position:fixed;inset:0 auto 0 0;border-right:1px solid #e9edf2;padding:18px 14px;display:flex;flex-direction:column}.logo{width:60px;margin:0 10px 20px}.meta,small{color:#677991}.label{font-size:11px;letter-spacing:.12em;color:#7889a1;font-weight:600}.side{padding:14px;margin:2px 0;border-radius:10px;display:flex;align-items:center;gap:12px}.side img{width:25px}.active{color:#415fd4;background:#edf2ff;font-weight:600}.foot{margin-top:auto;padding:14px;border-top:1px solid #e9edf2}header,main{margin-left:248px}header{height:64px;background:white;border-bottom:1px solid #e9edf2;padding:0 32px;display:flex;align-items:center;justify-content:space-between}.chip,.pill{display:inline-block;background:#edf2ff;color:#4d64ae;border-radius:20px;font-size:12px;padding:4px 10px}.pill.ok{background:#e5f6ee;color:#197457}.pill.wait{background:#fff2dc;color:#8c5c12}main{padding:30px clamp(20px,3vw,54px);max-width:1460px}h1{margin:2px 0 4px;font-size:28px}h2{font-size:18px;margin:0 0 8px}p{margin:6px 0}.heading,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:24px 0 18px}.card,dialog{background:white;border:1px solid #e3e8f0;border-radius:14px;padding:24px}.hero{background:linear-gradient(118deg,#eff2ff,#f9fbff 72%);border-color:#dce3fc}.money{display:block;font-size:36px;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.money small{font-size:14px;letter-spacing:0}.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tbl{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th,td{border-bottom:1px solid #edf0f5;padding:13px 9px}th{background:#f7f9fc;color:#60718a;font-size:12px}td{font-size:13px}select,input{padding:9px 11px;border:1px solid #d4dce8;border-radius:8px;color:#22324b;background:white;max-width:100%}details{margin:18px 0;color:#667891}summary{cursor:pointer}dialog{width:min(510px,94vw);max-height:90vh;color:inherit;box-shadow:0 20px 90px #142b5133}dialog::backdrop{background:#18254159}label{display:block;font-weight:550;margin:15px 0 5px}label input,label select{display:block;width:100%;margin-top:5px}.box{margin:15px 0;background:#f3f6fc;border-radius:10px;padding:14px;overflow-wrap:anywhere}.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.err{color:#b64432}.kicker{font:600 11px/1.5 sans-serif;letter-spacing:.12em;color:#606fac}.step{color:#667998;font-size:12px;margin-top:6px}.badge{font-size:11px;color:#7484a2;letter-spacing:.06em}.rules{margin-top:12px;border-top:1px solid #e9edf2;padding-top:12px}.sqr{width:60px;height:60px;display:grid;place-content:center;border:2px dashed #8fa4c8;color:#7185a7;font-size:11px;text-align:center;float:right;margin:0 0 6px 10px}.sample{font-size:12px;color:#6b7b92}dialog img{max-width:100%;max-height:120px} @media(max-width:840px){aside{width:178px}header,main{margin-left:178px}.grid{grid-template-columns:1fr}}@media(max-width:650px){aside{display:none}header,main{margin:0}header{padding:0 16px}main{padding:20px 14px}.card{padding:16px}.grid{margin-top:16px;gap:10px}.heading{align-items:flex-start}.row{flex-wrap:wrap}h1{font-size:24px}.money{font-size:30px}.heading button{white-space:nowrap}}
-</style><body><aside><img class="logo" src="assets/t1-logo.svg" alt="T1"><div class="label side">广告主工作台</div><div class="side meta"><img src="assets/figma-nav-home.svg" alt="">首页</div><a class="side meta" href="dsp.html?workspace=1&amp;demo=1&amp;tab=plans" style="text-decoration:none"><img src="assets/figma-nav-plans.svg" alt="">广告管理</a><div class="side active"><img src="assets/figma-nav-report.svg" alt="">财务管理</div><div class="foot"><b>星河互动 · 示例广告主</b><br><small>ID 8000186</small></div></aside>
-<header><span>广告主后台　/　<b>财务管理</b></span><a href="dsp.html?workspace=1&amp;demo=1&amp;tab=plans" style="color:#4169d5">进入广告管理</a><span class="chip">V2.3　·　交互演示</span></header><main><div class="kicker">FINANCE WORKSPACE</div><div class="heading"><div><h1>资金管理</h1><p class="meta">查看广告主可用余额，办理充值并跟进到账进度。</p></div><button class="primary" onclick="start()">＋ 线上充值</button></div><div class="grid"><section class="card hero"><span class="label">广告主可用余额</span><strong class="money"><span id="balance"></span> <small>USD</small></strong><p>星河互动　<span class="meta">ID 8000186</span></p><small>线上充值与线下转账共用该余额，仅已入账金额可用于投放。</small></section><section class="card"><div class="label">充值进度</div><h2 style="margin-top:8px"><span id="pending"></span> 笔待财务审核</h2><p class="meta">付款后请提交凭证。财务核实后，入账结果会显示在资金记录中。</p><button class="link" onclick="filter.value='待审核';draw()">查看待审核订单 →</button></section></div>
-<section class="card"><div class="row"><div><h2>资金记录</h2><small>按订单查看来源、付款金额与实际入账金额。</small></div><select id="filter" aria-label="订单状态" onchange="draw()"><option>全部状态</option><option>待付款</option><option>待补凭证</option><option>待审核</option><option>已入账</option><option>审核未通过</option><option>已超时</option></select></div><div class="tbl" style="margin-top:16px"><table><thead><tr><th>订单号 / 发起时间</th><th>资金来源</th><th>付款金额</th><th>实际入账</th><th>状态</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<details id="tools"><summary>评审工具 · 模拟财务处理</summary><div id="reviewList" class="box"></div></details><p class="sample">本地演示，不接入支付或财务系统。勿使用真实地址、凭证或资金。</p></main>
-<dialog id="dlg"><div class="row"><div class="kicker">T1 FINANCE　/　V2.3</div><button class="link" aria-label="关闭" onclick="dlg.close()">关闭 ×</button></div><div id="body"></div></dialog>
+*{box-sizing:border-box}
+:root{--blue:#345dec;--ink:#172641;--line:#e4eaf3;--muted:#66768f;--bg:#f5f7fb;--tint:#eff4ff}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Alibaba PuHuiTi 3.0",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d8e1ed;border-radius:8px;background:white;min-width:0;padding:8px 12px;max-width:100%}
+button,a{cursor:pointer;transition:.15s;text-decoration:none}
+button{display:inline-flex;gap:6px;justify-content:center;align-items:center;font-weight:500}
+button:hover{color:var(--blue);border-color:#8da7fa}
+button:disabled{opacity:.5;cursor:default}
+input:focus,button:focus-visible,select:focus,textarea:focus{outline:3px solid #345dec22;border-color:var(--blue)}
+button.primary,.primary:hover{color:white;background:var(--blue);border-color:var(--blue);font-weight:600;box-shadow:0 2px 4px #355dee21}
+.primary:hover{filter:brightness(.95)}
+.link,.link:hover{background:none;border:0;color:var(--blue);padding:3px 0}
+svg{width:18px;height:18px;flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.5px}h2{font-size:18px}h3{font-size:15px}
+small,.muted{font-size:13px;color:var(--muted);font-weight:400}
+aside{width:202px;position:fixed;inset:0 auto 0 0;background:white;border-right:1px solid var(--line);padding:0 15px;display:flex;flex-direction:column}
+.brand,.nav,.row,.toolbar,.who,.flex{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+.brand{white-space:nowrap;font-size:15px;font-weight:700;height:74px;margin:0 8px 24px}
+.brand svg{width:46px;height:46px}
+aside small{margin:0 14px 10px;font-size:12px}
+.nav{border-radius:8px;color:#4d5c74;padding:12px 15px;margin-bottom:5px;gap:13px}
+.nav:hover,.nav.active{background:var(--tint);color:var(--blue)}
+.nav.active{font-weight:600}
+.who{margin-top:auto;border-top:1px solid var(--line);padding:20px 5px}
+.who small{margin:0;font-size:12px}
+.avatar{background:#e8efff;color:#315cce;width:35px;height:35px;border-radius:11px;display:grid;place-items:center;font-weight:700}
+header{margin-left:202px;padding:0 3%;height:66px;border-bottom:1px solid var(--line);background:white}
+header select{font-size:13px;cursor:pointer}
+.crumb{color:#78879f}.crumb b{color:var(--ink)}
+main{margin-left:202px;padding:26px 3% 40px}
+article{max-width:1480px;margin:auto}
+.top{margin-bottom:18px}
+.top .primary{padding:10px 19px}
+.panel{border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 3px 9px #1b3d7904}
+.summary{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;margin-bottom:22px}
+.balance,.overview{padding:22px 24px;position:relative}
+.balance{isolation:isolate;background:linear-gradient(115deg,#244bd3,#496ff2);overflow:hidden;color:white;border:none}
+.balance:after,.balance:before{content:'';position:absolute;width:310px;height:310px;right:-135px;bottom:-234px;transform:rotate(33deg);border-radius:70px;border:32px solid #ffffff0f;z-index:-1}
+.balance:after{bottom:-200px;right:-200px;transform:rotate(53deg)}
+.balance small{color:#e2eaff;font-size:12px}
+.balance button{color:white;margin-left:5px}
+.big{font-size:clamp(28px,2.8vw,40px);font-weight:650;letter-spacing:-.5px;line-height:1.3;margin:14px 0 10px}
+.big em{font-weight:500;font-style:normal;font-size:15px;letter-spacing:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px}
+.metric,.metric:hover{border:0;padding:4px;display:grid;text-align:center;border-radius:8px;gap:0;position:relative}
+.metric:not(:last-child):after{position:absolute;content:'';height:65%;top:17%;right:0;border-right:1px solid var(--line)}
+.metric:hover,.metric.on{background:var(--tint)}
+.metric b{font-size:25px}.metric span{font-size:13px;color:#556780}
+.attn{color:#a35c07}.work{color:var(--blue)}
+.records{overflow:hidden}
+.recordTitle{padding:20px 22px 14px}
+.toolbar{padding:0 22px 19px;gap:9px;flex-wrap:wrap}
+.toolbar>*{font-size:13px}
+.toolbar .search{position:relative;flex:1;min-width:156px;max-width:320px}
+.search svg{position:absolute;left:11px;top:10px;color:#8796aa}
+.search input{padding-left:36px;width:100%}
+.date{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.date input{padding:7px 6px;color:var(--ink);max-width:145px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+th,td{padding:14px 12px;border-bottom:1px solid #edf0f6;font-weight:400;font-size:13px}
+th:first-child,td:first-child{padding-left:22px}
+th:last-child,td:last-child{padding-right:22px;text-align:right}
+th{background:#f6f8fc;color:#586880;font-size:13px;padding-block:12px}
+td small{display:block;font-size:12px;margin-top:2px}
+td button.link{font-size:13px;font-weight:550}
+tbody tr:hover{background:#fafcff}
+.right{text-align:right}
+.money{font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#edf3ff;color:#315dce;border-radius:6px;font-size:12px;padding:4px 9px;white-space:nowrap}
+.badge:before{content:'';background:currentColor;width:6px;height:6px;border-radius:100%}
+.ok{background:#e7f8f2;color:#078462}
+.wait{background:#fff3df;color:#985300}
+.off{background:#f1f3f7;color:#626f84}
+.footer{padding:14px 21px}
+.footer button{padding:4px 9px}
+.demo{font-size:12px;color:#697b94;margin:19px auto 0;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.demo button{font-size:12px}
+.table{overflow:auto}
+.empty{text-align:center!important;padding:36px;color:var(--muted)}
+dialog{background:white;color:inherit;border:0;box-shadow:0 20px 85px #00143838;padding:0;border-radius:19px;width:min(calc(100vw - 28px),555px);max-width:100%;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#0f1d3e66;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dhead{position:sticky;top:0;background:white;z-index:2;padding:20px 24px 14px;border-bottom:1px solid var(--line)}
+#close{border:0;padding:5px;color:var(--muted)}
+#content{padding:20px 24px 22px;overflow-wrap:anywhere}
+#content h3{margin:16px 0 8px}
+.steps{display:flex;align-items:center;gap:9px;font-size:12px;color:#8791a8;margin-bottom:20px}
+.steps span{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.steps b{display:grid;place-items:center;border-radius:50%;width:21px;height:21px;background:#eef1f7}
+.steps .active,.steps .done{color:var(--blue)}
+.steps .active b{background:var(--blue);color:white}
+.steps .done b{background:#e2eaff}
+.steps i{height:1px;background:#dce4f2;flex:1}
+.box,.notice{padding:14px 16px;border-radius:10px;background:#f5f8fd;margin:12px 0}
+.box:first-child{margin-top:0}
+.box strong{font-size:22px}
+.notice{color:#3159ac;background:#edf4ff;font-size:13px}
+.warn{color:#8e5109;background:#fff6e5}
+.fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:12px 0}
+.fields>span{color:var(--muted);font-size:13px}
+.fields>b{font-weight:500;text-align:right}
+label{display:block;margin:16px 0 6px;font-weight:550}
+label+input,label+select,textarea{width:100%;padding:10px 12px}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}
+.presets button{padding:8px 3px;font-weight:600}
+.presets .on,.chosen{border-color:var(--blue);background:var(--tint);color:var(--blue)}
+.actions{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.actions button{padding:10px 17px}
+.err{color:#be3333;font-size:13px;white-space:pre-line}
+.err:not(:empty){margin:14px 0 0}
+#timer{font-weight:600;white-space:nowrap}
+.qr{border:1px solid var(--line);width:116px;height:116px;border-radius:9px}
+.address{flex:1;min-width:0;display:grid;gap:5px;justify-items:start}
+.drop{border:1px dashed #99afe7;background:#f8faff;border-radius:10px;padding:18px;text-align:center;margin:10px 0}
+.drop img,details img{max-width:100%;max-height:155px;display:block;margin:7px auto}
+.drop small{display:block;margin:8px 0}
+.receipt{border:1px solid #d4e3ee;background:white;color:#2a475f;border-radius:10px;padding:14px;font-size:13px;text-align:left;margin:8px 0}
+.receipt b{color:#178166}
+.timeline{border-left:1px solid #dce5fa;margin:13px 5px;padding-left:17px}
+.timeline p{position:relative;margin:10px 0}
+.timeline p:before{position:absolute;left:-22px;top:6px;content:'';background:#7c9cf3;border:2px solid white;box-shadow:0 0 0 1px #c5d4ff;border-radius:10px;width:6px;height:6px}
+.timeline small{display:block;font-size:12px}
+summary{cursor:pointer;color:var(--blue);font-size:13px}
+details{margin:9px 0}
+#toast{position:fixed;bottom:26px;z-index:9;left:50%;transform:translateX(-50%);padding:10px 16px;background:var(--ink);color:white;border-radius:9px;max-width:92vw}
+#toast:empty{display:none}
+@media(max-width:1150px){aside{width:166px;padding:0 10px}.brand{font-size:15px;gap:5px;margin-inline:2px}.brand svg{width:37px}header,main{margin-left:166px;padding-inline:2%}td,th{padding-inline:8px}.balance,.overview{padding:18px}}
+@media(max-width:1000px){aside{display:none}header,main{margin:0;padding-inline:16px}.top{margin-bottom:15px}main{padding-top:19px}}
+@media(max-width:780px){.summary{grid-template-columns:1fr;gap:12px;margin-bottom:14px}.balance,.overview{padding:15px 17px}.big{margin:7px 0}.metrics{margin-top:7px}.metric b{font-size:22px}.metric span{font-size:12px}.metric{padding:3px 0}.crumb{font-size:0}.crumb b{font-size:14px}header{height:56px;gap:4px}header .flex{gap:5px}header select,header button{font-size:12px;padding:7px}h1{font-size:21px}h2{font-size:16px}.recordTitle{padding:15px}.toolbar{padding:0 15px 13px;gap:7px}.toolbar .search{max-width:100%;flex-basis:100%}.toolbar select{flex:1;padding:8px 4px}.date{flex:1 0 100%;order:5}.date input{flex:1;max-width:none}.toolbar .link{padding:6px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 15px;align-items:center;gap:6px;border-top:1px solid var(--line)}td,td:first-child,td:last-child{padding:0;border:0;text-align:left}td:nth-child(2),td:nth-child(4),td:last-child{text-align:right}td:nth-child(5){grid-area:1/2;text-align:right}td:nth-child(2){grid-area:3/1;text-align:left;color:var(--muted);font-size:12px}td:nth-child(3):before,td:nth-child(4):before{display:block;color:var(--muted);font-size:12px;font-weight:400;content:attr(data-label)}.empty{grid-column:1/-1}.dhead{padding:15px 17px 12px}#content{padding:16px}.steps{gap:4px}.steps span{gap:3px}.actions{gap:7px}.actions button{flex:auto;padding:10px}.qr{width:88px;height:88px}.address b{font-size:12px}.box,.notice{padding:12px}.fields{font-size:13px}.demo{font-size:11px;gap:5px}.top button.primary{padding:9px 13px}.presets button{font-size:13px}input,textarea{font-size:16px}}
+@media(max-width:430px){.crumb{display:none}header .flex{width:100%;justify-content:space-between}header select{max-width:49%}main{padding-inline:12px}.steps span{font-size:11px}.steps b{width:17px;height:17px}}
+.receipt .fields>b{color:var(--ink)}
+@media(max-width:780px){
+ td:nth-child(3){text-align:left}
+ #content:has(#file) .actions,#content:has(#payer) .actions{position:sticky;bottom:0;background:white;box-shadow:0 -5px 12px -12px #223c7f;padding:10px 0;margin:12px 0 -10px}
+ .drop{padding:10px}.receipt{padding:10px}.receipt .fields{gap:4px 10px;margin:6px 0}.drop small{margin:4px 0}
+}
+</style>
+</head>
+<body>
+<aside>
+<div class="brand"><!-- Original vectors exported from public Figma, 2026-09-29. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2464 3130 60 60" width="60" height="60"><path d="M2480.34 3167.68C2479.74 3168.86 2478.53 3169.6 2477.21 3169.6H2469.57L2481.67 3145.9H2466.38L2469.51 3139.99C2470.16 3138.77 2471.43 3138 2472.82 3138H2520.63L2517.87 3143.21C2516.99 3144.86 2515.27 3145.9 2513.39 3145.9H2491.47L2480.34 3167.68Z" fill="url(#paint0_linear_0_1)" transform="matrix(1 0 0 1 0 0)"></path>
+<path d="M2499.06 3150.02C2499.53 3149.11 2500.48 3148.53 2501.51 3148.53H2509.62L2499.71 3167.7C2499.11 3168.87 2497.9 3169.6 2496.58 3169.6H2488.94L2499.06 3150.02Z" fill="#3A82FA" transform="matrix(1 0 0 1 0 0)"></path>
+<path d="M2496.06 3174.99C2496.71 3174.99 2497.31 3175.14 2497.86 3175.45C2498.31 3175.7 2498.69 3176.03 2498.99 3176.44L2499.17 3176.71L2499.16 3176.72C2499.16 3176.73 2499.16 3176.74 2499.15 3176.74L2497.76 3177.57H2497.74L2497.72 3177.55C2497.52 3177.23 2497.29 3176.99 2497.02 3176.84C2496.76 3176.69 2496.44 3176.62 2496.06 3176.62C2495.66 3176.62 2495.32 3176.7 2495.02 3176.87C2494.73 3177.03 2494.5 3177.26 2494.33 3177.57C2494.17 3177.86 2494.09 3178.22 2494.09 3178.62C2494.09 3179.02 2494.17 3179.38 2494.33 3179.69C2494.5 3179.98 2494.73 3180.22 2495.02 3180.38C2495.32 3180.54 2495.66 3180.62 2496.06 3180.62C2496.42 3180.62 2496.74 3180.54 2497.01 3180.38C2497.23 3180.26 2497.44 3180.07 2497.64 3179.84L2497.8 3179.63L2497.82 3179.63L2499.15 3180.54L2499.16 3180.55L2499.16 3180.58C2498.82 3181.07 2498.38 3181.48 2497.83 3181.79C2497.29 3182.1 2496.7 3182.25 2496.06 3182.25C2495.4 3182.25 2494.79 3182.09 2494.22 3181.77C2493.67 3181.44 2493.23 3181 2492.89 3180.45C2492.57 3179.89 2492.4 3179.28 2492.4 3178.62C2492.4 3177.96 2492.57 3177.35 2492.89 3176.8C2493.23 3176.24 2493.67 3175.8 2494.22 3175.47C2494.79 3175.15 2495.4 3174.99 2496.06 3174.99ZM2503.67 3174.99C2504.33 3174.99 2504.94 3175.15 2505.49 3175.47C2506.05 3175.8 2506.5 3176.24 2506.82 3176.8C2507.15 3177.35 2507.31 3177.96 2507.31 3178.62C2507.31 3179.27 2507.15 3179.87 2506.82 3180.44C2506.5 3180.99 2506.05 3181.43 2505.49 3181.77C2504.94 3182.09 2504.33 3182.25 2503.67 3182.25C2503.01 3182.25 2502.4 3182.09 2501.83 3181.77C2501.28 3181.43 2500.84 3180.99 2500.51 3180.44C2500.19 3179.87 2500.02 3179.27 2500.02 3178.62C2500.02 3177.96 2500.19 3177.35 2500.51 3176.8C2500.85 3176.24 2501.29 3175.8 2501.85 3175.47C2502.41 3175.15 2503.02 3174.99 2503.67 3174.99ZM2468.91 3172.9C2468.92 3172.9 2468.92 3172.91 2468.92 3172.92C2468.93 3172.92 2468.93 3172.92 2468.93 3172.93V3175.13H2470.73C2470.74 3175.13 2470.74 3175.13 2470.74 3175.14C2470.75 3175.14 2470.76 3175.15 2470.76 3175.16V3176.67C2470.76 3176.68 2470.75 3176.69 2470.74 3176.7L2468.93 3176.7V3179.04C2468.93 3179.42 2468.98 3179.71 2469.07 3179.91C2469.16 3180.11 2469.34 3180.26 2469.59 3180.34C2469.85 3180.43 2470.23 3180.48 2470.73 3180.48C2470.74 3180.48 2470.74 3180.48 2470.74 3180.49C2470.75 3180.49 2470.76 3180.49 2470.76 3180.5V3182.08L2470.74 3182.11C2469.53 3182.1 2468.65 3181.86 2468.09 3181.4C2467.53 3180.92 2467.25 3180.23 2467.25 3179.3L2467.24 3176.7L2465.94 3176.7V3175.14C2465.95 3175.13 2465.96 3175.13 2465.96 3175.13H2467.24L2467.25 3172.92L2467.27 3172.9H2468.91ZM2474.86 3172.35C2474.87 3172.35 2474.87 3172.36 2474.87 3172.36C2474.88 3172.36 2474.89 3172.37 2474.89 3172.38V3182.08C2474.89 3182.09 2474.88 3182.1 2474.87 3182.11H2473.12V3174.06H2471.82V3172.36C2471.83 3172.36 2471.84 3172.35 2471.85 3172.35H2474.86ZM2479.87 3172.9C2479.88 3172.9 2479.88 3172.91 2479.88 3172.92C2479.89 3172.92 2479.9 3172.92 2479.9 3172.93V3175.13H2481.69C2481.7 3175.13 2481.7 3175.13 2481.71 3175.14C2481.71 3175.14 2481.72 3175.15 2481.72 3175.16V3176.67C2481.72 3176.68 2481.71 3176.69 2481.71 3176.7L2479.9 3176.7V3179.04C2479.9 3179.42 2479.94 3179.71 2480.03 3179.91C2480.13 3180.11 2480.3 3180.26 2480.56 3180.34C2480.81 3180.43 2481.19 3180.48 2481.69 3180.48C2481.7 3180.48 2481.7 3180.48 2481.71 3180.49C2481.71 3180.49 2481.72 3180.49 2481.72 3180.5V3182.08C2481.72 3182.09 2481.71 3182.1 2481.71 3182.11C2480.49 3182.1 2479.61 3181.86 2479.05 3181.4C2478.49 3180.92 2478.21 3180.23 2478.21 3179.3L2478.2 3176.7L2476.9 3176.7V3175.14C2476.91 3175.13 2476.92 3175.13 2476.92 3175.13H2478.2L2478.21 3172.92L2478.23 3172.9H2479.87ZM2485.82 3172.35C2485.83 3172.35 2485.83 3172.36 2485.83 3172.36C2485.84 3172.36 2485.85 3172.37 2485.85 3172.38V3182.08L2485.83 3182.11H2484.08V3174.06H2482.78V3172.36C2482.79 3172.36 2482.8 3172.35 2482.81 3172.35H2485.82ZM2490.59 3180.16C2490.6 3180.16 2490.61 3180.16 2490.61 3180.17C2490.61 3180.17 2490.62 3180.18 2490.62 3180.19V3182.08C2490.62 3182.09 2490.61 3182.1 2490.61 3182.11H2488.67V3180.17C2488.67 3180.16 2488.68 3180.16 2488.69 3180.16H2490.59ZM2516.87 3174.99C2517.31 3174.99 2517.71 3175.11 2518.07 3175.37C2518.43 3175.62 2518.72 3175.99 2518.93 3176.47C2519.14 3176.96 2519.25 3177.53 2519.25 3178.18V3182.08C2519.25 3182.09 2519.24 3182.1 2519.23 3182.11H2517.55V3178.18C2517.55 3177.82 2517.5 3177.52 2517.4 3177.29C2517.3 3177.05 2517.16 3176.88 2516.99 3176.78C2516.82 3176.67 2516.63 3176.62 2516.42 3176.62C2516.1 3176.62 2515.82 3176.68 2515.59 3176.82C2515.35 3176.95 2515.16 3177.17 2515.02 3177.49C2514.88 3177.8 2514.81 3178.23 2514.81 3178.76V3182.08C2514.81 3182.09 2514.8 3182.1 2514.79 3182.11H2513.12V3178.18C2513.12 3177.82 2513.07 3177.52 2512.96 3177.29C2512.86 3177.05 2512.73 3176.88 2512.55 3176.78C2512.38 3176.67 2512.19 3176.62 2511.98 3176.62C2511.67 3176.62 2511.39 3176.68 2511.15 3176.82C2510.91 3176.95 2510.72 3177.17 2510.58 3177.49C2510.44 3177.8 2510.37 3178.23 2510.37 3178.76V3182.08C2510.37 3182.09 2510.37 3182.1 2510.36 3182.11H2508.68V3175.14C2508.69 3175.13 2508.7 3175.13 2508.71 3175.13H2510.34C2510.35 3175.13 2510.36 3175.13 2510.36 3175.14C2510.37 3175.14 2510.37 3175.15 2510.37 3175.16L2510.37 3175.79L2510.52 3175.67C2511.09 3175.21 2511.73 3174.99 2512.43 3174.99C2512.87 3174.99 2513.27 3175.11 2513.63 3175.37C2513.93 3175.58 2514.18 3175.87 2514.38 3176.23C2514.55 3176.02 2514.74 3175.83 2514.95 3175.67C2515.53 3175.21 2516.16 3174.99 2516.87 3174.99ZM2503.67 3176.54C2503.28 3176.54 2502.94 3176.63 2502.65 3176.8C2502.36 3176.98 2502.14 3177.22 2501.98 3177.54C2501.83 3177.85 2501.75 3178.21 2501.75 3178.62C2501.75 3179.02 2501.83 3179.38 2501.99 3179.7C2502.15 3180.01 2502.37 3180.26 2502.65 3180.44C2502.94 3180.61 2503.28 3180.7 2503.67 3180.7C2504.06 3180.7 2504.39 3180.61 2504.68 3180.44C2504.98 3180.26 2505.2 3180.01 2505.35 3179.7C2505.5 3179.38 2505.58 3179.02 2505.58 3178.62C2505.58 3178.21 2505.5 3177.85 2505.35 3177.54C2505.2 3177.22 2504.98 3176.98 2504.68 3176.8C2504.39 3176.63 2504.06 3176.54 2503.67 3176.54Z" fill="#101422" transform="matrix(1 0 0 1 0 0)"></path>
+<path d="M2521.96 3163.81C2522.43 3163.81 2522.74 3164.31 2522.52 3164.73L2520.43 3168.79C2520.08 3169.47 2519.37 3169.91 2518.59 3169.91H2505.87C2505.4 3169.91 2505.09 3169.4 2505.31 3168.98L2507.4 3164.92C2507.75 3164.24 2508.46 3163.81 2509.24 3163.81H2521.96ZM2509.24 3164.64C2508.78 3164.64 2508.35 3164.9 2508.14 3165.31L2506.2 3169.07L2518.59 3169.07C2519 3169.07 2519.37 3168.88 2519.6 3168.55L2519.69 3168.41L2521.63 3164.64L2509.24 3164.64ZM2518.66 3164.77C2519.02 3164.73 2519.33 3164.78 2519.58 3164.94C2519.83 3165.09 2519.97 3165.32 2519.98 3165.63C2519.98 3165.63 2519.98 3165.63 2519.97 3165.64C2519.97 3165.64 2519.97 3165.64 2519.96 3165.64L2519.29 3165.85C2519.29 3165.86 2519.28 3165.86 2519.28 3165.86C2519.28 3165.85 2519.28 3165.85 2519.28 3165.85C2519.26 3165.66 2519.19 3165.51 2519.05 3165.42C2518.92 3165.33 2518.75 3165.29 2518.55 3165.32C2518.35 3165.34 2518.16 3165.42 2517.96 3165.57C2517.82 3165.66 2517.72 3165.78 2517.66 3165.9C2517.61 3166.02 2517.6 3166.13 2517.64 3166.24C2517.69 3166.33 2517.78 3166.4 2517.92 3166.42C2517.96 3166.44 2518.02 3166.45 2518.07 3166.46C2518.14 3166.46 2518.21 3166.47 2518.28 3166.48C2518.52 3166.5 2518.72 3166.54 2518.86 3166.58C2519.12 3166.67 2519.28 3166.81 2519.35 3167.01C2519.42 3167.2 2519.4 3167.42 2519.3 3167.65C2519.19 3167.89 2519.01 3168.12 2518.76 3168.32C2518.39 3168.63 2517.96 3168.81 2517.49 3168.86C2517.02 3168.91 2516.64 3168.83 2516.34 3168.63C2516.04 3168.41 2515.94 3168.12 2516.03 3167.74C2516.03 3167.73 2516.03 3167.73 2516.03 3167.73C2516.03 3167.73 2516.04 3167.72 2516.04 3167.72L2516.71 3167.64C2516.71 3167.64 2516.72 3167.64 2516.71 3167.64C2516.72 3167.64 2516.72 3167.65 2516.72 3167.65C2516.67 3167.88 2516.73 3168.06 2516.9 3168.18C2517.07 3168.31 2517.3 3168.36 2517.57 3168.33C2517.85 3168.3 2518.11 3168.18 2518.35 3167.99C2518.48 3167.88 2518.57 3167.76 2518.63 3167.64C2518.69 3167.52 2518.7 3167.41 2518.66 3167.31C2518.62 3167.21 2518.54 3167.14 2518.4 3167.1C2518.32 3167.08 2518.15 3167.04 2517.9 3167.01C2517.84 3167.01 2517.72 3166.99 2517.52 3166.96C2517.26 3166.91 2517.08 3166.78 2516.99 3166.58C2516.91 3166.37 2516.92 3166.13 2517.03 3165.87C2517.15 3165.6 2517.35 3165.37 2517.63 3165.18C2517.95 3164.94 2518.29 3164.81 2518.66 3164.77ZM2511.21 3164.82C2511.22 3164.82 2511.22 3164.83 2511.22 3164.83L2511.13 3168.81C2511.13 3168.81 2511.13 3168.82 2511.13 3168.82H2510.43C2510.43 3168.82 2510.43 3168.81 2510.43 3168.81L2510.46 3167.71H2508.87L2507.96 3168.81C2507.95 3168.81 2507.95 3168.82 2507.94 3168.82H2507.25C2507.25 3168.82 2507.25 3168.81 2507.25 3168.81L2510.56 3164.83C2510.56 3164.83 2510.57 3164.82 2510.58 3164.82H2511.21ZM2514.72 3164.82C2515.15 3164.82 2515.48 3164.91 2515.72 3165.1C2515.96 3165.28 2516.1 3165.53 2516.13 3165.83C2516.17 3166.14 2516.11 3166.47 2515.96 3166.82C2515.81 3167.17 2515.59 3167.5 2515.29 3167.81C2515 3168.11 2514.65 3168.36 2514.25 3168.54C2513.86 3168.73 2513.45 3168.82 2513.02 3168.82H2511.58C2511.59 3168.82 2511.59 3168.81 2511.59 3168.81L2513.28 3164.83C2513.28 3164.83 2513.28 3164.83 2513.28 3164.83C2513.29 3164.82 2513.29 3164.82 2513.3 3164.82H2514.72ZM2512.49 3168.23H2513.27C2513.58 3168.23 2513.86 3168.17 2514.13 3168.05C2514.39 3167.93 2514.63 3167.76 2514.82 3167.55C2515.02 3167.34 2515.17 3167.1 2515.29 3166.82C2515.41 3166.54 2515.46 3166.3 2515.45 3166.08C2515.43 3165.87 2515.35 3165.71 2515.18 3165.59C2515.02 3165.47 2514.78 3165.41 2514.47 3165.41H2513.7L2512.49 3168.23ZM2509.35 3167.13H2510.47L2510.5 3165.75L2509.35 3167.13Z" fill="#101422" transform="matrix(1 0 0 1 0 0)"></path><defs><linearGradient id="paint0_linear_0_1" x1="2489.51" y1="3127.47" x2="2489.51" y2="3169.6" gradientUnits="userSpaceOnUse">
+<stop stop-color="#232323"></stop>
+<stop offset="1"></stop>
+</linearGradient></defs></svg> 广告主工作台</div>
+<small>工作台</small>
+<a class="nav" href="dsp.html?workspace=1&amp;demo=1&amp;tab=plans"><img src="assets/figma-nav-plans.svg" width="18" alt="">广告管理</a>
+<a class="nav" href="../report-query/dsp.html?demo=1"><img src="assets/figma-nav-report.svg" width="18" alt="">数据报表</a>
+<a class="nav active" href="recharge.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="15" rx="3"/><path d="M3 10h18M6 15h5"/></svg>财务管理</a>
+<div class="who"><div class="avatar">T1</div><div>演示环境<br><small>V2.3 · 资金管理</small></div></div>
+</aside>
+<header class="row"><div class="crumb">广告主后台　/　<b>财务管理</b></div><div class="flex">
+<select id="account" aria-label="当前广告主"><option value="0">星河互动 · 8000186</option><option value="1">云帆传媒 · 8000197</option></select>
+<button id="switch">模拟财务</button></div></header>
+<main><article>
+<div class="row top"><h1 id="title">资金管理</h1><button class="primary" id="start">＋ 线上充值</button></div>
+<div id="summary" class="summary"></div>
+<section class="panel records">
+<div class="row recordTitle"><h2 id="listTitle">资金记录</h2><button class="link" id="refresh">↻ 刷新</button></div>
+<div class="toolbar">
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 5 5"/></svg><input id="q" placeholder="搜索订单号或流水号" aria-label="搜索订单号或流水号" type="search"></div>
+<select id="source" aria-label="资金来源"><option value="">全部来源</option><option>线上充值</option><option>线下转账</option></select>
+<select id="filter" aria-label="订单状态"></select>
+<div class="date"><input type="date" id="from" aria-label="开始日期"><span>至</span><input type="date" id="to" aria-label="结束日期"></div>
+<button id="clear" class="link">重置</button>
+</div>
+<div class="table"><table><thead><tr><th>单号 / 发起时间</th><th>资金来源</th><th class="right">付款金额</th><th class="right">实际入账</th><th>状态</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="pager" class="row footer"></div>
+</section>
+<div class="demo">V2.3 演示环境 · 仅限模拟数据，请勿真实转账或上传真实凭证。<button id="reset" class="link">重置演示数据</button></div>
+</article></main>
+<div role="status" id="toast"></div>
+<dialog id="dlg" aria-labelledby="heading"><div class="row dhead"><h2 id="heading"></h2><button aria-label="关闭" id="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="content"></div></dialog>
 <script>
-const $=id=>document.getElementById(id), filter=$('filter'),dlg=$('dlg'),body=$('body'),K='t1-v23-recharge-review-01',num=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}), seed=[{id:'ON-1127-016',date:'11/27 15:26',src:'线上充值',amt:200,unit:'USDT',credit:200,status:'已入账'},{id:'TR-1126-008',date:'11/26 10:42',src:'线下转账',amt:1000,unit:'USD',credit:1000,status:'已入账'}];let data;try{data=JSON.parse(localStorage.getItem(K))}catch{}if(!Array.isArray(data))data=seed;let current,proof=false;const get=()=>data.find(x=>x.id===current), time=()=>new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}), btn=(t,fn,cl='primary')=>'<button class="'+cl+'" onclick="'+fn+'">'+t+'</button>',note=t=>'<div class="box">'+t+'</div>',money=x=>num(x.amt)+' '+x.unit;
-function save(){try{localStorage.setItem(K,JSON.stringify(data))}catch{} draw()}
-function draw(){data.forEach(x=>{if(x.status==='待付款'&&Date.now()>x.end)x.status='已超时'});$('balance').textContent=num(data.reduce((s,x)=>s+(x.status==='已入账'?Math.round(x.credit*100):0),0)/100);const waiting=data.filter(x=>x.status==='待审核');$('pending').textContent=waiting.length;$('reviewList').innerHTML=waiting.map(x=>x.id+'　'+money(x)+'　'+btn('模拟审核','audit(\''+x.id+'\')','link')).join('<br>')||'暂无待审核订单。先体验线上充值并提交凭证。';$('rows').innerHTML=data.filter(x=>filter.value==='全部状态'||filter.value===x.status).map(x=>'<tr><td><b>'+x.id+'</b><br><small>'+x.date+'</small></td><td>'+x.src+'</td><td>'+money(x)+'</td><td>'+(x.status==='已入账'?num(x.credit)+' USD':'—')+'</td><td><span class="pill '+(x.status==='已入账'?'ok':'wait')+'">'+x.status+'</span></td><td>'+btn('查看','detail(\''+x.id+'\')','link')+'</td></tr>').join('')||'<tr><td colspan="6">没有符合条件的订单</td></tr>'}
-function show(title,html,step=''){body.innerHTML='<h2>'+title+'</h2><div class="step">'+step+'</div>'+html+'<p class="err" id="err" role="alert"></p>';if(!dlg.open)dlg.showModal()}function err(t){$('err').textContent=t}
-function start(){show('发起线上充值',note('充值广告主　<b>星河互动</b>　ID 8000186')+'<label>支付方式<select><option>USDT 转账（演示）</option></select></label><label>付款金额（USDT）<input id="amount" type="number" step=".01" value="200"></label><div class="line">'+[200,300,500,1000,1500].map(n=>btn(n,"document.getElementById(\'amount\').value="+n,'')).join('')+'</div><p class="sample rules">参考旧版：常规单笔 100–1,500 USDT；新版限额待确认。</p><div class="actions">'+btn('大额充值','large()','')+btn('获取充值地址','order()')+'</div>','01 创建订单　/　02 付款　/　03 提交凭证')}
-function large(){show('大额充值',note('旧版超过 1,500 USDT 由专员协助。请从平台核实的官方入口确认联系人后办理。此 Demo 不提供真实联系方式。')+btn('返回充值','start()',''))}
-function order(){let a=Number($('amount').value);if(!Number.isFinite(a)||a<100||a>1500||Math.abs(a*100-Math.round(a*100))>1e-7)return err('请输入100–1,500之间、最多两位小数的金额。');current='ON-'+Date.now().toString(36).toUpperCase();data.unshift({id:current,date:time(),src:'线上充值',unit:'USDT',amt:a,credit:0,status:'待付款',end:Date.now()+900000});filter.value='全部状态';save();pay()}
-function pay(){let x=get();show('订单付款',note('<span class="sqr">二维码<br>占位</span><small>本次打款金额</small><br><b style="font-size:24px">'+money(x)+'</b><br>订单号　'+x.id)+'<label>支付网络<select><option>TRC20（演示）</option></select></label><div class="box">收款地址　<b>DEMO_ONLY_NOT_PAYABLE</b><br><small>请勿转账。演示订单有效至 '+new Date(x.end).toLocaleTimeString('zh-CN')+'。</small></div><label>付款方地址<input id="payer" placeholder="填入模拟地址，勿填真实钱包地址"></label>'+btn('填入示例地址',"document.getElementById(\'payer\').value=\'DEMO_PAYER_001\'",'link')+'<p>付款后请保存截图，再回到订单提交凭证。</p><div class="actions">'+btn('我已完成付款','paid()')+'</div>','02 订单付款　·　演示地址与二维码不可支付')}
-function paid(){let x=get();if(Date.now()>x.end){x.status='已超时';save();return detail(x.id)}if(!$('payer').value.trim())return err('请填写付款方地址，或使用示例地址。');x.status='待补凭证';save();upload()}
-function upload(){proof=false;show('提交付款凭证',note(get().id+'　·　'+money(get()))+'<label>付款截图<input type="file" id="file" accept="image/png,image/jpeg" onchange="choose(this)"></label><small>仅在本机读取，请用示例图片；不上传服务器。</small><div>'+btn('使用示例凭证','sample()','link')+'</div><div id="preview"></div><div class="actions">'+btn('提交财务审核','submitProof()')+'</div>','03 提交凭证　·　提交后余额不会立即增加')}
-function choose(el){proof=false;const f=el.files[0];$('preview').replaceChildren();if(!f)return;if(!['image/png','image/jpeg'].includes(f.type)||f.size>5242880)return err('请选择5MB以内的PNG或JPG图片');let img=new Image();img.src=URL.createObjectURL(f);img.onload=()=>{if(!$('preview'))return;proof=true;$('err').textContent='';$('preview').replaceChildren(img);URL.revokeObjectURL(img.src)};img.onerror=()=>err('图片无法读取')}
-function sample(){proof=true;$('preview').innerHTML=note('样例付款凭证　✓　'+money(get())+'<br><small>仅供交互演示，不是交易凭据。</small>');$('err').textContent=''}
-function submitProof(){if(!proof)return err('请上传图片或使用示例凭证。');get().status='待审核';save();detail(current)}
-function detail(id){current=id;draw();let x=get();if(x.status==='待付款')return pay();if(x.status==='待补凭证')return upload();let msg={'待审核':'凭证已提交。财务核实并完成入账前，可用余额不变。','审核未通过':'凭证信息不完整，请补充清晰截图后重新提交同一订单，不要重复付款。','已入账':'该笔资金已计入星河互动的 USD 可用余额。','已超时':'订单已超时，请勿继续付款。已付款请联系财务核实，不要重复付款。'};show('订单详情',note('<span class="pill">'+x.status+'</span><h2>'+money(x)+'</h2>'+msg[x.status])+'<p>订单号　'+id+'</p><p>资金来源　'+x.src+'</p><p>广告主　星河互动 · 8000186</p><p>实际入账　'+(x.status==='已入账'?num(x.credit)+' USD':'—')+'</p><div class="actions">'+(x.status==='审核未通过'?btn('补充凭证','upload()'):'')+btn('返回资金记录','dlg.close()','')+'</div>')}
-function audit(id){current=id;if(get().status!=='待审核')return;show('模拟财务审核',note('仅供评审，不属于客户操作。<br>'+id+'　付款 '+money(get()))+'<label>实际入账金额（USD）<input type="number" id="credit" step=".01" placeholder="输入财务确认金额"></label><small>付款与入账币种独立展示，不预设汇率。</small><div class="actions">'+btn('退回补凭证','finish(false)','')+btn('审核通过并入账','finish(true)')+'</div>')}
-function finish(ok){let x=get();if(x.status!=='待审核')return;let n=Number($('credit').value);if(ok&&(!Number.isFinite(n)||n<=0||Math.abs(n*100-Math.round(n*100))>1e-7))return err('请输入有效的实际入账金额，最多两位小数。');x.status=ok?'已入账':'审核未通过';x.credit=ok?n:0;save();detail(current)}draw()
+
+'use strict';
+const $=id=>document.getElementById(id), dlg=$('dlg'), content=$('content'), key='t1-demo-recharge-20261223-04';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const stamp=t=>new Date(t+28800000).toISOString().slice(0,16).replace('T',' ');
+const ids=['星河互动 · 8000186','云帆传媒 · 8000197'],states=['待付款','待补凭证','待审核','需补充','核实中','入账中','已入账','已超时','已关闭'];
+const pay=x=>fmt(x.amt)+(x.off?' USD':' USDT'),actual=x=>x.ledger?fmt(x.credit)+' USD':'—';
+const button=(label,action,style='',id='')=>`<button class="${style}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
+const fields=rows=>`<div class="fields">${rows.map(([k,v])=>`<span>${k}</span><b>${esc(v)}</b>`).join('')}</div>`;
+const pill=s=>`<span class="badge ${s==='已入账'?'ok':['待补凭证','待付款','需补充'].includes(s)?'wait':['已超时','已关闭'].includes(s)?'off':''}">${s}</span>`;
+const notice=(s,w=false)=>`<div class="notice ${w?'warn':''}">${esc(s)}</div>`;
+const actions=(label,action,extra='')=>`<div class="actions">${extra}${button(label,action,'primary')}</div>`;
+const steps=n=>`<div class="steps">${['创建订单','转账','上传凭证','审核入账'].map((s,i)=>`<span class="${i===n?'active':i<n?'done':''}"><b>${i<n?'✓':i+1}</b>${s}</span>`).join('<i></i>')}</div>`;
+const seed=()=>{
+ const now=Date.now(),ago=m=>now-m*60000;
+ const list=[['ON-1223-014',20000,12,'待补凭证'],['ON-1223-013',50000,43,'待审核'],['ON-1223-012',30000,85,'需补充','凭证未显示交易时间，请补交包含时间和交易编号的完整截图。'],['ON-1222-011',100000,620,'已超时'],['ON-1222-010',20000,1560,'已入账'],['TR-1221-009',100000,2850,'已入账'],['ON-1220-008',50000,4120,'核实中','申报金额与到账记录不一致，财务正在核对。']];
+ const orders=list.map(([id,amt,m,status,reason=''],i)=>{
+  const off=id.startsWith('TR'),t=ago(m),x={id,amt,t,end:t+900000,off,owner:0,reason,logs:[],versions:[]};
+  change(x,off?'已入账':'待付款',off?'线下转账已确认':'已生成充值单',t);
+  if(status==='已超时')change(x,status,'付款期限已过',x.end);
+  else if(!off){
+   x.payer='DEMO_PAYER_00'+(i+1);
+   change(x,'待补凭证','已声明付款',t+60000);
+   if(i>0){x.versions=[{time:t+120000,payer:x.payer,proof:'sample',paid:amt}];change(x,'待审核','已提交第 1 份凭证',t+120000)}
+   if(i>1)change(x,status,reason||'已确认入账',t+300000)
+  }
+  if(status==='已入账')Object.assign(x,{ledger:'BL-'+id.slice(3),credit:off?amt:19800,received:amt,ref:'DEMO-RCPT-'+id.slice(-3),posted:t+300000});
+  return x;
+ });
+ return {orders,balances:[120000,36000],updated:[ago(1130),ago(220)]}
+};
+function change(x,status,log,time=Date.now()){x.status=status;x.logs.push({time,log,status})}
+let data,owner=0,finance=false,hidden=false,page=1,showMine=false,current='',snapshot='',proof='',generation=0,flow='',pending=null,toastId;
+const get=()=>data.orders.find(x=>x.owner===owner&&x.id===current);
+function read(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data));return true}
+ catch{data=read()||seed();alert('浏览器存储空间不足，未保存本次更改。请使用示例凭证或清理演示数据。');return false}
+}
+data=read()||seed();save();
+function expire(){
+ let changed=false;
+ for(const x of data.orders)if(x.status==='待付款'&&Date.now()>=x.end){change(x,'已超时','付款期限已过',x.end);changed=true}
+ if(changed)save();return changed
+}
+function toast(msg){clearTimeout(toastId);$('toast').textContent=msg;toastId=setTimeout(()=>$('toast').textContent='',2400)}
+function resetFilters(){for(const id of ['q','source','filter','from','to'])$(id).value='';showMine=false;page=1;draw()}
+function draw(){
+ const records=data.orders.filter(x=>x.owner===owner);
+ $('title').textContent=finance?'充值审核 · 财务模拟':'资金管理';
+ $('start').style.display=finance?'none':'';
+ $('listTitle').textContent=finance?'充值审核记录':'资金记录';
+ $('switch').textContent=finance?'返回广告主':'模拟财务';
+ const metrics=finance?['待审核','核实中','入账中','已入账']:['待补凭证','需补充','待审核','入账中'];
+ $('summary').innerHTML=`<div class="panel balance"><div class="flex">可用余额${button(hidden?'显示':'隐藏','hide','link')}</div><div class="big" id="balance">${hidden?'••••••':fmt(data.balances[owner])} <em>USD</em></div><small>${ids[owner]}　·　更新于 ${stamp(data.updated[owner]).slice(5)}</small></div>
+ <div class="panel overview"><div class="row"><h3>${finance?'财务处理进度':'充值进度'}</h3>${button(showMine?'查看全部 →':finance?'只看待处理 →':'只看待我处理 →','mine','link')}</div>
+ <div class="metrics">${metrics.map(s=>`<button class="metric ${$('filter').value===s?'on':''}" data-action="filter" data-id="${s}"><b class="${['待补凭证','需补充'].includes(s)?'attn':'work'}">${records.filter(x=>x.status===s).length}</b><span>${s}</span></button>`).join('')}</div></div>`;
+ const q=$('q').value.trim().toUpperCase(),from=$('from').value,to=$('to').value;
+ const results=records.filter(x=>{
+ const day=stamp(x.t).slice(0,10);
+ return (!showMine||(finance?['待审核','核实中','入账中']:['待付款','待补凭证','需补充']).includes(x.status))&&(!from||day>=from)&&(!to||day<=to)&&(!q||[x.id,x.ledger||''].some(a=>a.includes(q)))&&(!$('source').value||$('source').value===(x.off?'线下转账':'线上充值'))&&(!$('filter').value||x.status===$('filter').value)
+ });
+ const max=Math.max(1,Math.ceil(results.length/7));page=Math.min(page,max);
+ $('rows').innerHTML=results.slice((page-1)*7,page*7).map(x=>{
+ const label=(finance?{'待审核':'审核','核实中':'处理核实','入账中':'处理入账'}:{'待付款':'继续付款','待补凭证':'上传凭证','需补充':'补交凭证','已超时':'查看处理方式','入账中':'刷新结果','待审核':'查看进度','核实中':'查看进度'})[x.status]||'查看详情';
+ return `<tr><td>${button(esc(x.id),'detail','link',x.id)}<small>${stamp(x.t)}</small></td><td>${x.off?'线下转账':'线上充值'}</td><td class="right" data-label="付款金额">${pay(x)}</td><td class="right money" data-label="实际入账">${actual(x)}</td><td>${pill(x.status)}</td><td>${button(label,'open','link',x.id)}</td></tr>`
+ }).join('')||`<tr><td class="empty" colspan="6">${from&&to&&from>to?'开始日期不能晚于结束日期':'没有符合条件的资金记录'}　${button('清除筛选','clear','link')}</td></tr>`;
+ $('pager').innerHTML=`<small>共 ${results.length} 条${showMine?' · 待处理':''}　·　UTC+8</small><div class="flex"><button data-action="prev" ${page<=1?'disabled':''}>上一页</button>${page} / ${max}<button data-action="next" ${page>=max?'disabled':''}>下一页</button></div>`;
+}
+function modal(title,html,screen=''){
+ generation++;proof='';pending=null;flow=screen;
+ $('heading').textContent=title;
+ snapshot=JSON.stringify(get());
+ content.innerHTML=html+'<p role="alert" class="err" id="err"></p>';
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+}
+function leave(){if(proof&&!confirm('凭证尚未提交，退出后需重新选择。确定退出吗？'))return;generation++;proof='';flow='';dlg.close();draw()}
+function error(msg){$('err').textContent=msg;$('err').scrollIntoView({block:'nearest'})}
+function fresh(){
+ data=read()||data;expire();draw();
+ if(!get()){leave();toast('请重新查看订单');return false}
+ if(snapshot!==JSON.stringify(get())){detail();error('订单状态已更新，请查看最新进度。');return false}
+ return true
+}
+function commit(status,msg){
+ const x=get();change(x,status,msg);proof='';
+ if(!save()){leave();return false}
+ draw();detail();return true
+}
+function start(){
+ current='';
+ modal('发起线上充值',steps(0)+fields([['充值广告主',ids[owner]],['支付方式','USDT 转账 · TRC20']])+`<label for="amount">付款金额（USDT）</label><input id="amount" inputmode="decimal" autocomplete="off" placeholder="请输入付款金额" value="200">
+ <div class="presets">${[100,200,500,1000,1500].map(n=>button(n,'amount',n===200?'on':'',n)).join('')}</div>
+ <small>演示单笔限额 100–1,500 USDT，最多两位小数。大额充值请联系对接商务。</small>`+notice('请先确认广告主。生成订单后不能更换广告主或修改应付金额。')+actions('获取充值地址','order'),'start');
+ $('amount').oninput=()=>{document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('on',+b.dataset.id===+$('amount').value));$('err').textContent=''}
+}
+function amount(id){const v=$(id).value.trim();return /^\d{1,8}(\.\d{1,2})?$/.test(v)?Math.round(Number(v)*100):0}
+function order(){
+ if(flow!=='start')return;
+ const a=amount('amount');
+ if(!$('amount').value.trim())return error('请输入付款金额。');
+ if(!a)return error('请输入正数，最多保留两位小数。');
+ if(a<10000)return error('单笔充值不能低于 100 USDT。');
+ if(a>150000)return error('超出自助充值上限，请联系对接商务办理。');
+ data=read()||data;
+ const t=Date.now();current='ON-'+t.toString(36).toUpperCase();
+ const x={id:current,t,end:t+900000,amt:a,owner,logs:[],versions:[]};
+ change(x,'待付款','已生成充值单');data.orders.unshift(x);if(!save())return;
+ resetFilters();payment()
+}
+const payerInput=x=>`<div class="row"><label for="payer">付款方地址</label>${button('填入示例地址','payer','link')}</div><input id="payer" placeholder="使用示例地址，请勿填写真实地址" value="${esc(x.payer)}" autocomplete="off">`;
+function payer(){let v=$('payer').value.trim();if(!/^DEMO_PAYER_[0-9]{3,8}$/.test(v)){error('请点击「填入示例地址」，使用演示付款方地址。');return ''}return v}
+const info=x=>`<div class="box"><div class="row"><b>${esc(x.id)}</b>${pill(x.status)}</div><div class="row"><strong>${pay(x)}</strong></div><small>${ids[x.owner]}</small></div>`;
+function payment(){
+ const x=get();if(x.status!=='待付款')return detail();
+ modal('订单付款',steps(1)+info(x)+`<div class="row"><small>有效至 ${stamp(x.end)} (UTC+8)</small><span class="attn" id="timer"></span></div>
+ <div class="flex box"><svg class="qr" aria-label="仅包含示例地址，不可支付" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#203354" d="M3 3h1v1h-1ZM4 3h1v1h-1ZM5 3h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM12 3h1v1h-1ZM15 3h1v1h-1ZM17 3h1v1h-1ZM21 3h1v1h-1ZM22 3h1v1h-1ZM23 3h1v1h-1ZM24 3h1v1h-1ZM25 3h1v1h-1ZM26 3h1v1h-1ZM27 3h1v1h-1ZM3 4h1v1h-1ZM9 4h1v1h-1ZM11 4h1v1h-1ZM14 4h1v1h-1ZM15 4h1v1h-1ZM18 4h1v1h-1ZM21 4h1v1h-1ZM27 4h1v1h-1ZM3 5h1v1h-1ZM5 5h1v1h-1ZM6 5h1v1h-1ZM7 5h1v1h-1ZM9 5h1v1h-1ZM11 5h1v1h-1ZM12 5h1v1h-1ZM13 5h1v1h-1ZM14 5h1v1h-1ZM15 5h1v1h-1ZM17 5h1v1h-1ZM19 5h1v1h-1ZM21 5h1v1h-1ZM23 5h1v1h-1ZM24 5h1v1h-1ZM25 5h1v1h-1ZM27 5h1v1h-1ZM3 6h1v1h-1ZM5 6h1v1h-1ZM6 6h1v1h-1ZM7 6h1v1h-1ZM9 6h1v1h-1ZM12 6h1v1h-1ZM13 6h1v1h-1ZM14 6h1v1h-1ZM16 6h1v1h-1ZM17 6h1v1h-1ZM19 6h1v1h-1ZM21 6h1v1h-1ZM23 6h1v1h-1ZM24 6h1v1h-1ZM25 6h1v1h-1ZM27 6h1v1h-1ZM3 7h1v1h-1ZM5 7h1v1h-1ZM6 7h1v1h-1ZM7 7h1v1h-1ZM9 7h1v1h-1ZM11 7h1v1h-1ZM16 7h1v1h-1ZM17 7h1v1h-1ZM19 7h1v1h-1ZM21 7h1v1h-1ZM23 7h1v1h-1ZM24 7h1v1h-1ZM25 7h1v1h-1ZM27 7h1v1h-1ZM3 8h1v1h-1ZM9 8h1v1h-1ZM11 8h1v1h-1ZM12 8h1v1h-1ZM14 8h1v1h-1ZM17 8h1v1h-1ZM18 8h1v1h-1ZM19 8h1v1h-1ZM21 8h1v1h-1ZM27 8h1v1h-1ZM3 9h1v1h-1ZM4 9h1v1h-1ZM5 9h1v1h-1ZM6 9h1v1h-1ZM7 9h1v1h-1ZM8 9h1v1h-1ZM9 9h1v1h-1ZM11 9h1v1h-1ZM13 9h1v1h-1ZM15 9h1v1h-1ZM17 9h1v1h-1ZM19 9h1v1h-1ZM21 9h1v1h-1ZM22 9h1v1h-1ZM23 9h1v1h-1ZM24 9h1v1h-1ZM25 9h1v1h-1ZM26 9h1v1h-1ZM27 9h1v1h-1ZM11 10h1v1h-1ZM12 10h1v1h-1ZM15 10h1v1h-1ZM18 10h1v1h-1ZM19 10h1v1h-1ZM3 11h1v1h-1ZM4 11h1v1h-1ZM6 11h1v1h-1ZM9 11h1v1h-1ZM10 11h1v1h-1ZM13 11h1v1h-1ZM17 11h1v1h-1ZM19 11h1v1h-1ZM21 11h1v1h-1ZM22 11h1v1h-1ZM23 11h1v1h-1ZM25 11h1v1h-1ZM26 11h1v1h-1ZM3 12h1v1h-1ZM4 12h1v1h-1ZM5 12h1v1h-1ZM6 12h1v1h-1ZM8 12h1v1h-1ZM13 12h1v1h-1ZM14 12h1v1h-1ZM18 12h1v1h-1ZM19 12h1v1h-1ZM25 12h1v1h-1ZM26 12h1v1h-1ZM3 13h1v1h-1ZM4 13h1v1h-1ZM6 13h1v1h-1ZM9 13h1v1h-1ZM10 13h1v1h-1ZM11 13h1v1h-1ZM12 13h1v1h-1ZM13 13h1v1h-1ZM16 13h1v1h-1ZM20 13h1v1h-1ZM23 13h1v1h-1ZM24 13h1v1h-1ZM26 13h1v1h-1ZM27 13h1v1h-1ZM3 14h1v1h-1ZM4 14h1v1h-1ZM8 14h1v1h-1ZM16 14h1v1h-1ZM17 14h1v1h-1ZM18 14h1v1h-1ZM20 14h1v1h-1ZM21 14h1v1h-1ZM22 14h1v1h-1ZM26 14h1v1h-1ZM3 15h1v1h-1ZM4 15h1v1h-1ZM7 15h1v1h-1ZM9 15h1v1h-1ZM10 15h1v1h-1ZM11 15h1v1h-1ZM15 15h1v1h-1ZM20 15h1v1h-1ZM21 15h1v1h-1ZM22 15h1v1h-1ZM23 15h1v1h-1ZM25 15h1v1h-1ZM26 15h1v1h-1ZM27 15h1v1h-1ZM4 16h1v1h-1ZM5 16h1v1h-1ZM7 16h1v1h-1ZM8 16h1v1h-1ZM13 16h1v1h-1ZM14 16h1v1h-1ZM15 16h1v1h-1ZM18 16h1v1h-1ZM20 16h1v1h-1ZM22 16h1v1h-1ZM26 16h1v1h-1ZM3 17h1v1h-1ZM8 17h1v1h-1ZM9 17h1v1h-1ZM10 17h1v1h-1ZM11 17h1v1h-1ZM12 17h1v1h-1ZM13 17h1v1h-1ZM15 17h1v1h-1ZM17 17h1v1h-1ZM24 17h1v1h-1ZM27 17h1v1h-1ZM4 18h1v1h-1ZM5 18h1v1h-1ZM6 18h1v1h-1ZM7 18h1v1h-1ZM8 18h1v1h-1ZM12 18h1v1h-1ZM13 18h1v1h-1ZM15 18h1v1h-1ZM16 18h1v1h-1ZM17 18h1v1h-1ZM19 18h1v1h-1ZM20 18h1v1h-1ZM21 18h1v1h-1ZM23 18h1v1h-1ZM26 18h1v1h-1ZM3 19h1v1h-1ZM4 19h1v1h-1ZM7 19h1v1h-1ZM8 19h1v1h-1ZM9 19h1v1h-1ZM10 19h1v1h-1ZM13 19h1v1h-1ZM14 19h1v1h-1ZM16 19h1v1h-1ZM17 19h1v1h-1ZM18 19h1v1h-1ZM19 19h1v1h-1ZM20 19h1v1h-1ZM21 19h1v1h-1ZM22 19h1v1h-1ZM23 19h1v1h-1ZM24 19h1v1h-1ZM26 19h1v1h-1ZM27 19h1v1h-1ZM11 20h1v1h-1ZM12 20h1v1h-1ZM13 20h1v1h-1ZM17 20h1v1h-1ZM19 20h1v1h-1ZM23 20h1v1h-1ZM25 20h1v1h-1ZM3 21h1v1h-1ZM4 21h1v1h-1ZM5 21h1v1h-1ZM6 21h1v1h-1ZM7 21h1v1h-1ZM8 21h1v1h-1ZM9 21h1v1h-1ZM11 21h1v1h-1ZM16 21h1v1h-1ZM19 21h1v1h-1ZM21 21h1v1h-1ZM23 21h1v1h-1ZM24 21h1v1h-1ZM26 21h1v1h-1ZM27 21h1v1h-1ZM3 22h1v1h-1ZM9 22h1v1h-1ZM12 22h1v1h-1ZM14 22h1v1h-1ZM16 22h1v1h-1ZM19 22h1v1h-1ZM23 22h1v1h-1ZM25 22h1v1h-1ZM3 23h1v1h-1ZM5 23h1v1h-1ZM6 23h1v1h-1ZM7 23h1v1h-1ZM9 23h1v1h-1ZM12 23h1v1h-1ZM14 23h1v1h-1ZM15 23h1v1h-1ZM17 23h1v1h-1ZM19 23h1v1h-1ZM20 23h1v1h-1ZM21 23h1v1h-1ZM22 23h1v1h-1ZM23 23h1v1h-1ZM25 23h1v1h-1ZM27 23h1v1h-1ZM3 24h1v1h-1ZM5 24h1v1h-1ZM6 24h1v1h-1ZM7 24h1v1h-1ZM9 24h1v1h-1ZM11 24h1v1h-1ZM12 24h1v1h-1ZM14 24h1v1h-1ZM15 24h1v1h-1ZM16 24h1v1h-1ZM18 24h1v1h-1ZM22 24h1v1h-1ZM25 24h1v1h-1ZM3 25h1v1h-1ZM5 25h1v1h-1ZM6 25h1v1h-1ZM7 25h1v1h-1ZM9 25h1v1h-1ZM12 25h1v1h-1ZM14 25h1v1h-1ZM15 25h1v1h-1ZM16 25h1v1h-1ZM17 25h1v1h-1ZM18 25h1v1h-1ZM21 25h1v1h-1ZM23 25h1v1h-1ZM24 25h1v1h-1ZM25 25h1v1h-1ZM27 25h1v1h-1ZM3 26h1v1h-1ZM9 26h1v1h-1ZM11 26h1v1h-1ZM12 26h1v1h-1ZM14 26h1v1h-1ZM15 26h1v1h-1ZM16 26h1v1h-1ZM20 26h1v1h-1ZM21 26h1v1h-1ZM22 26h1v1h-1ZM3 27h1v1h-1ZM4 27h1v1h-1ZM5 27h1v1h-1ZM6 27h1v1h-1ZM7 27h1v1h-1ZM8 27h1v1h-1ZM9 27h1v1h-1ZM11 27h1v1h-1ZM12 27h1v1h-1ZM13 27h1v1h-1ZM14 27h1v1h-1ZM17 27h1v1h-1ZM18 27h1v1h-1ZM19 27h1v1h-1ZM20 27h1v1h-1ZM22 27h1v1h-1ZM25 27h1v1h-1ZM26 27h1v1h-1ZM27 27h1v1h-1Z"/></svg><div class="address"><small>收款地址 · TRC20</small><b>DEMO_ONLY_NOT_PAYABLE</b>${button('复制示例地址','copy','link')}</div></div>`+notice('演示地址不可付款。请勿真实转账，下一步使用示例凭证。',true)+payerInput(x)+actions('已转账，下一步上传凭证','paid',button('稍后继续','exit')),'payment');tick()
+}
+function tick(){
+ if(!dlg.open||flow!=='payment')return;
+ const x=get(),s=Math.ceil((x.end-Date.now())/1000);
+ if(s<=0){fresh();return}
+ $('timer').textContent=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
+}
+function paid(){
+ if(!fresh()||get().status!=='待付款')return;
+ const addr=payer();if(!addr)return;
+ const x=get();x.payer=addr;change(x,'待补凭证','已声明付款，请提交凭证');
+ if(save()){draw();upload()}
+}
+function receipt(v,x){
+ if(v.proof==='sample')return `<div class="receipt"><b>模拟转账凭证 · USDT / TRC20</b>${fields([['付款金额',fmt(v.paid)+' USDT'],['付款时间',v.paidTime||stamp(v.time)],['付款方',v.payer],['交易编号','TX-DEMO-'+x.id.slice(3)]])}</div>`;
+ return /^data:image\/jpeg;base64,[\w+/=]+$/.test(v.proof)?`<img src="${v.proof}" alt="模拟付款凭证">`:''
+}
+function upload(late=false){
+ const x=get(),redo=x.status==='需补充';
+ modal(late?'已付款，申请核实':redo?'补交付款凭证':'上传付款凭证',steps(2)+info(x)+
+ (late?notice('本单已超时，请勿再次转账。请填写实际付款信息，由财务核实。',true)+`<label for="paidSum">实际付款金额（USDT）</label><input id="paidSum" inputmode="decimal" value="${fmt(x.amt).replaceAll(',','')}"><label for="paidAt">实际付款时间（UTC+8）</label><input type="datetime-local" id="paidAt" value="${stamp(x.t+60000).replace(' ','T')}">`:redo?notice(x.reason+' 请在原单补交，无需重新付款。',true):'')+
+ payerInput(x)+`<label for="file">付款凭证 <span class="attn">（必传）</span></label><small>请保留付款金额、时间和交易编号。请勿上传真实凭证。</small>
+ <div class="drop"><div id="preview"></div><input hidden type="file" accept="image/png,image/jpeg" id="file">
+ <div class="row" style="justify-content:center">${button('选择图片','file')}${button('使用示例凭证','sample','link')}</div>
+ <small>JPG / PNG，单张不超过 5 MB</small></div>`+actions(late?'提交核实申请':'提交财务审核','submit',button('稍后继续','exit')),late?'late':'upload');
+ $('file').onchange=()=>imageProof($('file').files[0]);
+ for(const id of ['payer','paidSum','paidAt'])if($(id))$(id).oninput=()=>{if(proof==='sample')preview('')}
+}
+function preview(v){
+ generation++;proof=v;$('preview').innerHTML=v?receipt({proof:v,paid:$('paidSum')?amount('paidSum'):get().amt,paidTime:$('paidAt')?.value.replace('T',' '),time:Date.now(),payer:$('payer').value},get())+button('移除凭证','remove','link'):'';
+ $('file').value='';$('err').textContent='';content.querySelector('[data-action=submit]').disabled=false
+}
+async function imageProof(file){
+ if(!file)return;preview('');const g=generation;
+ if(!['image/png','image/jpeg'].includes(file.type)||file.size>5242880)return error('请上传 5 MB 以内的 JPG 或 PNG 图片。');
+ content.querySelector('[data-action=submit]').disabled=true;
+ try{
+  const img=await createImageBitmap(file);
+  if(g!==generation){img.close();return}
+  const c=document.createElement('canvas'),scale=Math.min(1,860/Math.max(img.width,img.height));
+  c.width=Math.max(1,img.width*scale);c.height=Math.max(1,img.height*scale);
+  const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close();preview(c.toDataURL('image/jpeg',.76))
+ }catch{if(g===generation){preview('');error('图片无法读取，请重新选择。')}}
+}
+function submit(){
+ if(!fresh())return;
+ const x=get(),late=flow==='late';
+ if(!['已超时','待补凭证','需补充'].includes(x.status))return;
+ const addr=payer();if(!addr)return;
+ const paid=late?amount('paidSum'):x.amt,paidTime=late?$('paidAt').value.replace('T',' '):'';
+ if(late&&(!paid||!paidTime||paidTime>stamp(Date.now())))return error('请核对实际付款金额和时间，付款时间不能晚于当前时间。');
+ if(!proof)return error('请先上传付款凭证，或使用示例凭证。');
+ x.versions.push({time:Date.now(),payer:addr,proof,paid,paidTime});x.payer=addr;
+ if(late)x.caseId='CK-'+x.id.slice(3);
+ x.reason=late?'已受理超时付款核实申请，请勿重复付款。':'';
+ commit(late?'核实中':'待审核',late?'已提交超时付款核实申请':'已提交第 '+x.versions.length+' 份凭证')
+}
+
+const customerNext={'待付款':['继续付款','pay'],'待补凭证':['上传凭证','upload'],'需补充':['补交凭证','upload'],'入账中':['刷新结果','detail'],'已超时':['已付款，申请核实','late']};
+const reviewable=x=>['待审核','核实中','入账中'].includes(x.status);
+function detail(){
+ const x=get(),s=x.status;
+ const msg={'待付款':'若已转账，请从原单继续提交凭证，不要重复付款。','待补凭证':'付款声明已保存。请上传凭证并提交，财务才会收到审核申请。','待审核':'凭证已提交。财务核实并完成入账前，可用余额不变。','需补充':x.reason+' 请在本单补交，不要再次付款。','入账中':'审核已通过，正在等待入账结果。可用余额暂未增加，请勿重复付款。','已入账':'资金已计入本广告主可用余额。','已超时':'本单已过期，请勿继续转账。若已付款，请在原单申请核实；未付款可重新下单。','核实中':x.reason+' 请勿重复付款。','已关闭':x.reason+' 如已付款，请将原单号提供给对接商务复核。'}[s];
+ const act=finance?(reviewable(x)?['处理此单','audit']:null):customerNext[s];
+ const logs=x.logs.slice().reverse().map(l=>`<p>${esc(l.log)}<small>${stamp(l.time)} · ${esc(l.status)}</small></p>`).join('');
+ let end=button('返回资金记录','exit');
+ if(!finance&&s==='已超时')end=button('未付款，重新下单','retry');
+ modal('资金记录详情',(!x.off&&!finance?steps(s==='待付款'||s==='已超时'?1:s==='待补凭证'||s==='需补充'?2:3):'')+info(x)+notice(msg,['需补充','已超时','核实中'].includes(s))+
+ fields([['资金来源',x.off?'线下转账':'线上充值 · TRC20'],['发起时间',stamp(x.t)+' UTC+8'],...(finance&&x.basis?[['入账依据',x.basis]]:[]),['实际入账',actual(x)],...(x.ledger?[['入账流水号',x.ledger],['入账时间',stamp(x.posted)+' UTC+8']]:[]),...(x.payer?[['付款方地址',x.payer]]:[]),...(x.ref?[['收款记录号',x.ref]]:[]),...(x.caseId?[['核实编号',x.caseId]]:[])])+
+ (act?actions(...act,end):`<div class="actions">${end}</div>`)+proofs(x)+`<h3>处理进度</h3><div class="timeline">${logs}</div>`,'detail')
+}
+function proofs(x,show=false){
+ return x.versions.slice().reverse().map((v,i)=>`<details ${show&&i===0?'open':''}><summary>付款凭证 · 第 ${x.versions.length-i} 版　${stamp(v.time)}</summary>${fields([['申报付款',fmt(v.paid)+' USDT'],['付款方',v.payer],...(v.paidTime?[['付款时间',v.paidTime]]:[])])}${receipt(v,x)}</details>`).join('')
+}
+const reasons=['凭证未显示交易时间，请补交完整截图。','付款方地址不符，请更正后重新提交。','收款记录暂未查到，财务正在核实。','实际收款与申报金额不一致，财务正在核对差额。','该笔收款可能已关联其他订单，请核实。','经复核未发生转账，终止本次申请。'];
+function audit(){
+ const x=get();if(!finance||!reviewable(x))return;
+ if(x.status==='入账中')return modal('模拟财务 · 等待记账',info(x)+fields([['收款记录号',x.ref],['实收',fmt(x.received)+' USDT'],['待入账',fmt(x.credit)+' USD']])+notice('审核已通过，但尚未生成成功流水。模拟收到入账回执后，余额只更新一次。')+actions('模拟入账成功','post',button('回执异常，转核实','missing')),'post');
+ const v=x.versions.at(-1);
+ modal('模拟财务 · 收款核对',info(x)+proofs(x,true)+
+ `<h3>核实收款记录</h3><small>仅模拟内部操作。请核对收款归属、实收金额及凭证，切勿填写真实数据。</small>
+ <label for="ref">收款记录号（跨订单查重）</label><input id="ref" value="${esc(x.ref||'DEMO-RCPT-'+x.id.slice(3))}">
+ <label for="received">实际收款（USDT）</label><input inputmode="decimal" id="received" value="${((x.received||v.paid)/100).toFixed(2)}">
+ <label for="credit">实际入账（USD）</label><input inputmode="decimal" id="credit" placeholder="按核实结果填写，不预设汇率" value="${x.credit?(x.credit/100).toFixed(2):''}">
+ <label for="basis">入账依据</label><input id="basis" placeholder="如：按已确认的结算单入账" maxlength="80">
+ ${button('填入模拟核款结果','auto','link')}`+actions('核对并通过审核','check')+
+ `<h3>异常处理</h3><select style="width:100%" id="reason" aria-label="处理原因"><option value="">请选择处理原因</option>${reasons.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select>`+
+ `<div class="actions">${button('退回补充','return')}${button('转核实','hold')}${x.status==='核实中'?button('关闭未付款订单','terminate'):''}</div>`,'audit')
+}
+function used(ref){return data.orders.some(x=>x.id!==current&&x.ref===ref)}
+function check(){
+ if(!finance||flow!=='audit'||!fresh())return;
+ const x=get(),ref=$('ref').value.trim().toUpperCase(),credit=amount('credit'),received=amount('received'),basis=$('basis').value.trim();
+ if(!/^[A-Z0-9_-]{5,48}$/.test(ref))return error('请核对收款记录号。');
+ if(used(ref))return error('该收款记录已关联其他订单，不可重复入账。请转核实。');
+ if(!received||!credit||!basis)return error('请填写实收、实际入账和入账依据，金额为正数且最多两位小数。');
+ if((received!==x.amt||received!==x.versions.at(-1).paid)&&x.status!=='核实中')return error('实收、申报与应付金额不一致，请先转核实。');
+ if(x.status==='核实中'&&(received!==x.amt||received!==x.versions.at(-1).paid)&&basis==='按模拟结算单核对')return error('请在入账依据中补充差额核实结果。');
+ modal('确认审核结果',info(x)+fields([['收款记录号',ref],['实际收款',fmt(received)+' USDT'],['待入账金额',fmt(credit)+' USD'],['入账依据',basis]])+notice('请确认收款与广告主归属无误。审核通过后等待实际入账，当前余额不变。')+actions('确认审核通过','approve',button('返回修改','edit')),'check');
+ pending={ref,credit,received,basis}
+}
+function handle(a){
+ if(!finance||!fresh())return;
+ const x=get();if(!reviewable(x))return;
+ if(a==='approve'&&flow==='check'&&pending){
+  if(used(pending.ref))return error('该笔收款已被使用，请返回核实。');
+  Object.assign(x,pending);commit('入账中','财务审核通过，等待入账结果');return
+ }
+ if(a==='post'&&flow==='post'&&x.status==='入账中'&&!x.ledger){
+  if(used(x.ref))return error('该收款记录已被使用。');
+  x.ledger='BL-'+x.id.slice(3);x.posted=Date.now();data.balances[owner]+=x.credit;data.updated[owner]=x.posted;
+  commit('已入账','入账成功，余额已更新');return
+ }
+ if(a==='missing'&&flow==='post'){x.caseId='CK-'+x.id.slice(3);x.reason='入账结果待确认，财务正在核对流水。';commit('核实中',x.reason);return}
+ if(flow!=='audit')return;
+ const i=Number($('reason').value);
+ if(!$('reason').value)return error('请先选择处理原因。');
+ if(a==='return'&&i<2){x.reason=reasons[i];commit('需补充',x.reason)}
+ else if(a==='hold'&&i>=2&&i<=4){x.caseId='CK-'+x.id.slice(3);x.reason=reasons[i];x.received=amount('received');commit('核实中',x.reason)}
+ else if(a==='terminate'&&x.status==='核实中'&&i===5&&!x.ref){x.reason=reasons[i];commit('已关闭',x.reason)}
+ else error('处理原因与所选操作不符，已关联收款的订单不可直接关闭。')
+}
+function openOrder(id,direct){
+ current=id;data=read()||data;expire();draw();const x=get();if(!x)return;
+ if(direct){
+  if(finance&&reviewable(x))return audit();
+  if(!finance&&x.status==='待付款')return payment();
+  if(!finance&&['待补凭证','需补充'].includes(x.status))return upload()
+ }
+ detail()
+}
+function refresh(){data=read()||data;expire();draw()}
+$('start').onclick=start;$('clear').onclick=resetFilters;
+$('filter').innerHTML='<option value="">全部状态</option>'+states.map(s=>`<option>${s}</option>`).join('');
+$('account').onchange=()=>{owner=+$('account').value;current='';refresh();resetFilters()};
+$('switch').onclick=()=>{finance=!finance;current='';refresh();resetFilters()};
+$('refresh').onclick=()=>{refresh();toast('记录已刷新')};
+$('reset').onclick=()=>{if(confirm('恢复示例数据？本浏览器中的演示订单和凭证将被清除。')){data=seed();save();current='';finance=false;owner=0;$('account').value='0';hidden=false;resetFilters()}};
+for(const k of ['source','filter','q','from','to'])$(k).oninput=()=>{if(k==='filter')showMine=false;page=1;draw()};
+$('close').onclick=leave;dlg.oncancel=e=>{e.preventDefault();leave()};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-action]');if(!b||b.disabled)return;
+ const {action:a,id}=b.dataset;
+ switch(a){
+ case 'exit':leave();break;
+ case 'prev':page--;draw();break;
+ case 'next':page++;draw();break;
+ case 'clear':resetFilters();break;
+ case 'filter':{const selected=$('filter').value===id;resetFilters();$('filter').value=selected?'':id;draw();break}
+ case 'mine':{const value=!showMine;resetFilters();showMine=value;draw();break}
+ case 'hide':hidden=!hidden;draw();break;
+ case 'detail':case 'open':openOrder(id||current,a==='open');break;
+ case 'amount':$('amount').value=id;$('amount').oninput();break;
+ case 'order':order();break;
+ case 'retry':if(fresh()&&confirm('请确认原订单未发生付款。若已转账，请取消并从原单申请核实。'))start();break;
+ case 'pay':if(fresh())payment();break;
+ case 'payer':$('payer').value='DEMO_PAYER_001';$('payer').oninput?.();$('err').textContent='';break;
+ case 'copy':try{await navigator.clipboard.writeText('DEMO_ONLY_NOT_PAYABLE');b.textContent='已复制示例地址'}catch{error('请手动复制示例地址。')}break;
+ case 'paid':paid();break;
+ case 'upload':case 'late':if(fresh())upload(a==='late');break;
+ case 'file':$('file').click();break;
+ case 'sample':if(!$('payer').value)$('payer').value='DEMO_PAYER_001';preview('sample');break;
+ case 'remove':preview('');break;
+ case 'submit':submit();break;
+ case 'audit':if(fresh())audit();break;
+ case 'auto':$('credit').value=(amount('received')/100).toFixed(2);$('basis').value='按模拟结算单核对';$('err').textContent='';break;
+ case 'edit':{const p=pending;audit();for(const k of ['basis','credit','received','ref'])$(k).value=['received','credit'].includes(k)?(p[k]/100).toFixed(2):p[k];break}
+ case 'check':check();break;
+ default:handle(a)
+ }
+});
+window.addEventListener('storage',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();tick()}});
+setInterval(()=>{if(flow==='payment')tick();else if(data.orders.some(x=>x.status==='待付款'&&x.end<=Date.now()))refresh()},1000);
+refresh()
+
+
 </script><script src="../../versioning/switcher.js"></script></body></html>
