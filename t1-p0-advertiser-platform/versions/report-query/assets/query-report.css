@@ -8,3 +8,12 @@ body:has(.qr-report) #joinReviewFilters{display:none}
 
 .qr-scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.qr-account-scope{grid-column:1/-1;margin:0;font-size:13px;color:var(--text-2)}.qr-picker{position:relative;min-width:0}.qr-picker>label{margin-bottom:8px}.qr-picker-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;font:inherit;font-size:13px}.qr-picker-toggle span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qr-picker-panel{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);padding:10px;background:var(--surface,#fff);border:1px solid var(--border);border-radius:7px;box-shadow:0 8px 24px #0002}.qr-picker-panel[hidden]{display:none}.qr-picker-list{max-height:240px;overflow:auto;margin-top:8px}.qr-picker-list button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:10px;border-radius:4px;cursor:pointer;overflow-wrap:anywhere}.qr-picker-list button:hover,.qr-picker-list button:focus-visible,.qr-picker-list button[aria-selected=true]{background:var(--surface-2,#f0f4ff)}.qr-picker-list small{display:block;color:var(--text-2);margin-top:4px}.qr-picker-empty{font-size:13px;padding:10px;color:var(--text-2)}.qr-filter{overflow:visible}.qr-filter-bottom .qr-time{margin-right:auto}
 @media(max-width:650px){.qr-scope-grid{grid-template-columns:minmax(0,1fr);gap:14px}.qr-picker-list{max-height:200px}}
+.qr-trend{border:1px solid #e2e9f2;border-radius:12px;padding:14px 18px 5px;margin:16px 0;background:#fff}
+.qr-trend-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#1d3456}
+.qr-trend-head>div{margin-left:auto;display:flex;gap:4px}
+.qr-trend-head button{color:#50637d;font:inherit;font-size:13px;padding:6px 11px;border:none;background:none;border-radius:6px;cursor:pointer}
+.qr-trend-head button[aria-pressed=true]{color:#2155dc;background:#edf3ff;font-weight:600}
+.qr-trend svg{display:block;width:100%;font:13px sans-serif;fill:#617289;cursor:crosshair;touch-action:pan-y}
+#qrHover{font-size:13px;color:#2851a8}
+.qr-filter-bottom{flex-wrap:wrap}
+@media(max-width:720px){.qr-trend{padding:10px 6px}.qr-trend-head button{font-size:12px;padding:6px}.qr-trend svg{font-size:20px}}
