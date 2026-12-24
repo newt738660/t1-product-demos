@@ -192,7 +192,7 @@ details{margin:9px 0}
   #simulate{display:block;margin-bottom:8px;min-height:38px;font-size:13px}
 }
 </style>
-</head>
+<link rel="stylesheet" href="assets/combined-report.css?v=1224c"></head>
 <body>
 <aside>
 <div class="sidebar-body">
@@ -205,16 +205,15 @@ details{margin:9px 0}
 <stop offset="1"></stop>
 </linearGradient></defs></svg> 广告主工作台</div>
 <small>工作台</small>
-<a class="nav" href="dsp.html?workspace=1&amp;demo=1&amp;tab=plans"><img src="assets/figma-nav-plans.svg" width="18" alt="">广告管理</a>
-<a class="nav" href="../report-query/dsp.html?demo=1"><img src="assets/figma-nav-report.svg" width="18" alt="">数据报表</a>
-<a class="nav active" href="recharge.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="15" rx="3"/><path d="M3 10h18M6 15h5"/></svg>财务管理</a>
-<div class="who"><div class="avatar">T1</div><div>演示环境<br><small>V2.3 · 资金管理</small></div></div>
+<a class="nav" href="#report"><img src="assets/figma-nav-report.svg" width="18" alt="">数据报告</a>
+<a class="nav active" href="#finance" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="15" rx="3"/><path d="M3 10h18M6 15h5"/></svg>财务管理</a>
+<div class="who"><div class="avatar">T1</div><div>演示环境<br><small>V2.3 · 广告主工作台</small></div></div>
 </div>
 </aside>
 <header class="row"><div class="crumb">广告主工作台　/　<b>财务管理</b></div><div class="flex">
 <span id="boundName">星河互动 · 8000186</span>
 <span class="badge off">V2.3 演示</span></div></header>
-<main><article>
+<main><nav class="mobile-nav"><a href="#report" class="nav">数据报告</a><a href="#finance" class="nav">财务管理</a></nav><article id="funds">
 <div class="row top"><h1 id="title">资金管理</h1><button class="primary" id="start">＋ 线上充值</button></div>
 <div id="summary" class="summary"></div>
 <section class="panel records">
@@ -230,7 +229,7 @@ details{margin:9px 0}
 <div id="pager" class="row footer"></div>
 </section>
 <div class="demo">V2.3 演示环境 · 仅限模拟数据，请勿真实转账或上传真实凭证。<button id="reset" class="link">重置演示数据</button></div>
-</article></main>
+</article><article hidden id="reportView"></article></main><dialog id="reportDialog"></dialog>
 <div role="status" id="toast"></div>
 <dialog id="dlg" aria-labelledby="heading"><div class="row dhead"><h2 id="heading"></h2><button aria-label="关闭" id="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="content"></div></dialog>
 <script>
@@ -247,7 +246,7 @@ const reviewable=x=>['待审核','核实中','入账中'].includes(x.status);
 const needsMe=x=>x.status==='待付款'||needsProof(x);
 const statusLabel=x=>needsProof(x)?'待上传凭证':reviewable(x)?'处理中':x.status;
 const reviewMode=new URLSearchParams(location.search).get('review')==='1';
-const pay=x=>fmt(x.amt)+(x.off?' USD':' USDT'),actual=x=>x.ledger?fmt(x.credit)+' USD':'—';
+const pay=x=>fmt(x.amt)+' USDT',actual=x=>x.ledger?fmt(x.credit)+' USDT':'—';
 const button=(label,action,style='',id='')=>`<button class="${style}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 const fields=rows=>`<div class="fields">${rows.map(([k,v])=>`<span>${k}</span><b>${esc(v)}</b>`).join('')}</div>`;
 const pill=s=>`<span class="badge ${s==='已入账'?'ok':['待上传凭证','待付款'].includes(s)?'wait':['已超时','已关闭'].includes(s)?'off':''}">${s}</span>`;
@@ -286,11 +285,6 @@ if(reviewMode){
  simulate.onclick=()=>startSimulation();
  tools.append(document.createElement('summary'),simulate);
  sidebar.append(tools);
- for(const a of sidebar.querySelectorAll('a.nav')){
-  const dest=new URL(a.href);
-  dest.searchParams.set('review','1');
-  a.href=dest.href;
- }
 }
 const get=()=>data.orders.find(x=>x.owner===owner&&x.id===current);
 function read(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
@@ -311,7 +305,7 @@ function draw(){
  const due=records.filter(needsMe),toPay=due.filter(x=>x.status==='待付款').length,toUpload=due.length-toPay;
  const returned=due.filter(x=>x.status==='需补充').length;
  const todoText=returned&&!toPay?`其中 ${returned} 笔需补交凭证，请查看退回原因`:[toPay&&`${toPay} 笔待付款`,toUpload&&`${toUpload} 笔待上传凭证`].filter(Boolean).join('　·　')||'暂无需要您操作的订单';
- $('summary').innerHTML=`<div class="panel balance"><div class="flex">可用余额${button(hidden?'显示':'隐藏','hide','link')}</div><div class="big" id="balance">${hidden?'••••••':fmt(data.balances[owner])} <em>USD</em></div><small>${ids[owner]}　·　更新于 ${stamp(data.updated[owner]).slice(5)}</small></div>
+ $('summary').innerHTML=`<div class="panel balance"><div class="flex">可用余额${button(hidden?'显示':'隐藏','hide','link')}</div><div class="big" id="balance">${hidden?'••••••':fmt(data.balances[owner])} <em>USDT</em></div><small>${ids[owner]}　·　更新于 ${stamp(data.updated[owner]).slice(5)}</small></div>
  <div class="panel overview"><div class="row"><h3>需要我处理</h3><button class="link" data-action="mine" aria-pressed="${showMine}">${showMine?'取消待办筛选':'只看待办 →'}</button></div>
  <div class="big">${due.length} <em>笔</em></div><small class="count-note">${todoText}</small></div>`;
  const q=$('q').value.trim().toUpperCase(),from=$('from').value,to=$('to').value;
@@ -477,14 +471,14 @@ function audit(){
  const x=get();if(!reviewMode||!x||!reviewable(x))return;
  const target=`<label for="simOrder" class="sim-label">${ids[owner]} · 选择订单</label><select id="simOrder" aria-label="选择订单">${simulationOrders().map(o=>`<option value="${esc(o.id)}" ${o.id===current?'selected':''}>${esc(o.id)} · ${o.status}</option>`).join('')}</select>`;
  if(x.status==='入账中'){
-  modal('模拟入账',target+fields([['收款记录号',x.ref],['实收',fmt(x.received)+' USDT'],['待入账',fmt(x.credit)+' USD']])+notice('审核已通过，收到成功回执后余额才会更新。')+actions('模拟入账成功','post',button('回执异常，转核实','missing')),'post');
+  modal('模拟入账',target+fields([['收款记录号',x.ref],['实收',fmt(x.received)+' USDT'],['待入账',fmt(x.credit)+' USDT']])+notice('审核已通过，收到成功回执后余额才会更新。')+actions('模拟入账成功','post',button('回执异常，转核实','missing')),'post');
  }else{
  const v=x.versions.at(-1);
  modal('模拟核款',target+fields([['应付金额',pay(x)]])+(x.reason?notice(esc(x.reason),true):'')+proofs(x,true)+
  `<h3>核实收款记录</h3><small>请核对收款归属、实收金额及凭证，切勿填写真实数据。</small>
  <label for="ref">收款记录号（跨订单查重）</label><input id="ref" value="${esc(x.ref||'DEMO-RCPT-'+x.id.slice(3))}">
  <label for="received">实际收款（USDT）</label><input inputmode="decimal" id="received" value="${((x.received||v.paid)/100).toFixed(2)}">
- <label for="credit">实际入账（USD）</label><input inputmode="decimal" id="credit" placeholder="按核实结果填写，不预设汇率" value="${x.credit?(x.credit/100).toFixed(2):''}">
+ <label for="credit">实际入账（USDT）</label><input inputmode="decimal" id="credit" placeholder="填写本单实际入账金额" value="${x.credit?(x.credit/100).toFixed(2):''}">
  <label for="basis">入账依据</label><input id="basis" placeholder="如：按已确认的结算单入账" maxlength="80">
  ${button('填入模拟核款结果','auto','link')}`+actions('核对并通过审核','check')+
  `<h3>异常处理</h3><select style="width:100%" id="reason" aria-label="处理原因"><option value="">请选择处理原因</option>${reasons.map((v,i)=>`<option value="${i}">${v}</option>`).join('')}</select>`+
@@ -503,7 +497,8 @@ function check(){
    $('reason').value='3';
    return error('应付、实付、实收金额不一致，不能通过。请点击「退回补充」，由客户核对原单。');
  }
- modal('确认审核结果',info(x)+fields([['收款记录号',ref],['实际收款',fmt(received)+' USDT'],['待入账金额',fmt(credit)+' USD'],['入账依据',basis]])+notice('请确认收款与广告主归属无误。审核通过后等待实际入账，当前余额不变。')+actions('确认审核通过','approve',button('返回修改','edit')),'check');
+ if(credit!==received)return error('入账金额应与核对一致的收款金额相同。');
+ modal('确认审核结果',info(x)+fields([['收款记录号',ref],['实际收款',fmt(received)+' USDT'],['待入账金额',fmt(credit)+' USDT'],['入账依据',basis]])+notice('请确认收款与广告主归属无误。审核通过后等待实际入账，当前余额不变。')+actions('确认审核通过','approve',button('返回修改','edit')),'check');
  pending={ref,credit,received,basis}
 }
 function handle(a){
@@ -514,7 +509,7 @@ function handle(a){
   Object.assign(x,pending);commit('入账中','审核通过，等待入账结果',audit);return
  }
  if(a==='post'&&flow==='post'&&x.status==='入账中'&&!x.ledger){
-  if(x.received!==x.amt||x.received!==x.versions.at(-1)?.paid)return error('金额不一致，无法入账，请返回核实。');
+  if(x.credit!==x.received||x.received!==x.amt||x.received!==x.versions.at(-1)?.paid)return error('金额不一致，无法入账，请返回核实。');
   if(used(x.ref))return error('该收款记录已被使用。');
   x.ledger='BL-'+x.id.slice(3);x.posted=Date.now();data.balances[owner]+=x.credit;data.updated[owner]=x.posted;
   commit('已入账','入账成功，余额已更新');return
@@ -579,4 +574,4 @@ setInterval(()=>{if(flow==='payment')tick();else if(data.orders.some(x=>x.status
 refresh()
 
 
-</script><script src="../../versioning/switcher.js"></script></body></html>
+</script><script src="../../versioning/switcher.js"></script><script src="assets/combined-report.js?v=1224c"></script></body></html>
