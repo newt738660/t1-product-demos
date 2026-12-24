@@ -59,3 +59,8 @@
 #reportView .qr-table:has(.qr-drill) th:last-child,#reportView .qr-table:has(.qr-drill) tfoot td:last-child{background:#f6f8fc}
 #reportView .qr-table:has(th:nth-child(12)) :is(th,td){padding-inline:7px}
 #reportView .qr-table:has(th:nth-child(12)) td:is(:nth-child(3),:nth-child(5)){white-space:normal;min-width:110px;max-width:150px;overflow-wrap:anywhere}
+
+#reportView .qr-archive{display:inline-flex;align-items:center;gap:7px;min-height:40px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+#qrArchived{width:16px;height:16px;margin:0;padding:0;accent-color:var(--blue,#315cf4);cursor:pointer;flex:none}
+@media(max-width:1000px){.qr-bottom .qr-actions{grid-column:1/-1;flex-wrap:wrap;gap:8px 14px}}
+@media(max-width:680px){#reportView .qr-archive{margin-right:auto}.qr-bottom .qr-actions{gap:6px 10px}}

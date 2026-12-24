@@ -12,15 +12,23 @@ const num=n=>n.toLocaleString('en-US'), money=n=>(n/100).toFixed(2), rate=(n,d,k
 const clone=o=>JSON.parse(JSON.stringify(o));
 const scenes={initial:'查询前',result:'RTB计划结果',groups:'单元周期汇总',creatives:'创意周期汇总',daily:'创意按天明细',cpd:'CPD效果报告',empty:'无匹配结果',zero:'零曝光／零点击',error:'查询失败与重试',delay:'数据延迟',slow:'下载生成中',downloadError:'下载失败与重试'};
 let state,request=0,exportToken=0;
-const defaults=()=>({mode:'rtb',from:day(yesterday(),-6),to:yesterday(),search:'',range:'7',level:'camp',time:'total',camp:'',group:'',creative:''});
-function get(){if(!state){try{state=JSON.parse(sessionStorage.getItem(key))}catch{}if(!state||state.version!==3||state.draft.from<firstDay()||state.result?.through&&state.result.through!==yesterday())state={version:3,draft:defaults(),result:null,trail:[],page:1,sort:'imps',desc:true,scene:'initial'};state.loading=false;state.exporting=false;state.error='';state.exportError='';}return state;}
+const defaults=()=>({mode:'rtb',includeArchived:true,from:day(yesterday(),-6),to:yesterday(),search:'',range:'7',level:'camp',time:'total',camp:'',group:'',creative:''});
+function get(){if(!state){try{state=JSON.parse(sessionStorage.getItem(key))}catch{}if(!state||state.version!==4||state.draft.from<firstDay()||state.result?.through&&state.result.through!==yesterday())state={version:4,draft:defaults(),result:null,trail:[],page:1,sort:'imps',desc:true,scene:'initial'};state.loading=false;state.exporting=false;state.error='';state.exportError='';}return state;}
 function save(){try{sessionStorage.setItem(key,JSON.stringify(get()))}catch{}}
 function allowed(){return true;}
-function dirty(){const s=get();if(!s.result)return false;return ['mode','from','to','search','level','time','camp','group','creative'].some(k=>s.draft[k]!==s.result.query[k]);}
+function dirty(){const s=get();if(!s.result)return false;return ['mode','includeArchived','from','to','search','level','time','camp','group','creative'].some(k=>s.draft[k]!==s.result.query[k]);}
 function paint(){if(A.cur==='report'&&$('qrResults'))$('qrResults').innerHTML=results();}
 const order=['account','camp','group','creative'];
-function options(k,q=get().draft){return k==='camp'?DB.campaigns.filter(c=>c.mode===q.mode):k==='group'?DB.adGroups.filter(g=>q.camp&&g.camp===q.camp):DB.creatives.filter(a=>q.group&&a.groupId===q.group);}
+function options(k,q=get().draft){const items=k==='camp'?DB.campaigns.filter(c=>c.mode===q.mode):k==='group'?DB.adGroups.filter(g=>q.camp&&g.camp===q.camp):DB.creatives.filter(a=>q.group&&a.groupId===q.group);return q.includeArchived?items:items.filter(x=>x.status!=='archived');}
 function normalize(q){const depth=order.indexOf(q.level);if(depth<1||!options('camp',q).some(c=>c.id===q.camp))q.camp='';if(depth<2||!q.camp||!options('group',q).some(g=>g.id===q.group))q.group='';if(depth<3||!q.group||!options('creative',q).some(a=>a.id===q.creative))q.creative='';}
+function archiveScope(checked){
+ const s=get(),q=s.draft,old=[q.camp,q.group,q.creative];
+ q.includeArchived=checked;normalize(q);s.error='';s.exportError='';
+ const cleared=old.some((id,i)=>id&&![q.camp,q.group,q.creative][i]);
+ if(cleared)s.trail=[];
+ save();render();$('qrArchived')?.focus({preventScroll:true});
+ if(cleared)toast('已清除归档对象及其下级选择，请确认查询范围');
+}
 function change(k,v){const s=get();s.draft[k]=v;if(k==='level'&&v==='account')s.draft.search='';s.error='';if(['level','mode','camp','group','creative'].includes(k)){if(k==='mode'){s.sort='imps';s.desc=true;}if(k==='mode')s.draft.search=s.draft.camp=s.draft.group=s.draft.creative='';if(k==='camp')s.draft.group=s.draft.creative='';if(k==='group')s.draft.creative='';normalize(s.draft);s.trail=[];save();render();return;}if(k==='from'||k==='to'){s.draft.range='custom';if($('qrRange'))$('qrRange').value='custom';}save();paint();}
 let opened='';
 function closePicker(focus=false){if(!opened)return;const k=opened;opened='';const panel=$('qr-'+k+'-panel'),button=$('qr-'+k);if(panel)panel.hidden=true;if(button){button.setAttribute('aria-expanded','false');if(focus)button.focus();}}
@@ -42,6 +50,7 @@ function aggregate(q){
   const f=offset?{...source,date:day(source.date,offset)}:source;
   const c=campMap.get(f.camp);if(!c||f.date<q.from||f.date>q.to||(q.camp&&f.camp!==q.camp)||(q.group&&f.group!==q.group)||(q.creative&&f.creative!==q.creative))continue;
   const g=groupMap.get(f.group),a=creativeMap.get(f.creative),obj=q.level==='account'?{name:DB.profile?.company||'当前账户'}:q.level==='camp'?c:q.level==='group'?g:a,id=q.level==='account'?String(DB.profile?.advertiserId||'70285'):q.level==='camp'?f.camp:q.level==='group'?f.group:f.creative;
+  if(!q.includeArchived&&[c,g,a].some(o=>o?.status==='archived'))continue;
   const name=obj?.name||id,context=['account','camp'].includes(q.level)?'':q.level==='group'?`计划：${c.name}`:`计划：${c.name} / 单元：${g?.name||f.group}`;
   if(q.search&&![name,id,c.name,c.id,q.level==='creative'?g?.name:'',q.level==='creative'?g?.id:''].join(' ').toLowerCase().includes(q.search.toLowerCase()))continue;
   if((delayed||c.syncStatus==='failed')&&q.to>=gap&&q.from<=gap)missing=gap;
@@ -89,7 +98,7 @@ function results(){const s=get(),r=s.result;
  const dims=dimensions(r.query);
  const cells=x=>`<td class="qr-num">${num(x.imps)}</td><td class="qr-num">${num(x.clicks)}</td><td class="qr-num">${rate(x.clicks,x.imps,100)}${x.imps?'%':''}</td>${rtb?`<td class="qr-num">${money(x.cents)}</td><td class="qr-num">${unitCost(x,"ecpm")}</td><td class="qr-num">${unitCost(x,"ecpc")}</td>`:''}`;
  return `${dirty()?'<div class="qr-warning" role="status">条件已修改，下方仍是上次查询结果。请点击「查询」更新后再下载。</div>':''}
- ${path(r.query)}<div class="qr-result-head"><div><h2>${rtb?'RTB':'CPD'}${levels[r.query.level]}报告 <span class="qr-count">${count} 条</span></h2><p>${E(r.query.from)} — ${E(r.query.to)} · ${r.query.search?'名称／ID包含“'+E(r.query.search)+'”':'含归档历史'}</p><p class="cell-sub">${rowGrain(r.query)} · 北京时间 UTC+8 · 完整至 ${E(r.completeThrough)} 23:59</p></div><div class="qr-download"><button id="qrDownload" class="btn btn-primary" ${dirty()||!count||s.exporting?'disabled':''} onclick="QueryReport.download()">${s.exporting?'正在生成…':s.exportError?'重试下载':r.partial?'下载不完整报告':'下载完整报告'}</button><button class="qr-link" onclick="QueryReport.fields()">包含哪些字段？</button></div></div>
+ ${path(r.query)}<div class="qr-result-head"><div><h2>${rtb?'RTB':'CPD'}${levels[r.query.level]}报告 <span class="qr-count">${count} 条</span></h2><p>${E(r.query.from)} — ${E(r.query.to)} · ${r.query.includeArchived?'包含已归档':'不含已归档'}${r.query.search?' · 名称／ID包含“'+E(r.query.search)+'”':''}</p><p class="cell-sub">${rowGrain(r.query)} · 北京时间 UTC+8 · 完整至 ${E(r.completeThrough)} 23:59</p></div><div class="qr-download"><button id="qrDownload" class="btn btn-primary" ${dirty()||!count||s.exporting?'disabled':''} onclick="QueryReport.download()">${s.exporting?'正在生成…':s.exportError?'重试下载':r.partial?'下载不完整报告':'下载完整报告'}</button><button class="qr-link" onclick="QueryReport.fields()">包含哪些字段？</button></div></div>
  ${r.partial?`<div class="qr-warning">部分数据尚未完整：缺失日期 ${E(r.missing)}，完整至 ${E(r.completeThrough)}；缺失日期不按0补齐，下载同样标注“数据不完整”。</div>`:''}
  ${s.exportError?'<div class="qr-warning" role="alert">文件生成失败，查询结果仍保留。请点击「重试下载」。</div>':''}
  ${s.exporting?'<div class="qr-info" role="status">正在生成本次查询全部结果，请保留当前页面。修改查询条件不会改变本次文件范围。</div>':''}
@@ -119,7 +128,7 @@ function fields(){
  <p>另含广告主名称与 ID、投放类型、报告类型、起止日期、时间粒度、时区、数据截止时间、覆盖开始日期、完整截至日、完整性和缺失区间${rtb?'，币种单列':''}。</p>
  <h4>计算方式</h4><p>CTR＝点击 ÷ 曝光 × 100%。${rtb?'eCPM＝花费 ÷ 曝光 × 1,000；eCPC＝花费 ÷ 点击。':''}合计按全部匹配明细的汇总值重新计算。分母为 0 时页面显示「—」，CSV 留空。</p></div><div class="modal-foot"><button class="btn btn-primary" onclick="QueryReport.close()">知道了</button></div>`);
 }
-function reset(){request++;exportToken++;state={version:3,draft:defaults(),result:null,trail:[],page:1,sort:'imps',desc:true,scene:'initial',error:'',exportError:''};save();render();}
+function reset(){request++;exportToken++;state={version:4,draft:defaults(),result:null,trail:[],page:1,sort:'imps',desc:true,scene:'initial',error:'',exportError:''};save();render();}
 async function scenario(name){reset();const s=get();s.scene=name;if(name==='groups')s.draft.level='group';if(name==='creatives'||name==='daily')s.draft.level='creative';if(name==='daily')s.draft.time='day';if(name==='cpd')s.draft.mode='cpd';save();render();if(name!=='initial')await run();}
 const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const yesterday=()=>day(today(),-1);
@@ -134,7 +143,7 @@ function askDownload(){
  A.modal(`<div class="modal-head"><h3>下载不完整报告？</h3></div><div style="padding:18px 24px;line-height:1.9">查询日期：${r.query.from} 至 ${r.query.to}<br><b style="color:#ac5617">缺失日期：${r.missing}</b><p>文件仅包含已返回的明细，文件名将标记「数据不完整」。</p></div><div class="modal-foot"><button class="btn" onclick="QueryReport.close()">取消</button><button class="btn btn-primary" id="qrConfirm">下载不完整报告</button></div>`);
  $('qrConfirm').onclick=()=>{App.closeModal();if(r===get().result)download()};
 }
-window.QueryReport={close:App.closeModal,togglePicker,pickerList,pickerKeys,drill,back,change,range,run,download:askDownload,fields,reset,scenario,sort(k){const s=get();s.desc=s.sort===k?!s.desc:true;s.sort=k;s.page=1;save();paint()},page(n){get().page+=n;save();paint()},get,csv};
+window.QueryReport={archiveScope,close:App.closeModal,togglePicker,pickerList,pickerKeys,drill,back,change,range,run,download:askDownload,fields,reset,scenario,sort(k){const s=get();s.desc=s.sort===k?!s.desc:true;s.sort=k;s.page=1;save();paint()},page(n){get().page+=n;save();paint()},get,csv};
 function reportPage(){
  const q=get().draft;
  const list=(key,items)=>items.map(([id,label])=>`<option value="${id}" ${q[key]===id?'selected':''}>${label}</option>`).join('');
@@ -150,7 +159,7 @@ function reportPage(){
  ${select('time','qrTime','时间粒度',[['total','周期汇总'],['day','按天']])}
  </div>
  <div class="qr-bottom">${q.level==='account'?'<p class="muted">统计范围：整个账户</p>':['camp','group','creative'].filter(k=>order.indexOf(k)<=order.indexOf(q.level)).map(picker).join('')+`<label>名称／ID<input id="qrTerm" type="search" value="${E(q.search)}" placeholder="输入名称或 ID" oninput="QueryReport.change('search',this.value.trim())"></label>`}
- <div class="qr-actions"><button type="button" class="link" onclick="QueryReport.reset()">重置</button><button class="primary" id="qrQuery" type="submit">查询</button></div></div>
+ <div class="qr-actions"><label class="qr-archive"><input type="checkbox" id="qrArchived" ${q.includeArchived?'checked':''} onchange="QueryReport.archiveScope(this.checked)">包含已归档</label><button type="button" class="link" onclick="QueryReport.reset()">重置</button><button class="primary" id="qrQuery" type="submit">查询</button></div></div>
  </form><section class="panel qr-results" id="qrResults" aria-live="polite">${results()}</section>`;
 }
 function route(){
