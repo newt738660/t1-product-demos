@@ -5,12 +5,12 @@ const DB={"caseDate":"2026-12-24","campaigns":[{"id":"C-CPD-VERSION","mode":"cpd
 const pane=document.querySelector('#reportView'),pop=document.querySelector('#reportDialog');
 const App={cur:'report',go:()=>{pane.innerHTML=reportPage()},toast,modal(html){pop.innerHTML=html;pop.showModal()},closeModal(){pop.close();pop.replaceChildren()}};
 const A=App, E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), $=id=>document.getElementById(id), key='v23-combined-report-1224', PAGE_SIZE=4;
-const levels={account:'账户',camp:'计划',group:'广告组',creative:'创意'};
+const levels={account:'账户',camp:'计划',group:'单元',creative:'创意'};
 const rowGrain=q=>`每行一个${levels[q.level]}${q.time==='day'?' × 一天':'的周期汇总'}`;
 const day=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 const num=n=>n.toLocaleString('en-US'), money=n=>(n/100).toFixed(2), rate=(n,d,k=1)=>d?(n/d*k).toFixed(2):'—';
 const clone=o=>JSON.parse(JSON.stringify(o));
-const scenes={initial:'查询前',result:'RTB计划结果',groups:'广告组周期汇总',creatives:'创意周期汇总',daily:'创意按天明细',cpd:'CPD效果报告',empty:'无匹配结果',zero:'零曝光／零点击',error:'查询失败与重试',delay:'数据延迟',slow:'下载生成中',downloadError:'下载失败与重试'};
+const scenes={initial:'查询前',result:'RTB计划结果',groups:'单元周期汇总',creatives:'创意周期汇总',daily:'创意按天明细',cpd:'CPD效果报告',empty:'无匹配结果',zero:'零曝光／零点击',error:'查询失败与重试',delay:'数据延迟',slow:'下载生成中',downloadError:'下载失败与重试'};
 let state,request=0,exportToken=0;
 const defaults=()=>({mode:'rtb',from:day(yesterday(),-6),to:yesterday(),search:'',range:'7',level:'camp',time:'total',camp:'',group:'',creative:''});
 function get(){if(!state){try{state=JSON.parse(sessionStorage.getItem(key))}catch{}if(!state||state.version!==3||state.draft.from<firstDay()||state.result?.through&&state.result.through!==yesterday())state={version:3,draft:defaults(),result:null,trail:[],page:1,sort:'imps',desc:true,scene:'initial'};state.loading=false;state.exporting=false;state.error='';state.exportError='';}return state;}
@@ -27,7 +27,7 @@ function closePicker(focus=false){if(!opened)return;const k=opened;opened='';con
 function pickerList(k,term=''){const q=get().draft,list=$('qr-'+k+'-list');if(!list)return;const matches=options(k).filter(o=>(o.name+' '+o.id).toLowerCase().includes(term.trim().toLowerCase()));list.innerHTML=`<button type="button" role="option" aria-selected="${!q[k]}" data-id="">全部${levels[k]}</button>${matches.map(o=>`<button type="button" role="option" aria-selected="${q[k]===o.id}" data-id="${E(o.id)}"><span>${E(o.name)}${o.status==='archived'?'（已归档）':''}</span><small>${E(o.id)}</small></button>`).join('')}${matches.length?'':'<p class="qr-picker-empty">没有匹配的'+levels[k]+'</p>'}`;list.querySelectorAll('button').forEach(b=>b.onclick=()=>{closePicker();change(k,b.dataset.id);$('qr-'+k)?.focus();});}
 function togglePicker(k){const same=opened===k;closePicker();if(same)return;opened=k;$('qr-'+k+'-panel').hidden=false;$('qr-'+k).setAttribute('aria-expanded','true');$('qr-'+k+'-search').value='';pickerList(k);$('qr-'+k+'-search').focus();}
 function pickerKeys(e,k){if(e.key==='Escape'){e.preventDefault();closePicker(true);}else if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const rows=[...$('qr-'+k+'-list').querySelectorAll('button')],i=rows.indexOf(document.activeElement);rows[(i+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length]?.focus();}else if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('qr-'+k+'-list').querySelector('button[data-id]:not([data-id=""])')?.click();}}
-function picker(k){const q=get().draft,disabled=k==='group'?!q.camp:k==='creative'?!q.group:false,obj=options(k).find(o=>o.id===q[k]);return `<div class="qr-picker" data-picker="${k}"><label id="qr-${k}-label">${levels[k]}</label><button type="button" id="qr-${k}" class="select qr-picker-toggle" aria-labelledby="qr-${k}-label qr-${k}-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="qr-${k}-panel" ${disabled?'disabled':''} onclick="QueryReport.togglePicker('${k}')"><span id="qr-${k}-value">${E(obj?obj.name+' · '+obj.id:disabled?'请先选择'+(k==='group'?'计划':'广告组'):'全部'+levels[k])}</span><span aria-hidden="true">⌄</span></button><div id="qr-${k}-panel" class="qr-picker-panel" hidden onkeydown="QueryReport.pickerKeys(event,'${k}')"><input id="qr-${k}-search" class="input" type="search" autocomplete="off" aria-label="搜索${levels[k]}名称或ID" placeholder="搜索名称／ID" oninput="QueryReport.pickerList('${k}',this.value)"><div id="qr-${k}-list" role="listbox" aria-label="${levels[k]}候选项" class="qr-picker-list"></div></div></div>`;}
+function picker(k){const q=get().draft,disabled=k==='group'?!q.camp:k==='creative'?!q.group:false,obj=options(k).find(o=>o.id===q[k]);return `<div class="qr-picker" data-picker="${k}"><label id="qr-${k}-label">${levels[k]}</label><button type="button" id="qr-${k}" class="select qr-picker-toggle" aria-labelledby="qr-${k}-label qr-${k}-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="qr-${k}-panel" ${disabled?'disabled':''} onclick="QueryReport.togglePicker('${k}')"><span id="qr-${k}-value">${E(obj?obj.name+' · '+obj.id:disabled?'请先选择'+(k==='group'?'计划':'单元'):'全部'+levels[k])}</span><span aria-hidden="true">⌄</span></button><div id="qr-${k}-panel" class="qr-picker-panel" hidden onkeydown="QueryReport.pickerKeys(event,'${k}')"><input id="qr-${k}-search" class="input" type="search" autocomplete="off" aria-label="搜索${levels[k]}名称或ID" placeholder="搜索名称／ID" oninput="QueryReport.pickerList('${k}',this.value)"><div id="qr-${k}-list" role="listbox" aria-label="${levels[k]}候选项" class="qr-picker-list"></div></div></div>`;}
 document.addEventListener('click',e=>{if(opened&&!e.target.closest('.qr-picker'))closePicker();});
 document.addEventListener('focusin',e=>{if(opened&&!e.target.closest('.qr-picker'))closePicker();});
 function range(v){const s=get();s.draft.range=v;if(v!=='custom'){s.draft.from=day(yesterday(),1-Number(v));s.draft.to=yesterday();}save();render();}
@@ -42,7 +42,7 @@ function aggregate(q){
   const f=offset?{...source,date:day(source.date,offset)}:source;
   const c=campMap.get(f.camp);if(!c||f.date<q.from||f.date>q.to||(q.camp&&f.camp!==q.camp)||(q.group&&f.group!==q.group)||(q.creative&&f.creative!==q.creative))continue;
   const g=groupMap.get(f.group),a=creativeMap.get(f.creative),obj=q.level==='account'?{name:DB.profile?.company||'当前账户'}:q.level==='camp'?c:q.level==='group'?g:a,id=q.level==='account'?String(DB.profile?.advertiserId||'70285'):q.level==='camp'?f.camp:q.level==='group'?f.group:f.creative;
-  const name=obj?.name||id,context=['account','camp'].includes(q.level)?'':q.level==='group'?`计划：${c.name}`:`计划：${c.name} / 广告组：${g?.name||f.group}`;
+  const name=obj?.name||id,context=['account','camp'].includes(q.level)?'':q.level==='group'?`计划：${c.name}`:`计划：${c.name} / 单元：${g?.name||f.group}`;
   if(q.search&&![name,id,c.name,c.id,q.level==='creative'?g?.name:'',q.level==='creative'?g?.id:''].join(' ').toLowerCase().includes(q.search.toLowerCase()))continue;
   if((delayed||c.syncStatus==='failed')&&q.to>=gap&&q.from<=gap)missing=gap;
   if(delayed&&f.date===gap)continue;
@@ -55,27 +55,70 @@ function aggregate(q){
  return {query:clone(q),rows,partial,missing,from:firstDay(),through:yesterday(),completeThrough:partial?day(missing,-1):yesterday(),created:new Date().toISOString(),advertiserId:String(DB.profile?.advertiserId||'70285'),advertiserName:DB.profile?.company||'演示广告主'};
 }
 async function run(retry=false){if(!allowed())return A.showPermissionDenied('查询数据报告');const s=get(),q=clone(s.draft),error=validate(q);if(error){s.error=error;paint();return;}const token=++request;s.loading=true;s.error='';s.exportError='';s.exporting=false;exportToken++;paint();await new Promise(r=>setTimeout(r,450));if(token!==request||!allowed())return;s.loading=false;if(s.scene==='error'&&!retry){s.error='查询暂时失败，请重试。未生成新的查询结果。';save();paint();return;}s.result=aggregate(q);s.page=1;save();paint();}
-function sorted(){const s=get();return [...(s.result?.rows||[])].sort((a,b)=>{const val=r=>s.sort==='name'?r.name:s.sort==='ctr'?(r.imps?r.clicks/r.imps:-1):r[s.sort];const x=val(a),y=val(b);if(s.sort==='ctr'&&(x<0)!==(y<0))return x<0?1:-1;return (typeof x==='string'?x.localeCompare(y,'zh-CN'):x-y)*(s.desc?-1:1)||(a.date||'').localeCompare(b.date||'')||a.id.localeCompare(b.id)});}
+// Shared dimensions for the results table and flat CSV, leaf first.
+function dimensions(q){
+ const cols=[['name',levels[q.level]+'名称'],['id',levels[q.level]+'ID']];
+ if(q.level==='creative')cols.push(['groupName','所属单元名称'],['group','所属单元ID']);
+ if(q.level==='creative'||q.level==='group')cols.push(['campName','所属计划名称'],['camp','所属计划ID']);
+ if(q.time==='day')cols.push(['date','统计日期']);
+ return cols;
+}
+function metric(x,key){
+ switch(key){
+ case 'ctr':return x.imps?100*x.clicks/x.imps:null;
+ case 'ecpm':return x.imps?x.cents*10/x.imps:null;
+ case 'ecpc':return x.clicks?x.cents/(100*x.clicks):null;
+ default:return x[key];
+ }
+}
+const unitCost=(x,key,empty='—')=>metric(x,key)?.toFixed(2)??empty;
+function sorted(){
+ const s=get();
+ return [...(s.result?.rows||[])].sort((a,b)=>{
+  const x=metric(a,s.sort),y=metric(b,s.sort);
+  if((x==null)!==(y==null))return x==null?1:-1;
+  return (typeof x==='string'?x.localeCompare(y,'zh-CN'):x-y)*(s.desc?-1:1)||(a.date||'').localeCompare(b.date||'')||a.id.localeCompare(b.id)
+ })
+}
 function results(){const s=get(),r=s.result;
  if(s.error)return `<div class="qr-state" role="alert"><div class="qr-state-icon">!</div><h3>${E(s.error)}</h3><p>已填写的条件已保留，原结果不会作为本次结果展示。</p><button class="btn btn-primary" onclick="QueryReport.run(true)">重新查询</button></div>`;
  if(s.loading)return '<div class="qr-state" role="status"><div class="qr-spinner"></div><h3>正在查询</h3><p>正在汇总所选范围的数据…</p></div>';
  if(!r)return '<div class="qr-state"><div class="qr-state-icon">⌕</div><h3>选择条件后查询</h3><p>查看投放明细及合计。</p></div>';
  const rows=sorted(),count=rows.length,pages=Math.max(1,Math.ceil(count/PAGE_SIZE));s.page=Math.min(s.page,pages);const shown=rows.slice((s.page-1)*PAGE_SIZE,s.page*PAGE_SIZE),rtb=r.query.mode==='rtb',t=rows.reduce((a,x)=>({imps:a.imps+x.imps,clicks:a.clicks+x.clicks,cents:a.cents+x.cents}),{imps:0,clicks:0,cents:0});
  const head=(k,label)=>`<button class="qr-sort" onclick="QueryReport.sort('${k}')" aria-label="按${label}排序">${label}<span>${s.sort===k?(s.desc?'↓':'↑'):'↕'}</span></button>`;
- const cells=x=>`<td class="qr-num">${num(x.imps)}</td><td class="qr-num">${num(x.clicks)}</td><td class="qr-num">${rate(x.clicks,x.imps,100)}${x.imps?'%':''}</td>${rtb?`<td class="qr-num">${money(x.cents)}</td>`:''}`;
+ const dims=dimensions(r.query);
+ const cells=x=>`<td class="qr-num">${num(x.imps)}</td><td class="qr-num">${num(x.clicks)}</td><td class="qr-num">${rate(x.clicks,x.imps,100)}${x.imps?'%':''}</td>${rtb?`<td class="qr-num">${money(x.cents)}</td><td class="qr-num">${unitCost(x,"ecpm")}</td><td class="qr-num">${unitCost(x,"ecpc")}</td>`:''}`;
  return `${dirty()?'<div class="qr-warning" role="status">条件已修改，下方仍是上次查询结果。请点击「查询」更新后再下载。</div>':''}
  ${path(r.query)}<div class="qr-result-head"><div><h2>${rtb?'RTB':'CPD'}${levels[r.query.level]}报告 <span class="qr-count">${count} 条</span></h2><p>${E(r.query.from)} — ${E(r.query.to)} · ${r.query.search?'名称／ID包含“'+E(r.query.search)+'”':'含归档历史'}</p><p class="cell-sub">${rowGrain(r.query)} · 北京时间 UTC+8 · 完整至 ${E(r.completeThrough)} 23:59</p></div><div class="qr-download"><button id="qrDownload" class="btn btn-primary" ${dirty()||!count||s.exporting?'disabled':''} onclick="QueryReport.download()">${s.exporting?'正在生成…':s.exportError?'重试下载':r.partial?'下载不完整报告':'下载完整报告'}</button><button class="qr-link" onclick="QueryReport.fields()">包含哪些字段？</button></div></div>
  ${r.partial?`<div class="qr-warning">部分数据尚未完整：缺失日期 ${E(r.missing)}，完整至 ${E(r.completeThrough)}；缺失日期不按0补齐，下载同样标注“数据不完整”。</div>`:''}
  ${s.exportError?'<div class="qr-warning" role="alert">文件生成失败，查询结果仍保留。请点击「重试下载」。</div>':''}
  ${s.exporting?'<div class="qr-info" role="status">正在生成本次查询全部结果，请保留当前页面。修改查询条件不会改变本次文件范围。</div>':''}
- ${!count?'<div class="qr-state"><h3>没有匹配的数据</h3><p>请调整日期、对象名称／ID或广告范围后重新查询。</p></div>':`<div class="qr-table-scroll"><table class="qr-table"><thead><tr>${r.query.time==='day'?'<th>日期</th>':''}<th>${head('name',levels[r.query.level])}</th><th class="qr-num">${head('imps','曝光')}</th><th class="qr-num">${head('clicks','点击')}</th><th class="qr-num">${head('ctr','CTR')}</th>${rtb?`<th class="qr-num">${head('cents','花费（USDT）')}</th>`:''}${r.query.level!=='creative'?'<th>操作</th>':''}</tr></thead><tbody>${shown.map(x=>`<tr>${r.query.time==='day'?`<td class="qr-date">${E(x.date)}</td>`:''}<td><b>${E(x.name)}</b>${x.archived?'<span class="qr-archived">已归档</span>':''}<small>${E(x.id)}</small>${x.context?`<small>${E(x.context)}</small>`:''}</td>${cells(x)}${r.query.level!=='creative'?`<td><button class="qr-link qr-drill" ${dirty()||s.exporting||x.mockLeaf?'disabled':''} onclick="QueryReport.drill(${rows.indexOf(x)})">查看${r.query.level==='account'?'计划':r.query.level==='camp'?'广告组':'创意'}</button></td>`:''}</tr>`).join('')}</tbody><tfoot><tr><td colspan="${r.query.time==='day'?2:1}">${r.partial?'部分数据 · ':''}全部 ${count} 条合计</td>${cells(t)}${r.query.level!=='creative'?'<td></td>':''}</tr></tfoot></table></div><div class="qr-pagination"><span>当前展示 ${(s.page-1)*PAGE_SIZE+1}–${Math.min(s.page*PAGE_SIZE,count)} 条 · 下载包含全部 ${count} 条</span><div><button class="btn" ${s.page===1?'disabled':''} onclick="QueryReport.page(-1)">上一页</button><span>${s.page} / ${pages}</span><button class="btn" ${s.page===pages?'disabled':''} onclick="QueryReport.page(1)">下一页</button></div></div>`}`;
+ ${!count?'<div class="qr-state"><h3>没有匹配的数据</h3><p>请调整日期、对象名称／ID或广告范围后重新查询。</p></div>':`<div class="qr-table-scroll"><table class="qr-table"><thead><tr>${dims.map(([k,n])=>`<th>${k==='name'?head(k,n):n}</th>`).join('')}<th class="qr-num">${head('imps','曝光')}</th><th class="qr-num">${head('clicks','点击')}</th><th class="qr-num">${head('ctr','CTR')}</th>${rtb?`<th class="qr-num">${head('cents','花费（USDT）')}</th><th class="qr-num" title="花费 ÷ 曝光 × 1,000">${head('ecpm','eCPM（USDT）')}</th><th class="qr-num" title="花费 ÷ 点击">${head('ecpc','eCPC（USDT）')}</th>`:''}${r.query.level!=='creative'?'<th>操作</th>':''}</tr></thead><tbody>${shown.map(x=>`<tr>${dims.map(([k])=>`<td>${k==='name'?`<b>${E(x.name)}</b>${x.archived?'<span class="qr-archived">已归档</span>':''}`:E(x[k]||'—')}</td>`).join('')}${cells(x)}${r.query.level!=='creative'?`<td><button class="qr-link qr-drill" ${dirty()||s.exporting||x.mockLeaf?'disabled':''} onclick="QueryReport.drill(${rows.indexOf(x)})">查看${r.query.level==='account'?'计划':r.query.level==='camp'?'单元':'创意'}</button></td>`:''}</tr>`).join('')}</tbody><tfoot><tr><td>${r.partial?'部分数据 · ':''}全部 ${count} 条合计</td>${'<td></td>'.repeat(dims.length-1)}${cells(t)}${r.query.level!=='creative'?'<td></td>':''}</tr></tfoot></table></div><div class="qr-pagination"><span>当前展示 ${(s.page-1)*PAGE_SIZE+1}–${Math.min(s.page*PAGE_SIZE,count)} 条 · 下载全部 ${count} 条明细，不含合计</span><div><button class="btn" ${s.page===1?'disabled':''} onclick="QueryReport.page(-1)">上一页</button><span>${s.page} / ${pages}</span><button class="btn" ${s.page===pages?'disabled':''} onclick="QueryReport.page(1)">下一页</button></div></div>`}`;
 }
 function path(q){const s=get();return `<div class="qr-path"><span>当前范围：</span><b>${q.camp?E(DB.campaigns.find(c=>c.id===q.camp)?.name||q.camp):'整个账户'}${q.group?' › '+E(DB.adGroups.find(g=>g.id===q.group)?.name||q.group):''}${q.creative?' › '+E(DB.creatives.find(a=>a.id===q.creative)?.name||q.creative):''} › ${levels[q.level]}数据</b>${s.trail?.length?`<button class="qr-link" ${dirty()?'disabled':''} onclick="QueryReport.back()">返回上一级</button><button class="qr-link" ${dirty()?'disabled':''} onclick="QueryReport.back(true)">返回初始查询</button>`:''}</div>`;}
 async function drill(i){const s=get();if(dirty()||s.loading||s.exporting)return;const x=sorted()[i],q=clone(s.result.query);if(!x||x.mockLeaf||q.level==='creative')return;(s.trail||=[]).push({q:clone(q),page:s.page,sort:s.sort,desc:s.desc});if(q.time==='day')q.from=q.to=x.date;q.range='custom';q.search='';if(q.level==='account'){q.level='camp';q.camp=q.group=q.creative='';}else if(q.level==='camp'){q.level='group';q.camp=x.id;q.group='';}else{q.level='creative';q.camp=x.camp;q.group=x.id;}s.draft=q;save();render();await run();}
 async function back(root=false){const s=get();if(dirty()||!s.trail?.length)return;const saved=root?s.trail[0]:s.trail.at(-1);s.draft=clone(saved.q);if(root)s.trail=[];else s.trail.pop();save();render();await run();Object.assign(s,{page:saved.page,sort:saved.sort,desc:saved.desc});save();paint();}
-function csv(r,rows){const q=r.query,rtb=q.mode==='rtb',headers=['广告主ID','广告主名称','投放类型','报告类型','统计开始日期','统计结束日期',...(q.level!=='account'?['计划ID','计划名称']:[]),...(['group','creative'].includes(q.level)?['广告组ID','广告组名称']:[]),...(q.level==='creative'?['创意ID','创意名称']:[]),...(q.time==='day'?['统计日期']:[]),'曝光','点击','CTR（%）',...(rtb?['花费','币种','CPC','CPM']:[]),'时间粒度','统计时区','数据截止时间','数据覆盖开始日期','完整数据截至','完整性','缺失区间'];const quote=v=>'"'+String(v??'').replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"';return '\ufeff'+[headers,...rows.map(x=>[r.advertiserId,r.advertiserName,q.mode.toUpperCase(),levels[q.level]+'报告',q.from,q.to,...(q.level!=='account'?[x.camp,x.campName]:[]),...(['group','creative'].includes(q.level)?[x.group,x.groupName]:[]),...(q.level==='creative'?[x.id,x.name]:[]),...(q.time==='day'?[x.date]:[]),x.imps,x.clicks,x.imps?rate(x.clicks,x.imps,100):'',...(rtb?[money(x.cents),'USDT',x.clicks?(x.cents/100/x.clicks).toFixed(2):'',x.imps?(x.cents/100/x.imps*1000).toFixed(2):'']:[]),q.time==='day'?'按天':'周期汇总','UTC+8',r.through+' 23:59',r.from,(r.completeThrough||r.through)+' 23:59',r.partial?'数据不完整':'完整',r.missing])].map(row=>row.map(quote).join(',')).join('\r\n');}
+function csv(r,rows){
+ const q=r.query,rtb=q.mode==='rtb',dims=dimensions(q);
+ const headers=[...dims.map(d=>d[1]),'曝光','点击','CTR（%）',...(rtb?['花费','eCPM','eCPC','币种']:[]),'广告主名称','广告主ID','投放类型','报告类型','统计开始日期','统计结束日期','时间粒度','统计时区','数据截止时间','数据覆盖开始日期','完整数据截至','完整性','缺失区间'];
+ const quote=v=>'"'+String(v??'').replace(/[\r\n]+/g,' ').replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"';
+ const records=rows.map(x=>[
+  ...dims.map(([k])=>x[k]),x.imps,x.clicks,x.imps?rate(x.clicks,x.imps,100):'',
+  ...(rtb?[money(x.cents),unitCost(x,'ecpm',''),unitCost(x,'ecpc',''),'USDT']:[]),
+  r.advertiserName,r.advertiserId,q.mode.toUpperCase(),levels[q.level]+'报告',q.from,q.to,
+  q.time==='day'?'按天':'周期汇总','UTC+8',r.through+' 23:59',r.from,(r.completeThrough||r.through)+' 23:59',r.partial?'数据不完整':'完整',r.missing
+ ]);
+ return '\ufeff'+[headers,...records].map(row=>row.map(quote).join(',')).join('\r\n');
+}
 async function download(){const s=get();if(!allowed()||!s.result||dirty()||s.loading||s.exporting||s.error||!s.result.rows.length)return;const snapshot=clone(s.result),rows=clone(sorted()),token=++exportToken;s.exporting=true;const retry=!!s.exportError;s.exportError='';paint();await new Promise(r=>setTimeout(r,s.scene==='slow'?3000:500));if(token!==exportToken)return;s.exporting=false;if(!allowed()){s.exportError='权限已失效';paint();return;}if(s.scene==='downloadError'&&!retry){s.exportError='生成失败';paint();return;}const url=URL.createObjectURL(new Blob([csv(snapshot,rows)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`${snapshot.query.mode.toUpperCase()}_${levels[snapshot.query.level]}报告_${snapshot.query.time==='day'?'按天':'周期汇总'}_${snapshot.query.from}_${snapshot.query.to}${snapshot.partial?'_数据不完整':''}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);A.toast('已生成本次查询的 CSV，浏览器将开始下载');save();paint();}
-function fields(){const s=get(),q=s.result?.query||s.draft,rtb=q.mode==='rtb';A.modal(`<div class="modal-head"><h3>完整报告包含哪些字段？</h3><button class="icon-btn" aria-label="关闭" onclick="QueryReport.close()">×</button></div><div class="modal-body"><h4>页面展示</h4><p>${levels[q.level]}名称／ID、所属关系${q.time==='day'?'、统计日期':''}、曝光、点击、CTR${rtb?'、花费（USDT）':''}。</p><h4>下载额外包含</h4><p>广告主ID与名称、投放类型、报告类型、统计开始与结束日期、对应计划／广告组／创意的独立ID与名称列${rtb?'、币种、CPC、CPM':''}、统计时区、数据截止时间和完整性。</p><p>下载本次查询的全部匹配记录，不只当前页。${rowGrain(q)}，与页面相同，不额外拆行。</p><p class="cell-sub">CTR=点击÷曝光；${rtb?'CPC=花费÷点击；CPM=花费÷曝光×1000。':''}分母为0时页面显示“—”、CSV留空；合计比率重新计算，不平均各行比率。CSV不含合计行。</p></div><div class="modal-foot"><button class="btn btn-primary" onclick="QueryReport.close()">知道了</button></div>`,true);}
+function fields(){
+ const s=get(),q=s.result?.query||s.draft,rtb=q.mode==='rtb';
+ A.modal(`<div class="modal-head"><h3>完整报告包含哪些字段？</h3><button class="icon-btn" aria-label="关闭" onclick="QueryReport.close()">×</button></div>
+ <div class="modal-body"><h4>明细字段</h4><p>${dimensions(q).map(d=>d[1]).join('、')}、曝光、点击、CTR${rtb?'、花费、eCPM、eCPC（金额单位 USDT）':''}。</p>
+ <h4>下载范围</h4><p>${rowGrain(q)}。每条明细单独一行，上级名称和 ID 逐行填写。下载全部匹配记录，不合并单元格，不含合计行。</p>
+ <p>另含广告主名称与 ID、投放类型、报告类型、起止日期、时间粒度、时区、数据截止时间、覆盖开始日期、完整截至日、完整性和缺失区间${rtb?'，币种单列':''}。</p>
+ <h4>计算方式</h4><p>CTR＝点击 ÷ 曝光 × 100%。${rtb?'eCPM＝花费 ÷ 曝光 × 1,000；eCPC＝花费 ÷ 点击。':''}合计按全部匹配明细的汇总值重新计算。分母为 0 时页面显示「—」，CSV 留空。</p></div><div class="modal-foot"><button class="btn btn-primary" onclick="QueryReport.close()">知道了</button></div>`);
+}
 function reset(){request++;exportToken++;state={version:3,draft:defaults(),result:null,trail:[],page:1,sort:'imps',desc:true,scene:'initial',error:'',exportError:''};save();render();}
 async function scenario(name){reset();const s=get();s.scene=name;if(name==='groups')s.draft.level='group';if(name==='creatives'||name==='daily')s.draft.level='creative';if(name==='daily')s.draft.time='day';if(name==='cpd')s.draft.mode='cpd';save();render();if(name!=='initial')await run();}
 const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
@@ -101,7 +144,7 @@ function reportPage(){
  <form class="panel qr-filter" onsubmit="event.preventDefault();QueryReport.get().trail=[];QueryReport.run()">
  <div class="qr-top">
  ${select('mode','qrMode','投放类型',[['rtb','RTB 自助投放'],['cpd','CPD 运营代投']])}
- ${select('level','qrLevel','统计层级',[['account','账户'],['camp','广告计划'],['group','广告组'],['creative','创意']])}
+ ${select('level','qrLevel','统计层级',[['account','账户'],['camp','广告计划'],['group','广告单元'],['creative','创意']])}
  <label>查询周期<select id="qrRange" onchange="QueryReport.range(this.value)">${list('range',[['7','近 7 个完整日'],['14','近 14 个完整日'],['30','近 30 个完整日'],['custom','自定义日期']])}</select></label>
  <div class="qr-dates"><span>起止日期</span><div>${dateInput('qrFrom','from','开始日期')}<small>至</small>${dateInput('qrTo','to','结束日期')}</div></div>
  ${select('time','qrTime','时间粒度',[['total','周期汇总'],['day','按天']])}

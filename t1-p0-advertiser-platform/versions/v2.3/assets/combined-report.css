@@ -48,3 +48,14 @@
 @media(max-width:1200px){.qr-top{grid-template-columns:1fr 1fr 1fr 2.3fr 1fr;gap:8px}.qr-filter select{padding:0 5px}}
 @media(max-width:1000px){.mobile-nav{display:flex;gap:6px;margin-bottom:12px}.mobile-nav a{padding:7px 12px}.qr-top{grid-template-columns:repeat(3,minmax(0,1fr))}.qr-dates{grid-column:span 2}.qr-bottom{grid-template-columns:repeat(3,minmax(0,1fr))}.qr-picker-panel{max-width:100%}}
 @media(max-width:680px){#reportView .qr-filter{padding:14px}.qr-top,.qr-bottom{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qr-dates{grid-row:3;grid-column:1/-1}.qr-dates input{font-size:12px;padding:0 2px}.qr-bottom .qr-actions{grid-column:1/-1}.qr-picker-panel{max-width:calc(100vw - 62px)}.qr-picker:nth-child(even) .qr-picker-panel{right:0}.qr-path,.qr-result-head,.qr-pagination{padding:12px}.qr-pagination>div{gap:8px}.qr-result-head p,.qr-pagination,#reportView .top small{font-size:12px}.qr-download{flex-wrap:wrap}.qr-table-scroll{max-width:100%}#reportView h1{font-size:20px}#reportView .top{flex-wrap:wrap}#reportView .qr-table td{padding:10px 12px}}
+
+#reportView .qr-table th,#reportView .qr-table td{padding-inline:12px}
+#reportView .qr-table-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+#reportView .qr-table tbody td:first-child{white-space:normal;min-width:144px;max-width:260px;overflow-wrap:anywhere}
+#reportView .qr-table tbody td:first-child .qr-archived{display:inline-block}
+#reportView .qr-table .qr-sort{white-space:nowrap;gap:2px}
+#reportView .qr-table .qr-num{font-variant-numeric:tabular-nums}
+#reportView .qr-table tr:has(.qr-drill)>td:last-child,#reportView .qr-table:has(.qr-drill) th:last-child,#reportView .qr-table:has(.qr-drill) tfoot td:last-child{position:sticky;right:0;background:white;box-shadow:-1px 0 #edf0f6}
+#reportView .qr-table:has(.qr-drill) th:last-child,#reportView .qr-table:has(.qr-drill) tfoot td:last-child{background:#f6f8fc}
+#reportView .qr-table:has(th:nth-child(12)) :is(th,td){padding-inline:7px}
+#reportView .qr-table:has(th:nth-child(12)) td:is(:nth-child(3),:nth-child(5)){white-space:normal;min-width:110px;max-width:150px;overflow-wrap:anywhere}
