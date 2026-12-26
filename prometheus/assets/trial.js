@@ -90,7 +90,7 @@ function submit(){
   s.adGroups.push(g)
  }
  cid=c.id;gid=g.id;aid='A-'+(++s.seq)
- s.creatives.push({id:aid,name:a.name.trim(),camp:cid,group:g.name,groupId:gid,assetId:asset.id,fmt:g.format,kind:'image',size:asset.dim,headline:a.headline.trim(),description:a.description.trim(),cta:a.cta.trim(),landing:a.landing.trim(),imps:0,clicks:0,ctr:0,spend:0,status:'review',version:1,created:today()})
+ ui=freshView();s.creatives.push({id:aid,name:a.name.trim(),camp:cid,group:g.name,groupId:gid,assetId:asset.id,fmt:g.format,kind:'image',size:asset.dim,headline:a.headline.trim(),description:a.description.trim(),cta:a.cta.trim(),landing:a.landing.trim(),imps:0,clicks:0,ctr:0,spend:0,status:'review',version:1,created:today()})
  draft=null;page='desk'
 }
 const cost=items=>items.reduce((n,v)=>n+money(v.spend),0)
@@ -265,45 +265,217 @@ function state(c){
 }
 function nextAction(c,g,a){
  const st=delivery(c,g,a)
- if(st==='创意审核中')return btn('模拟审核通过','approve:'+a.id)
- if(st==='可投放')return btn('模拟投放一天','serve:'+a.id)
+ if(st==='创意审核中')return btn('模拟审核通过','approve:'+a.id,'secondary')
+ if(st==='可投放')return btn('模拟投放一天','serve:'+a.id,'secondary')
  if(st==='已获曝光')return back('查看报表','report')
  return ''
 }
-function desk(){
- const m=metric()
- const info=s.order===1?'付款结果待确认':s.order===2?'已支付，入账中':s.paid?'可用余额 '+balance():'首次投放前，请先为广告主账户充值。'
- const head=lead('广告投放',info,s.paid?btn('新建投放','new'):btn(s.order?'查看充值进度':'去充值','fund'))
- const data=stats([['累计花费',dollars(m.cost)],['曝光',m.views.toLocaleString('en-US')],['点击',m.clicks],['平均点击成本',m.clicks?dollars(m.cost/m.clicks):'—']])
- const rows=s.campaigns.map(c=>entry([['广告计划',esc(c.name)+'<small>'+c.id+(c.name.includes(range(c))?'':' · '+range(c))+'</small>'],['投放情况',state(c)],[budgetLabel(c),dollars(c.budget)],['花费',dollars(c.spend)],['',back('查看详情','detail:'+c.id)]])).join('')
- const a=creative(),g=unit(),c=cp()
- let block=''
- if(a&&g&&c){
- const status=delivery(c,g,a)
- const msg={'计划已暂停':'在计划详情中恢复后，符合条件的单元可继续投放。','单元已暂停':'恢复单元后，符合条件的创意可继续投放。','创意审核中':'审核通过且到达排期后，广告才能参与竞价。','可投放':'暂未获得曝光。符合投放条件不代表一定获得展示。','待开始':'计划或单元尚未开始。单元将于 '+g.start+' 开始投放。','预算受限':'计划或单元的可用预算不足，请检查预算和每日上限。','余额不足':'账户余额不足，请检查资金。','投放已结束':'已超过单元结束日期。','已获曝光':'投放数据已更新。'}
- block=`<div class="row note"><div><b>${esc(a.name)} · ${status}</b><br>${msg[status]}</div>${nextAction(c,g,a)}</div>`
+
+const shift=n=>new Date(Date.parse(today())+n*86400000).toISOString().slice(0,10)
+const freshView=()=>({level:0,c:'',g:'',query:'',status:'',format:'',sort:'',dir:-1,stack:[],hour:'spend'})
+let ui=freshView()
+function populate(){
+ ui=freshView()
+ Object.assign(s,{opened:true,order:3,paid:2500,amount:'2500',seeded:true,receipts:[{id:'PM-26001',amount:2500}],seq:1000})
+ const specs=[
+ ['随行杯 · 冬季上新',650,'feed',[[158620,1942,9],[87660,1024,8]],'live'],
+ ['通勤系列 · 新客拓展',320,'bbanner',[[94580,873,11],[43270,391,10]],'live'],
+ ['保温杯 · 周末加推',180,'feed',[[0,0,0],[0,0,0]],'mixed'],
+ ['山野礼盒 · 节日预热',400,'micon',[[0,0,0]],'future'],
+ ['午间精选 · 杯具专区',80,'bbanner',[[72360,800,10]],'cap'],
+ ['随行杯 · 品牌曝光',250,'video',[[42420,483,8]],'paused'],
+ ['轻量杯 · 新素材测试',120,'feed',[[0,0,0]],'review'],
+ ['户外系列 · 兴趣拓展',220,'micon',[[55840,612,7],[28400,327,8]],'live'],
+ ['经典杯 · 品牌词推广',95,'text',[[32700,365,6]],'live'],
+ ['年末礼遇 · 限时返场',150,'feed',[[0,0,0]],'ready']
+ ]
+ specs.forEach(([name,budget,fmt,data,mode],i)=>{
+  const fx=[0,2,3,5,9].includes(i),start=shift(mode==='future'?1:0),end=fx?shift(mode==='future'?8:6):''
+  const c={id:'C-'+(8061+i),name,alias:name,status:mode==='paused'?'paused':'active',mode:'rtb',objective:'traffic',duration:fx?'fixed':'ongoing',budget,totalBudget:fx?budget:0,dailyBudget:fx?0:budget,dailyCap:i===0?350:0,start,end,spend:0,imps:0,clicks:0}
+  s.campaigns.push(c)
+  data.forEach(([imp,click,price],j)=>{
+   const g={id:'G-'+(3021+s.adGroups.length),name:catalog[fmt][0]+' · '+(j?'华南 iOS':'华东 Android'),camp:c.id,status:mode==='mixed'&&!j?'paused':'active',start,end,budget,dailyCap:c.dailyCap,pace:'even',bidType:'CPC',bid:(price||8)/100,geo:'指定地区',regions:j?['广东','广西']:['上海','江苏'],device:j?'iOS':'Android',format:fmt,inventory:'全部兼容库存',slots:[]}
+   s.adGroups.push(g)
+   const split=mode==='live'||mode==='mixed'&&!j
+   for(let k=0;k<(split?2:1);k++){
+    let clicks=split?(k?Math.ceil(click*.4):Math.floor(click*.6)):click,imps=split?(k?Math.ceil(imp*.4):Math.floor(imp*.6)):imp
+    let a={id:'A-'+(5901+s.creatives.length),camp:c.id,group:g.name,groupId:g.id,assetId:fmt+(k?'-side':'-front'),name:name.split(' · ')[0]+(k?' · 侧面细节':' · 主视觉'),headline:k?'好手感，轻松随行':'把温暖带上路',description:'山野日用 · 冬日随行杯系列',cta:'立即了解',fmt,kind:'image',size:catalog[fmt][1],landing:'https://example.com/cup',created:today(),version:1,status:mode==='review'||mode==='mixed'&&j?'review':'approved',imps,clicks,spend:clicks*price/100,ctr:imps?100*clicks/imps:0}
+    s.creatives.push(a);c.clicks+=clicks;c.imps+=imps;c.spend=(money(c.spend)+money(a.spend))/100
+   }
+  })
+ })
+}
+const count=x=>Number(x).toLocaleString('en-US')
+const ratio=(a,b)=>b?(100*a/b).toFixed(2)+'%':'—'
+const average=(a,b)=>b?dollars(a/b):'—'
+const levelNames=['广告计划','广告单元','广告创意']
+const allLevels=()=>[s.campaigns,s.adGroups,s.creatives]
+function aggregate(list){
+ return {spend:cost(list)/100,clicks:list.reduce((t,a)=>t+a.clicks,0),imps:list.reduce((t,a)=>t+a.imps,0)}
+}
+function rowInfo(x,l){
+ let c=l?row('campaigns',x.camp):x,g=l===2?row('adGroups',x.groupId):l?x:null
+ const list=l===2?[x]:g?ads(g):groups(c).flatMap(ads)
+ const states=[...new Set(list.map(a=>delivery(c,row('adGroups',a.groupId),a)))]
+ const status=states.length===1?states[0]:states.includes('已获曝光')?'已获曝光':states.includes('可投放')?'可投放':'多种状态'
+ let formats=[...new Set(list.map(a=>a.fmt))]
+ let m=aggregate(list)
+ return {x,c,g,list,status,states,formats,...m,ctr:m.imps?m.clicks/m.imps:-1,cpc:m.clicks?m.spend/m.clicks:-1}
+}
+const palette={'已获曝光':'ok','可投放':'ok','待开始':'blue','创意审核中':'blue','预算受限':'warn','余额不足':'warn','多种状态':'warn'}
+const badge=v=>`<span class="badge ${palette[v]||''}">${esc(v)}</span>`
+function reason(v,c,g){
+ return {'已获曝光':'已产生展示，可查看投放表现','可投放':'符合竞价条件，尚未获得曝光','待开始':(g||c).start+' 开始','创意审核中':'等待创意审核结果','单元已暂停':'恢复单元后重新判断','计划已暂停':'恢复计划后重新判断','预算受限':'检查计划和单元预算','余额不足':'请查看账户资金','投放已结束':'已超过单元结束日','多种状态':'查看下级投放情况'}[v]||''
+}
+const choose=(items,cur)=>items.map(([k,v])=>`<option value="${esc(k)}" ${k===cur?'selected':''}>${esc(v)}</option>`).join('')
+function spark(kind,color){
+ const series=hourData().map(a=>kind==='ctr'?a.clicks/(a.imps||1):kind==='cpc'?a.spend/(a.clicks||1):a[kind]),max=Math.max(...series),min=Math.min(...series)
+ let pts=series.map((v,i)=>`${i*100/(series.length-1)},${26-22*(v-min)/(max-min||1)}`).join(' ')
+ return `<svg aria-hidden="true" viewBox="0 0 100 30"><defs><linearGradient id="gr${kind}" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".24"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="0,30 ${pts} 100,30" fill="url(#gr${kind})"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg>`
+}
+function hourData(){
+ const weights=[4,3,2,2,3,6,9,14,22,19,18,22,27,20,18,20,19,22,26,30,29,23,16,8].slice(0,Math.max(1,new Date().getHours()+1))
+ const bins=weights.map((_,i)=>({hour:i,spend:0,clicks:0,imps:0}))
+ s.creatives.forEach((a,k)=>{
+  for(let key of ['clicks','imps']){
+   const v=weights.map((x,j)=>x*(1+.32*Math.sin(j*(key==='clicks'?1.4:1.1)+k*.31)))
+   const total=v.reduce((t,n)=>t+n,0);let sum=0,last=0
+   v.forEach((x,j)=>{sum+=x;const upto=Math.round(sum*a[key]/total),part=upto-last;last=upto;bins[j][key]+=part;if(key==='clicks'&&a.clicks)bins[j].spend+=part*money(a.spend)/a.clicks})
+  }
+ })
+ return bins.map(b=>({...b,spend:Math.round(b.spend)/100}))
+}
+function summary(){
+ const m=aggregate(s.creatives)
+ return `<div class="kpis">${[['消耗',dollars(m.spend),'spend','#395de3'],['曝光',count(m.imps),'imps','#029681'],['点击',count(m.clicks),'clicks','#8357d8'],['点击率',ratio(m.clicks,m.imps),'ctr','#e48440'],['平均点击成本',average(m.spend,m.clicks),'cpc','#377bd0']].map(([label,num,key,col])=>`<div><small>${label}</small><strong>${num}</strong>${hourData().length>1?spark(key,col):''}</div>`).join('')}</div>`
+}
+function collection(l){
+ return allLevels()[l].filter(x=>(!l||!ui.c||x.camp===ui.c)&&(l!==2||!ui.g||x.groupId===ui.g))
+}
+function workTable(){
+ const l=ui.level,items=collection(l).map(x=>rowInfo(x,l)).filter(r=>[r.x.name,r.x.id,r.c.name,r.g?.name].join(' ').toLowerCase().includes(ui.query.trim().toLowerCase())&&(!ui.status||r.states.includes(ui.status)||r.status===ui.status)&&(!ui.format||r.formats.includes(ui.format)))
+ if(ui.sort)items.sort((a,b)=>(a[ui.sort]-b[ui.sort])*ui.dir)
+ const fields=[['spend','消耗'],['imps','曝光'],['clicks','点击'],['ctr','点击率'],['cpc','平均点击成本']]
+ const head=`<tr>${l<2?'<th>开关</th>':''}<th>${levelNames[l]}名称</th><th>投放情况</th><th>${['预算','出价 / 设备','审核状态'][l]}</th>${fields.map(([key,txt])=>`<th>${btn(txt+(ui.sort===key?ui.dir===1?' ↑':' ↓':' ↕'),'sort:'+key,'plain')}</th>`).join('')}<th>操作</th></tr>`
+ const body=items.map(({x,c,g,list,status,states,spend,imps,clicks})=>{
+ const paused=x.status==='paused'
+ const info=l===0?`${groups(c).length} 个单元 · ${list.length} 条创意`:l===1?c.name:g.name
+ const sub=states.length>1?states.join(' / '):status==='已获曝光'?(l===0?range(c):l===1?g.regions.join('、')||'地域不限':x.size):reason(status,c,g)
+ return `<tr>${l<2?`<td><button role="switch" aria-label="${paused?'恢复':'暂停'}${esc(x.name)}" aria-checked="${!paused}" class="toggle" data-do="flip:${x.id}"></button></td>`:''}
+ <td><button class="obj" data-do="${l===2?'preview':'drill'}:${x.id}">${esc(x.name)}</button><small>${esc(x.id)} · ${esc(info)}</small></td>
+ <td>${badge(status)}<small>${esc(sub)}</small></td>
+ <td class="bound">${l===0?dollars(c.budget)+'<small>'+budgetLabel(c)+'</small>':l===1?dollars(g.bid)+'<small>'+catalog[g.format][0]+' · '+g.device+'</small>':x.status==='review'?'审核中':'已通过'}</td>
+ <td data-title="消耗"><b>${dollars(spend)}</b></td><td data-title="曝光">${count(imps)}</td><td data-title="点击">${count(clicks)}</td><td data-title="点击率">${ratio(clicks,imps)}</td><td data-title="平均点击成本">${average(spend,clicks)}</td>
+ <td><div class="ops">${l<2?back('编辑','modify:'+x.id)+back('详情','detail:'+c.id):back('预览','preview:'+x.id)+back('详情','detail:'+c.id)}</div></td></tr>`
+ }).join('')
+ const m=aggregate(items)
+ return `<div class="gridScroll"><table class="matrix lvl${l}"><thead>${head}</thead><tbody>${body}</tbody>${items.length?`<tfoot><tr><td colspan="${l<2?4:3}">筛选合计 · ${items.length} 条${ui.format&&l===0?'（按命中计划全量统计）':''}</td><td>${dollars(m.spend)}</td><td>${count(m.imps)}</td><td>${count(m.clicks)}</td><td>${ratio(m.clicks,m.imps)}</td><td>${average(m.spend,m.clicks)}</td><td></td></tr></tfoot>`:''}</table></div>${items.length?'':`<div class="noRows">没有符合条件的${levelNames[l]} ${back('清空筛选','clear')}</div>`}`
+}
+function manage(){
+ const l=ui.level
+ const tabs=levelNames.map((t,i)=>btn(t+' <em>'+collection(i).length+'</em>','level:'+i,i===l?'selected':'')).join('')
+ const crumbs=ui.c?`<div class="crumb">${back('‹ 返回上一级','up')}<span>${esc(row('campaigns',ui.c).name)}</span>${ui.g?' / '+esc(row('adGroups',ui.g).name):''}${back('查看全部','all')}</div>`:''
+ const sortMobile='<select class="mSort" id="sortMobile" aria-label="按指标排序">'+choose([['','默认排序'],...['消耗','曝光','点击','点击率','平均点击成本'].flatMap((v,i)=>[[-1,' ↓'],[1,' ↑']].map(([d,a])=>[['spend','imps','clicks','ctr','cpc'][i]+':'+d,v+a]))],ui.sort?ui.sort+':'+ui.dir:'')+'</select>'
+ const controls=`<div class="filters"><input type="search" aria-label="搜索名称或 ID" placeholder="搜索名称或 ID" id="search" value="${esc(ui.query)}">${sortMobile}<select aria-label="投放情况" id="stateFilter">${choose([['','全部投放情况'],...['已获曝光','可投放','创意审核中','待开始','预算受限','余额不足','单元已暂停','计划已暂停','投放已结束','多种状态'].map(x=>[x,x])],ui.status)}</select><select aria-label="广告形式" id="fmtFilter">${choose([['','全部形式'],...Object.entries(catalog).map(([k,v])=>[k,v[0]])],ui.format)}</select>${back('重置','clear')}${ui.g?btn('＋ 新增创意','addAd:'+ui.g,'secondary'):ui.c?btn('＋ 新增单元','addUnit','secondary'):''}</div>`
+ return `<div class="panel"><div class="levels">${tabs}</div>${crumbs}${controls}<div id="results">${workTable()}</div></div>`
+}
+function board(){
+ const reporting=page==='report'
+ const intro=`<div class="headline"><div><h1>${reporting?'投放报表':'投放管理'}</h1><span>今天 · ${today()}　<span class="mock">模拟数据</span></span></div><div class="wallet">${back('可用余额 '+balance(),'fund')}${reporting?btn('返回投放','desk'):s.paid?btn('新建投放','new'):btn(s.order?'查看充值进度':'去充值','fund')}</div></div>`
+ let focus=creative(),notice=''
+ if(focus&&cp()&&unit()&&focus.groupId===gid){
+ const st=delivery(cp(),unit(),focus)
+ notice=`<div class="notice">${esc(focus.name)} ${badge(st)} <span>${reason(st,cp(),unit())}</span>${nextAction(cp(),unit(),focus)}${back('关闭','dismiss')}</div>`
  }
- return head+data+'<h2>广告计划</h2>'+(rows?'<div class="table">'+rows+'</div>'+block:'<div class="empty"><h2>还没有广告计划</h2><p>'+(s.paid?'从投放周期与预算开始。':'充值到账后，即可体验创建广告。')+'</p></div>')
+ const blank=`<div class="panel noRows"><h2>还没有广告计划</h2><p>${s.paid?'从投放周期与预算开始。':s.order===1?'付款结果待确认':s.order===2?'已支付，入账中':'首次投放前，请先为广告主账户充值。'}</p></div>`
+ return intro+summary()+(reporting?reportBody():notice+(s.campaigns.length?manage():blank))
+}
+function reportBody(){
+ const data=hourData(),key=ui.hour,peak=Math.max(1,...data.map(x=>x[key]))
+ return `<div class="panel chart"><div class="headline"><h2>分时表现</h2><select id="trend" aria-label="趋势指标">${choose([['spend','消耗'],['imps','曝光'],['clicks','点击']],key)}</select></div><div class="bars">${data.map(x=>`<div tabindex="0"><b>${key==='spend'?dollars(x[key]):count(x[key])}</b><i style="height:${x[key]*100/peak}%"></i><small>${String(x.hour).padStart(2,'0')}</small></div>`).join('')}</div></div><div class="panel"><h2 class="blocktitle">计划表现</h2><div class="gridScroll"><table class="matrix reports"><thead><tr><th>广告计划</th><th>消耗</th><th>曝光</th><th>点击</th><th>点击率</th><th>平均点击成本</th><th>剩余预算</th><th>口径</th></tr></thead><tbody>${s.campaigns.map(c=>`<tr><td>${back(esc(c.name),'detail:'+c.id)}<small>${c.id}</small></td><td>${dollars(c.spend)}</td><td>${count(c.imps)}</td><td>${count(c.clicks)}</td><td>${ratio(c.clicks,c.imps)}</td><td>${average(c.spend,c.clicks)}</td><td>${dollars(c.budget-c.spend)}</td><td>${fixed(c)?'剩余总预算':'今日剩余预算'}</td></tr>`).join('')}</tbody></table></div>${!s.campaigns?'<div class="noRows">暂无投放数据</div>':''}</div>`
+}
+function filterPage(){
+ const node=root.querySelector('#results')
+ if(node)node.innerHTML=workTable()
+}
+let fromGrid=false,prevScroll=0,prevX=0
+root.addEventListener('input',e=>{if(e.target.id==='search'){ui.query=e.target.value;filterPage()}})
+root.addEventListener('change',e=>{
+ if(e.target.id==='sortMobile'){let [k,v]=e.target.value.split(':');ui.sort=k;ui.dir=+v||-1;filterPage();return}
+ let key={stateFilter:'status',fmtFilter:'format',trend:'hour'}[e.target.id]
+ if(key){ui[key]=e.target.value;if(key==='hour')render(false);else filterPage()}
+})
+function action(act,id){
+ const l=ui.level
+ if(act==='pausePlan'&&cp().status!=='paused'&&!confirm('暂停整个计划及其下所有单元？'))return true
+ if(act==='flip'){
+  let obj=row(l?'adGroups':'campaigns',id)
+  if(!obj)return true
+  if(obj.status!=='paused'&&l===0&&!confirm('暂停计划「'+obj.name+'」？其下 '+groups(obj).length+' 个单元将停止参与竞价，已产生的消耗保留。'))return true
+  obj.status=obj.status==='paused'?'active':'paused';aid='';render(false);return true
+ }
+ if(act==='sort'){ui.dir=ui.sort===id?-ui.dir:-1;ui.sort=id;filterPage();return true}
+ if(act==='dismiss'){aid='';render(false);return true}
+ if(act==='clear'){Object.assign(ui,{query:'',status:'',format:'',sort:'',dir:-1});render(false);return true}
+ if(act==='all'){ui=freshView();render(false);return true}
+ if(act==='up'){ui=ui.stack.at(-1)||freshView();render(false);return true}
+ if(act==='drill'){
+  let next=freshView()
+  next.stack=[...ui.stack,ui];next.level=l+1
+  next.c=cid=l?row('adGroups',id).camp:id;next.g=gid=l?id:'';aid='';ui=next;render(false);return true
+ }
+ if(act==='level'){
+  if(+id===l)return true
+  if(+id<l&&ui.stack.some(v=>v.level===+id))ui=ui.stack.find(v=>v.level===+id)
+  else {let prior=ui;ui=freshView();ui.level=+id;if(+id===2&&prior.c){ui.c=prior.c;ui.stack=[...prior.stack,prior]}}
+  render(false);return true
+ }
+ if(page==='desk'||page==='report'){
+  if(['modify','detail','preview','addUnit','addAd'].includes(act)){
+   fromGrid=page;prevScroll=window.scrollY;prevX=root.querySelector('.gridScroll')?.scrollLeft||0
+  }
+  if(act==='new'){fromGrid=false;cid=gid=aid=''}
+  if(act==='addUnit'||act==='addAd'){cid=ui.c;gid=ui.g;aid=''}
+  if(act==='modify'){
+   cid=l?row('adGroups',id).camp:id;gid=l?id:'';aid=''
+   startDraft(l?'editUnit':'editPlan');render();return true
+  }
+ }
+ if(act==='gridBack'){
+  page=fromGrid||'desk';fromGrid=false;draft=null;aid='';render(false)
+  const grid=root.querySelector('.gridScroll');if(grid)grid.scrollLeft=prevX
+  window.scrollTo(0,prevScroll);return true
+ }
+ return false
+}
+
+function finance(){
+ const m=aggregate(s.creatives),rows=s.receipts||[]
+ const pending=s.order===1||s.order===2
+ const id='PM-'+(26001+rows.length)
+ return lead('资金','当前广告主：'+account(),s.order===3?btn('线上充值','recharge'):'')+
+ '<div class="balance"><span>可用余额</span><strong class="amount">'+balance()+'</strong></div>'+
+ entry([['累计到账',dollars(s.paid)],['广告消耗',dollars(m.spend)]])+
+ (!s.order?'<div class="box"><h2>线上充值</h2>'+field('amount','充值金额（美元）','number','min="1" max="99999" step=".01"')+note('仅计入 '+val('brand')+' 的广告主账户。演示不产生真实付款。')+foot(back('返回投放','desk'),btn('模拟支付','pay'))+'</div>':'')+
+ (pending?'<div class="box"><h2>'+(s.order===1?'付款结果待确认':'已支付，入账中')+'</h2>'+entry([['充值单号',id],['付款金额',dollars(s.amount)],['实际到账','—']])+note(s.order===1?'请勿重复支付，可从资金页查看原订单。':'记账完成后余额自动更新，无需上传凭证。')+'</div>':'')+
+ (rows.length?'<h2>充值记录</h2>'+rows.slice().reverse().map(o=>entry([['充值单号',o.id],['付款金额',dollars(o.amount)],['实际到账',dollars(o.amount)],['状态','已入账']])).join(''):'')+
+ (s.order?foot(back('返回投放','desk'),s.paid?(s.campaigns.length?btn('查看报表','report'):btn('新建投放','new')):''):'')
 }
 function details(){
  const c=cp()
- return lead(esc(c.name),c.id+(c.name.includes(range(c))?'':' · '+range(c))+' · '+budgetLine(c),'<div class="btns">'+back('编辑计划','editPlan')+back(c.status==='paused'?'恢复计划':'暂停计划','pausePlan')+'</div>')+
+ return back('‹ 返回'+(fromGrid==='report'?'报表':'投放管理'),'gridBack')+lead(esc(c.name),c.id+(c.name.includes(range(c))?'':' · '+range(c))+' · '+budgetLine(c),'<div class="btns">'+back('编辑计划','editPlan')+back(c.status==='paused'?'恢复计划':'暂停计划','pausePlan')+'</div>')+
  '<div class="row"><h2>广告单元（'+groups(c).length+'）</h2>'+btn('新增单元','addUnit','')+'</div>'+
  groups(c).map(g=>`<section class="groupBox">
  <div class="row"><h2>${esc(g.name)} <small>${g.id}</small></h2><div class="btns">${back('编辑单元','editUnit:'+g.id)}${back(g.status==='paused'?'恢复单元':'暂停单元','pauseUnit:'+g.id)}</div></div>
  <p>${range(g)} · ${budgetLine(c,g)} · ${g.pace==='even'?'均匀投放':'加速投放'}</p>
  <p>${target(g)} · CPC ${dollars(g.bid)}</p>
  <div class="table">${ads(g).map(a=>entry([['广告创意',esc(a.name)+'<small>'+a.id+' · '+a.size+'</small>'],['审核',a.status==='review'?'审核中':'已通过'],['投放情况',delivery(c,g,a)],['',back('预览','preview:'+a.id)],['',nextAction(c,g,a)]])).join('')}</div>
- ${back('＋ 新增创意','addAd:'+g.id)}</section>`).join('')+foot(back('返回投放','desk'),back('查看报表','report'))
-}
-function report(){
- const m=metric()
- return lead('投放报表','今天 · '+today()+' · 模拟数据')+stats([['花费',dollars(m.cost)],['曝光',m.views.toLocaleString('en-US')],['点击',m.clicks],['点击率',m.views?(100*m.clicks/m.views).toFixed(2)+'%':'—']])+
- (s.campaigns.length?'<h2>计划表现</h2><div class="table">'+s.campaigns.map(c=>entry([['广告计划',esc(c.name)+'<small>'+c.id+(c.name.includes(range(c))?'':' · '+range(c))+'</small>'],['花费',dollars(c.spend)],['点击',c.clicks],['平均点击成本',c.clicks?dollars(c.spend/c.clicks):'—'],[fixed(c)?'剩余总预算':'今日剩余预算',dollars(c.budget-c.spend)],['',back('查看详情','detail:'+c.id)]])).join('')+'</div>'+note('可用余额 '+balance()+'。未产生点击时，平均点击成本显示为“—”。'):'<div class="empty">暂无投放数据</div>')+foot(back('返回投放','desk'),btn('查看资金','fund',''))
+ ${back('＋ 新增创意','addAd:'+g.id)}</section>`).join('')+foot(back('返回投放','gridBack'),back('查看报表','report'))
 }
 function render(top=true){
  const wide=['desk','home','report','detail','ad','preview'].includes(page)
- root.innerHTML=header()+'<main class="'+(wide?'wide':['pending','apply'].includes(page)?'narrow':'')+'">'+content()+'</main><footer><span>试投演示 · 数据为模拟，刷新后重置</span>'+back('重新体验','reset')+'</footer>'
+ root.className=(s.opened?'inside ':'')+(['desk','report'].includes(page)?'workspace':'')+' view-'+page
+ root.innerHTML=header()+'<main class="'+(wide?'wide':['pending','apply'].includes(page)?'narrow':'')+'">'+content()+'</main><footer><span>演示环境 · 数据仅供体验，刷新后重置</span>'+back('重置演示','reset')+'</footer>'
  if(top)window.scrollTo(0,0)
 }
 function change(e){
@@ -323,15 +495,18 @@ function change(e){
 root.addEventListener('input',change)
 root.addEventListener('change',e=>{if(e.target.dataset.k==='file')addFile(e.target.files[0]);else change(e)})
 function resetData(){
+ ui=freshView();fromGrid=false;
  for(const f of s.files)URL.revokeObjectURL(f.src)
  cid=gid=aid='';s=defaults();draft=null;page='home'
 }
 root.addEventListener('click',e=>{
  const op=e.target.closest('button')?.dataset.do;if(!op)return
  const [act,id]=op.split(':')
+ if(action(act,id))return;
  switch(act){
- case 'demo':resetData();s.paid=300;s.opened=true;s.order=3;page='desk';break
- case 'reset':resetData();history.replaceState(null,'','./');break
+ case 'recharge':s.order=0;s.amount='';page='fund';break
+ case 'demo':resetData();populate();page='desk';break
+ case 'reset':resetData();openEntry();return
  case 'send':if(!s.email.trim()||!root.querySelector('input[type=email]').validity.valid)return fail('email','请填写有效邮箱。')
  if(!s.brand.trim())return fail('brand','请填写广告主名称。')
  page='pending';break
@@ -340,7 +515,7 @@ root.addEventListener('click',e=>{
  if(!currency(s.amount)||s.amount<1||+s.amount>99999)return fail('amount','请填写 1 到 99999 之间的金额，最多两位小数。')
  const original=s;s.order=1;
  setTimeout(()=>{if(s!==original||s.order!==1)return;s.order=2;if(page==='fund'||page==='desk')render()},2000)
- setTimeout(()=>{if(s!==original||s.order!==2)return;s.order=3;s.paid=Number(s.amount);if(page==='fund'||page==='desk')render()},4300)
+ setTimeout(()=>{if(s!==original||s.order!==2)return;s.order=3;s.receipts??=[];s.receipts.push({id:'PM-'+(26001+s.receipts.length),amount:Number(s.amount)});s.paid=(money(s.paid)+money(s.amount))/100;if(page==='fund'||page==='desk')render()},4300)
  break}
  case 'new':case 'editPlan':case 'editUnit':case 'addUnit':case 'addAd':if(id)gid=id;startDraft(act);break
  case 'fixed':case 'ongoing':draft.p.duration=act;return render(false)
@@ -357,7 +532,7 @@ root.addEventListener('click',e=>{
  break}
  case 'pausePlan':case 'pauseUnit':{const obj=act==='pausePlan'?cp():row('adGroups',id);obj.status=obj.status==='paused'?'active':'paused';break}
  case 'detail':if(id)cid=id;draft=null;page='detail';break
- default:if(act==='desk')draft=null;page=act
+ default:if(act==='desk'){draft=null;aid='';fromGrid=false}page=act
  }
  render()
 })
@@ -373,18 +548,14 @@ case 'home':return `<section class="hero"><div><div class="kicker">自助广告�
 <div class="features">${[['设定预算','按投放周期设置总预算或每日预算。'],['设置投放条件','选广告形式和受众，设置点击出价。'],['查看效果','查看曝光、点击和实际花费。']].map(([a,b],i)=>'<div><span>0'+(i+1)+'</span><h3>'+a+'</h3><p>'+b+'</p></div>').join('')}</div>`
 case 'apply':return lead('注册并申请开户','开通后，用这个邮箱管理广告和资金。')+'<div class="form">'+field('email','登录邮箱','email','maxlength="60"')+field('brand','广告主名称','text','maxlength="20"')+'</div>'+note('这是试用表单，请使用示例资料，无需填写真实信息。')+foot(back('返回首页','home'),btn('提交开户申请','send'))
 case 'pending':return lead('申请已提交','审核结果将在这里显示。')+'<div class="box"><div class="row"><h2>'+val('brand')+'</h2><span class="tag">开户审核中</span></div><p>'+val('email')+'</p></div>'+foot(back('返回首页','home'),btn('模拟开户通过','open'))
-case 'fund':{
-let title=['线上充值','付款结果待确认','已支付，入账中','已入账'][s.order]
-let body=[field('amount','充值金额（美元）','number','min="1" max="99999" step=".01"')+note('这笔钱只会计入 '+val('brand')+' 的广告主账户。演示不产生真实付款。'),note('订单已生成。如果已经付款，请勿重复支付。离开本页后可从“资金”查看原订单。'),note('已收到支付确认。记账完成后，可用余额才会更新。无需上传凭证。'),note('已计入本广告主账户，可用于投放。')][s.order]
-return lead('资金','当前广告主：'+account())+'<div class="balance"><span>可用余额</span><strong class="amount">'+balance()+'</strong></div><div class="status"><h2>'+title+'</h2></div><div style="margin-top:17px">'+(s.order?entry([['充值单号','PM-001'],['付款金额',dollars(s.amount)],['实际到账',s.paid?dollars(s.paid):'—']]):'')+body+'</div>'+(m.cost?entry([['广告消耗','全部计划'],['已扣金额','−'+dollars(m.cost)]]):'')+foot(back('返回投放','desk'),[btn('模拟支付','pay'),'<small>正在确认付款…</small>','<small>正在自动入账…</small>',s.campaigns.length?btn('查看报表','report'):btn('新建投放','new')][s.order])}
-
+case 'fund':return finance()
 case 'plan':return planView()
 case 'unit':return unitView()
 case 'ad':return adView()
-case 'desk':return desk()
+case 'desk':return board()
 case 'detail':return details()
 case 'preview':return lead(esc(creative().name),esc(cp().name)+' / '+esc(unit().name))+'<div style="max-width:400px;margin:auto">'+preview(creative(),unit().format)+'</div>'+foot(back('返回计划详情','detail'),'')
-case 'report':return report()
+case 'report':return board()
 }}
 // Existing shared links open the matching screen with fictional data only.
 function openEntry(){
@@ -393,9 +564,9 @@ function openEntry(){
  const tab=new URLSearchParams(location.search).get('tab');
  if(fragment==='#register'||fragment==='#apply')page='apply';
  else if(file==='recharge.html'||fragment==='#fund'||tab==='finance'){
-  s.opened=true;page='fund';
+  populate();s.order=0;s.amount='300';page='fund';
  }else if(file==='dsp.html'||file==='login.html'||fragment==='#workspace'||tab==='plans'){
-  s.opened=true;s.order=3;s.paid=300;page='desk';
+  populate();page='desk';
  }
  render();
 }
